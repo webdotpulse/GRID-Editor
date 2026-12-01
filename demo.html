@@ -198,6 +198,7 @@
                     <option value="python">🐍 Python Modus</option>
                     <option value="php">🐘 PHP Modus</option>
                     <option value="json">📦 JSON Modus</option>
+                    <option value="sql">🗄️ SQL Modus</option>
                 </select>
 
                 <select id="template-select" class="demo-select">
@@ -348,7 +349,7 @@
                     editor1.setContent(`
                         <h1>API Referentie & Gebruik</h1>
                         <p>Pulse Editor kan eenvoudig worden geïntegreerd in elk webproject met Vanilla JS, React of Vue.</p>
-                        <pre><code class="language-javascript">import { initializePulseEditor } from './editor.js';\n\nconst editor = initializePulseEditor('toolbar', 'editor', 'source', {\n    apiKey: 'AI_KEY',\n    theme: 'dark'\n});</code></pre>
+                        <pre><code class="language-javascript">import { initializePulseEditor } from './editor.mjs';\n\nconst editor = initializePulseEditor('toolbar', 'editor', 'source', {\n    apiKey: 'AI_KEY',\n    theme: 'dark'\n});</code></pre>
                         <p>Raadpleeg de handleiding voor meer configuratieopties.</p>
                     `);
                 } else if (val === 'ai') {
@@ -376,11 +377,14 @@
                     'Gemini API Key Instellen',
                     'Plak hier uw API sleutel...',
                     currentKey,
-                    'Voer uw persoonlijke Google Gemini API key in om AI-functies direct te activeren.'
+                    'Voer uw persoonlijke Google Gemini API key in om AI-functies direct te activeren.',
+                    { inputType: 'password', required: false }
                 );
                 if (newKey !== null) {
                     localStorage.setItem('pulse_gemini_api_key', newKey);
                     window.geminiApiKey = newKey;
+                    editor1.setApiKey(newKey);
+                    if (editor2) editor2.setApiKey(newKey);
                     await PulseEditor.Dialogs.showMessage('Succes', 'API-sleutel succesvol opgeslagen!');
                 }
             });

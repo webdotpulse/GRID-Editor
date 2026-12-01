@@ -1,0 +1,44 @@
+{
+  "name": "pulse-editor",
+  "version": "2.1.0",
+  "description": "A modern, lightweight, zero-dependency AI-powered rich text and code editor for the web.",
+  "license": "MIT",
+  "main": "./editor.js",
+  "module": "./editor.mjs",
+  "types": "./editor.d.ts",
+  "exports": {
+    ".": {
+      "types": "./editor.d.ts",
+      "import": "./editor.mjs",
+      "require": "./editor.js"
+    },
+    "./editor.css": "./editor.css"
+  },
+  "files": [
+    "editor.js",
+    "editor.mjs",
+    "editor.d.ts",
+    "editor.css",
+    "README.md",
+    "rmanual.md"
+  ],
+  "scripts": {
+    "test": "npm run test:static && npm run test:unit && npm run test:e2e",
+    "test:static": "python3 tests/test_pulse.py",
+    "test:unit": "node --test tests/editor.test.js",
+    "test:e2e": "python3 tests/test_e2e_browser.py"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/webdotpulse/Pulse-editor.git"
+  },
+  "keywords": [
+    "rich-text-editor",
+    "wysiwyg",
+    "code-editor",
+    "ai-editor",
+    "gemini",
+    "markdown",
+    "zero-dependency"
+  ]
+}

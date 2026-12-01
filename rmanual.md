@@ -1,8 +1,8 @@
-# Pulse Editor 2.0 Manual & Integration Guide
+# Pulse Editor 2.1 Manual & Integration Guide
 
-Welcome to the comprehensive reference manual for Pulse Editor 2.0!
+Welcome to the comprehensive reference manual for Pulse Editor 2.1!
 
-Pulse Editor is a lightweight, framework-agnostic rich text and code editor powered by Google Gemini 2.5 Generative AI. It offers a zero-dependency architecture, seamless theme support, table & image tools, floating bubble menu, and multi-instance capabilities.
+Pulse Editor is a lightweight, framework-agnostic rich text and code editor powered by Google Gemini 2.5 Generative AI. It offers a truly zero-dependency architecture (including built-in HTML sanitization, Markdown conversion, and syntax highlighting), OS-synced dark theme support, table & image tools, floating bubble menu, localization, and leak-free multi-instance lifecycle management.
 
 ---
 
@@ -28,8 +28,9 @@ Pulse Editor is a lightweight, framework-agnostic rich text and code editor powe
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             const editor = initializePulseEditor('pulse-toolbar', 'pulse-editor', 'pulse-source', {
-                apiKey: 'YOUR_GEMINI_API_KEY', // or window.geminiApiKey
+                apiKey: 'YOUR_GEMINI_API_KEY', // or apiEndpoint: '/api/ai-proxy'
                 theme: 'auto',
+                locale: 'en',
                 placeholder: 'Begin typing your document...',
                 floatingMenu: true,
                 stats: true,
@@ -47,10 +48,10 @@ Pulse Editor is a lightweight, framework-agnostic rich text and code editor powe
 
 ```jsx
 import React, { useEffect, useRef } from 'react';
-import { initializePulseEditor } from './editor.js';
+import { initializePulseEditor } from './editor.mjs';
 import './editor.css';
 
-export default function ReactPulseEditor({ apiKey, initialHtml = '', onChange }) {
+export default function ReactPulseEditor({ apiKey, apiEndpoint, initialHtml = '', onChange }) {
     const toolbarRef = useRef(null);
     const editorRef = useRef(null);
     const sourceRef = useRef(null);
@@ -64,6 +65,7 @@ export default function ReactPulseEditor({ apiKey, initialHtml = '', onChange })
                 sourceRef.current,
                 {
                     apiKey,
+                    apiEndpoint,
                     floatingMenu: true,
                     stats: true,
                     onChange: (data) => {
@@ -80,9 +82,10 @@ export default function ReactPulseEditor({ apiKey, initialHtml = '', onChange })
         return () => {
             if (controllerRef.current) {
                 controllerRef.current.destroy();
+                controllerRef.current = null;
             }
         };
-    }, [apiKey]);
+    }, [apiKey, apiEndpoint]);
 
     return (
         <div className="editor-container">
@@ -107,11 +110,12 @@ export default function ReactPulseEditor({ apiKey, initialHtml = '', onChange })
 
 <script setup>
 import { ref, onMounted, onBeforeUnmount } from 'vue';
-import { initializePulseEditor } from './editor.js';
+import { initializePulseEditor } from './editor.mjs';
 import './editor.css';
 
 const props = defineProps({
   apiKey: String,
+  apiEndpoint: String,
   modelValue: String
 });
 const emit = defineEmits(['update:modelValue', 'change']);
@@ -128,6 +132,7 @@ onMounted(() => {
     sourceEl.value,
     {
       apiKey: props.apiKey,
+      apiEndpoint: props.apiEndpoint,
       floatingMenu: true,
       stats: true,
       onChange: (data) => {
@@ -156,15 +161,22 @@ onBeforeUnmount(() => {
 
 | Option | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
-| `apiKey` | `string` | `""` | Google Gemini API Key. If omitted, the editor looks at `window.geminiApiKey` or prompts the user via an interactive modal. |
-| `theme` | `string` | `"auto"` | `"light"`, `"dark"`, or `"auto"` (matches system preferences). |
-| `placeholder` | `string` | `""` | Ghost text shown when the editor is completely empty. |
-| `floatingMenu`| `boolean` | `true` | Enables the floating bubble selection toolbar on highlighted text. |
+| `apiKey` | `string` | `""` | Google Gemini API Key (sent via `x-goog-api-key` header). If omitted and no `apiEndpoint` is provided, falls back to `window.geminiApiKey`, `localStorage`, or a password-masked modal prompt. |
+| `apiEndpoint` | `string` | `""` | Custom backend proxy URL to forward Gemini requests securely without exposing API keys in the browser. |
+| `model` | `string` | `"gemini-2.5-flash"` | Gemini model identifier used when calling Google's endpoint directly. |
+| `theme` | `string` | `"auto"` | `"light"`, `"dark"`, or `"auto"` (automatically tracks OS `prefers-color-scheme: dark`). |
+| `locale` | `string` | auto | `"en"` or `"nl"`. Automatically inferred from `<html lang>` when omitted. |
+| `messages` | `object` | `{}` | Optional partial dictionary overriding any UI string in the active locale. |
+| `placeholder` | `string` | `""` | Ghost text shown when the editor has no text or media content. |
+| `ariaLabel` | `string` | localized | Custom `aria-label` applied to the editable content region. |
+| `floatingMenu` | `boolean` | `true` | Enables the floating bubble selection toolbar on highlighted text. |
 | `stats` | `boolean` | `true` | Shows word count, character count, and reading time in the bottom status bar. |
-| `language` | `string` | `""` | Initial code mode language (e.g. `"javascript"`, `"html"`, `"css"`, `"python"`, `"php"`, `"json"`). Empty string activates Rich Text mode. |
+| `sanitize` | `boolean` | `true` | Sanitizes HTML via the built-in allowlist sanitizer on `setContent()`, pastes, AI responses, Markdown imports, and source edits. |
+| `language` | `string` | `""` | Initial code mode language (`"javascript"`, `"typescript"`, `"html"`, `"css"`, `"python"`, `"php"`, `"json"`, `"sql"`, `"bash"`). Empty string activates Rich Text mode. |
+| `buttons` | `array` | default | Optional custom toolbar button configuration array. |
 | `onChange` | `function` | `undefined` | Callback invoked whenever editor content changes: `onChange({ html, text })`. |
 | `onInit` | `function` | `undefined` | Callback invoked when initialization finishes: `onInit({ controller })`. |
-| `onThemeChange` | `function` | `undefined` | Callback invoked on theme toggle: `onThemeChange({ isDark })`. |
+| `onThemeChange` | `function` | `undefined` | Callback invoked on theme change: `onThemeChange({ isDark, theme })`. |
 | `onModeChange` | `function` | `undefined` | Callback invoked when switching between Rich Text, Code Mode, or Source View: `onModeChange({ mode })`. |
 
 ---
@@ -173,33 +185,29 @@ onBeforeUnmount(() => {
 
 The object returned by `initializePulseEditor(...)` provides the following methods:
 
-- **`getContent()`**: Returns the current HTML string (or raw code string in Code Mode).
-- **`setContent(html)`**: Replaces the editor content with the specified HTML (or code).
-- **`getMarkdown()`**: Converts the current HTML content to clean Markdown string.
-- **`setMarkdown(markdownText)`**: Converts a Markdown string to HTML and loads it into the editor.
-- **`getText()`**: Returns the plain unformatted text content.
+- **`getContent()`**: Returns clean HTML (or raw code in Code Mode), automatically stripping transient search highlights or selection classes.
+- **`setContent(content)`**: Replaces the editor content with the specified HTML (sanitized by default) or code string.
+- **`getMarkdown()`**: Synchronously converts the current HTML content to a clean ATX Markdown string.
+- **`setMarkdown(markdownText)`**: Synchronously converts Markdown to sanitized HTML and loads it into the editor.
+- **`getText()`**: Returns plain unformatted text content (preserving folded lines in Code Mode).
 - **`getStats()`**: Returns `{ words: number, characters: number, readingTimeMinutes: number }`.
-- **`setTheme('dark' | 'light')`**: Changes the active theme dynamically.
-- **`setLanguage(lang)`**: Switches between Rich Text (`""`) and Code Mode (`"javascript"`, `"python"`, etc.).
+- **`setTheme('dark' | 'light' | 'auto')`**: Changes the active theme dynamically.
+- **`setLanguage(lang)`**: Switches between Rich Text (`""`) and Code Mode (`"javascript"`, `"sql"`, etc.), escaping raw code safely when returning to Rich Text.
+- **`setApiKey(apiKey)`**: Updates the instance's Gemini API key dynamically.
 - **`execCommand(command, value)`**: Executes any native or custom command programmatically (e.g., `'bold'`, `'insertHTML'`, `'toggleSearch'`).
 - **`focus()` / `blur()`**: Sets or removes focus from the editor content area.
-- **`on(event, handler)` / `off(event, handler)`**: Subscribes/unsubscribes to events (`'change'`, `'themeChange'`, `'modeChange'`).
-- **`destroy()`**: Cleans up DOM event listeners and removes injected subcomponents.
+- **`on(event, handler)` / `off(event, handler)`**: Subscribes/unsubscribes to events (`'change'`, `'themeChange'`, `'modeChange'`, `'init'`).
+- **`destroy()`**: Aborts all event listeners via `AbortController` and removes all injected DOM subcomponents cleanly.
 
 ---
 
-## 4. Generative AI Tools (Gemini 2.5)
+## 4. Generative AI Tools (Gemini 2.5) & Security Best Practices
 
-Pulse Editor includes built-in AI tools designed specifically for rich text editing:
+Pulse Editor includes 8 built-in AI commands (`ai-custom`, `ai-grammar`, `ai-expand`, `ai-tone`, `ai-summarize`, `ai-translate`, `ai-seo`, `ai-tags`):
 
-1. **Custom AI Prompt (`ai-custom`)**: Direct instructions for rewriting, extending, or generating content at the cursor.
-2. **Grammar & Spelling (`ai-grammar`)**: Accurately fixes typos, spelling, and grammar while retaining all HTML tags and styling.
-3. **Expand Text (`ai-expand`)**: Elaborates short notes or brief statements into a complete, coherent paragraph.
-4. **Tone Switcher (`ai-tone`)**: Restyles text into Professional, Casual, Persuasive, Academic, Concise, or Creative voice.
-5. **Summarize (`ai-summarize`)**: Distills selected text or entire document into executive bullet points or a concise synopsis.
-6. **Translate (`ai-translate`)**: Translates selected text to any selected language while keeping styling intact.
-7. **SEO Optimizer (`ai-seo`)**: Generates optimized headings, focus keywords, and meta description suggestions.
-8. **Tags & Taxonomy (`ai-tags`)**: Recommends category badges and keyword hashtags based on the document content.
+- **Production Security:** In production deployments, configure `apiEndpoint: '/api/pulse-ai'` pointing to your own server route that injects your Gemini API key server-side and forwards the JSON payload to `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent`.
+- **Output Sanitization:** All AI responses are passed through `PulseEditor.sanitizeHtml()` prior to DOM insertion to prevent prompt-injection XSS.
+- **Smart Retries:** Only transient network failures and HTTP `429`/`5xx` responses are retried; authentication (`401`/`403`) and client errors (`400`/`404`) fail immediately with clear feedback.
 
 ---
 
@@ -209,10 +217,12 @@ Pulse Editor includes built-in AI tools designed specifically for rich text edit
 - `Ctrl + I` / `Cmd + I`: *Italic*
 - `Ctrl + U` / `Cmd + U`: <u>Underline</u>
 - `Ctrl + K` / `Cmd + K`: Insert or Edit Link
-- `Ctrl + F` / `Cmd + F`: Open Search & Replace
-- `Ctrl + H` / `Cmd + H`: Open Search & Replace
-- `Ctrl + Z` / `Cmd + Z`: Undo
-- `Ctrl + Y` / `Cmd + Y`: Redo
+- `Ctrl + Alt + 1` / `2` / `3`: Heading 1 / 2 / 3
+- `Ctrl + Alt + 0`: Paragraph (Normal)
+- `Ctrl + Shift + 8`: Bulleted List
+- `Ctrl + Shift + 7`: Numbered List
+- `Ctrl + F` / `Ctrl + H`: Open Search & Replace
+- `Ctrl + Z` / `Ctrl + Y`: Undo / Redo
 - `Ctrl + /` / `Cmd + /`: Open Shortcuts Dialog
 - `Tab`: Indent 4 spaces (in Code Mode)
-- `Esc`: Close open modal dialog or search panel
+- `Esc`: Close Search Panel, exit Fullscreen, or close open modal dialog
