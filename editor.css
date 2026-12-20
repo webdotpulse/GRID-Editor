@@ -522,8 +522,12 @@ dialog.pulse-dialog[data-contrast="high"] {
 .editor-container.fullscreen-mode .editor-content-area,
 .editor-container.fullscreen-mode .source-view {
     flex: 1 1 0;
-    height: 100% !important;
+    height: auto !important;
     max-height: none !important;
+}
+
+.editor-container.fullscreen-mode .source-view {
+    resize: none;
 }
 
 /* --------------------------------------------------------------------------
@@ -867,6 +871,166 @@ dialog.pulse-dialog .dialog-btn:focus-visible {
     margin: 0.25rem 0;
 }
 
+/* --------------------------------------------------------------------------
+ * Text Color Picker Popover (GRID Suite M3 Swatches + Custom Color Input)
+ * -------------------------------------------------------------------------- */
+.pulse-editor-toolbar .btn.btn-color-trigger {
+    flex-direction: column;
+    gap: 2px;
+    padding-block: 0.25rem;
+}
+
+.pulse-editor-toolbar .pulse-color-indicator {
+    display: block;
+    width: 1rem;
+    height: 3px;
+    border-radius: var(--pulse-radius-full);
+    background-color: var(--pulse-primary);
+    margin-inline-start: 0;
+}
+
+.pulse-color-popover {
+    display: none;
+    position: absolute;
+    top: calc(100% + 6px);
+    inset-inline-start: 0;
+    width: 15.75rem;
+    background-color: var(--pulse-elevated-bg);
+    border: 1px solid var(--pulse-border);
+    border-radius: var(--pulse-radius-lg);
+    box-shadow: var(--pulse-shadow-lg);
+    padding: 0.75rem;
+    z-index: 1060;
+    flex-direction: column;
+    gap: 0.625rem;
+    animation: pulseFadeIn 150ms var(--pulse-ease-spatial);
+}
+
+.pulse-color-popover.show {
+    display: flex;
+}
+
+.pulse-color-header {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--pulse-text-muted);
+}
+
+.pulse-color-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 0.375rem;
+}
+
+.pulse-color-swatch {
+    width: 1.625rem;
+    height: 1.625rem;
+    padding: 0;
+    border-radius: var(--pulse-radius-full);
+    border: 1.5px solid color-mix(in srgb, var(--pulse-text) 18%, transparent);
+    cursor: pointer;
+    transition:
+        transform 120ms var(--pulse-ease-spatial),
+        box-shadow 150ms var(--pulse-ease-effects);
+}
+
+.pulse-color-swatch:hover {
+    transform: scale(1.12);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.pulse-color-swatch:focus-visible {
+    outline: 2px solid var(--pulse-primary);
+    outline-offset: 2px;
+}
+
+.pulse-color-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--pulse-border);
+}
+
+.pulse-color-custom {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.25rem 0.5rem 0.25rem 0.3rem;
+    border-radius: var(--pulse-radius-sm);
+    border: 1px solid var(--pulse-input-border);
+    background-color: var(--pulse-bg);
+    color: var(--pulse-text);
+    cursor: pointer;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.pulse-color-custom:focus-within {
+    border-color: var(--pulse-primary);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--pulse-primary) 26%, transparent);
+}
+
+.pulse-color-native {
+    width: 1.375rem;
+    height: 1.375rem;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    border-radius: var(--pulse-radius-xs);
+}
+
+.pulse-color-native::-webkit-color-swatch-wrapper {
+    padding: 0;
+}
+
+.pulse-color-native::-webkit-color-swatch {
+    border: 1px solid var(--pulse-border);
+    border-radius: var(--pulse-radius-xs);
+}
+
+.pulse-color-hex {
+    font-family: var(--pulse-mono-font);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.75rem;
+    color: var(--pulse-text);
+}
+
+.pulse-color-reset {
+    border: 1px solid var(--pulse-border);
+    background-color: var(--pulse-surface);
+    color: var(--pulse-text);
+    border-radius: var(--pulse-radius-full);
+    padding: 0.35rem 0.75rem;
+    font-family: inherit;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+        background-color 150ms var(--pulse-ease-effects),
+        border-color 150ms var(--pulse-ease-effects);
+}
+
+.pulse-color-reset:hover {
+    background-color: var(--pulse-surface-hover);
+    border-color: var(--pulse-primary);
+}
+
+.pulse-color-reset:focus-visible {
+    outline: 2px solid var(--pulse-primary);
+    outline-offset: 2px;
+}
+
+[data-contrast="high"] .pulse-color-popover,
+.editor-container[data-contrast="high"] .pulse-color-popover {
+    border-width: 1.5px;
+    border-color: var(--pulse-input-border);
+}
+
 @keyframes pulseFadeIn {
     from { opacity: 0; transform: translateY(-4px); }
     to { opacity: 1; transform: translateY(0); }
@@ -1142,13 +1306,27 @@ dialog.pulse-dialog .dialog-btn:focus-visible {
 .source-view {
     font-family: var(--pulse-mono-font);
     font-size: 0.875rem;
+    line-height: 1.6;
     color: var(--pulse-text);
-    background-color: var(--pulse-surface);
+    background-color: var(--pulse-bg);
     white-space: pre-wrap;
     word-wrap: break-word;
     display: none;
     border: none;
+    margin: 0;
+    padding: 1.25rem 1.5rem;
+    tab-size: 2;
     resize: vertical;
+    flex: none;
+}
+
+.source-view:focus-visible {
+    outline: none;
+}
+
+.source-view:last-child {
+    border-end-start-radius: calc(var(--pulse-radius-lg) - 1px);
+    border-end-end-radius: calc(var(--pulse-radius-lg) - 1px);
 }
 
 /* --------------------------------------------------------------------------
@@ -1625,12 +1803,18 @@ dialog.pulse-dialog kbd,
 @media (forced-colors: active) {
     .editor-container,
     .pulse-editor-dropdown-content,
+    .pulse-color-popover,
     .pulse-floating-toolbar,
     .pulse-image-toolbar,
     .pulse-search-panel,
     dialog.pulse-dialog {
         border: 1px solid CanvasText;
         forced-color-adjust: auto;
+    }
+
+    .pulse-color-swatch,
+    .pulse-color-indicator {
+        forced-color-adjust: none;
     }
 
     .pulse-editor-toolbar .btn.active,

@@ -105,6 +105,8 @@
             codeBlockInputTitle: 'Insert Code',
             codeBlockPlaceholder: '// Paste your code here...',
             foreColor: 'Text Color',
+            foreColorCustom: 'Custom',
+            foreColorReset: 'Default',
             hr: 'Horizontal Rule',
             removeFormat: 'Clear Formatting',
             undo: 'Undo (Ctrl+Z)',
@@ -150,6 +152,7 @@
             charPlural: 'chars',
             readingTime: 'min read',
             richTextBadge: 'Rich Text',
+            sourceBadge: 'HTML',
             toolbarAria: 'Editor formatting toolbar',
             floatingToolbarAria: 'Text selection toolbar',
             imageToolbarAria: 'Image formatting controls',
@@ -254,6 +257,8 @@
             codeBlockInputTitle: 'Code Invoegen',
             codeBlockPlaceholder: '// Plak hier uw code...',
             foreColor: 'Tekstkleur',
+            foreColorCustom: 'Aangepast',
+            foreColorReset: 'Standaard',
             hr: 'Horizontale lijn',
             removeFormat: 'Opmaak wissen',
             undo: 'Ongedaan maken (Ctrl+Z)',
@@ -299,6 +304,7 @@
             charPlural: 'tekens',
             readingTime: 'min leestijd',
             richTextBadge: 'Rich Text',
+            sourceBadge: 'HTML',
             toolbarAria: 'Opmaakwerkbalk',
             floatingToolbarAria: 'Tekstselectie werkbalk',
             imageToolbarAria: 'Afbeeldingsopties',
@@ -549,6 +555,7 @@
         undo: wrapSvg('<path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/>'),
         redo: wrapSvg('<path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3L21 13"/>'),
         code: wrapSvg('<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>'),
+        source: wrapSvg('<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/><line x1="14" x2="10" y1="4" y2="20"/>'),
         table: wrapSvg('<rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><line x1="3" x2="21" y1="9" y2="9"/><line x1="9" x2="9" y1="9" y2="21"/>'),
         hr: wrapSvg('<line x1="3" x2="21" y1="12" y2="12"/>'),
         clear: wrapSvg('<path d="M12 2v4"/><path d="m4.93 4.93 2.83 2.83"/><path d="M2 12h4"/><path d="m4.93 19.07 2.83-2.83"/><path d="M12 22v-4"/><path d="m19.07 19.07-2.83-2.83"/><path d="M22 12h-4"/><path d="m19.07 4.93-2.83 2.83"/>'),
@@ -2011,15 +2018,15 @@
             { svg: ICONS.theme, command: 'toggleTheme', title: t.themeToggle, type: 'action' },
             { svg: ICONS.help, command: 'showShortcuts', title: t.shortcuts, type: 'action' },
             { svg: ICONS.maximize, command: 'toggleFullscreen', title: t.fullscreenEnter, type: 'action' },
-            ...(sourceView ? [{ svg: ICONS.code, command: 'toggleSource', title: t.sourceView, type: 'action' }] : [])
+            ...(sourceView ? [{ svg: ICONS.source, command: 'toggleSource', title: t.sourceView, type: 'action' }] : [])
         ];
 
         const commands = Array.isArray(options.buttons) ? options.buttons : defaultCommands;
 
         const closeAllDropdowns = () => {
             if (!toolbar) return;
-            toolbar.querySelectorAll('.pulse-editor-dropdown-content.show').forEach(d => d.classList.remove('show'));
-            toolbar.querySelectorAll('.btn-dropdown-toggle[aria-expanded="true"]').forEach(b => b.setAttribute('aria-expanded', 'false'));
+            toolbar.querySelectorAll('.pulse-editor-dropdown-content.show, .pulse-color-popover.show').forEach(d => d.classList.remove('show'));
+            toolbar.querySelectorAll('.btn-dropdown-toggle[aria-expanded="true"], .btn-color-trigger[aria-expanded="true"]').forEach(b => b.setAttribute('aria-expanded', 'false'));
         };
 
         // Single scoped document click listener for closing dropdowns & image selection
@@ -2168,28 +2175,190 @@
             button.innerHTML = content;
 
             if (config.command === 'foreColor') {
-                const colorInput = document.createElement('input');
-                colorInput.type = 'color';
-                colorInput.tabIndex = -1;
-                colorInput.setAttribute('aria-hidden', 'true');
-                colorInput.style.position = 'absolute';
-                colorInput.style.opacity = '0';
-                colorInput.style.width = '1px';
-                colorInput.style.height = '1px';
-                colorInput.style.pointerEvents = 'none';
+                const colorWrap = document.createElement('div');
+                colorWrap.className = 'pulse-editor-dropdown pulse-color-dropdown';
 
-                button.style.position = 'relative';
-                button.appendChild(colorInput);
+                button.classList.add('btn-color-trigger');
+                button.setAttribute('aria-haspopup', 'true');
+                button.setAttribute('aria-expanded', 'false');
+                button.innerHTML = `${content}<span class="pulse-color-indicator" aria-hidden="true"></span>`;
 
-                colorInput.addEventListener('input', (e) => {
+                const indicator = button.querySelector('.pulse-color-indicator');
+                let savedColorRange = null;
+
+                const captureColorRange = () => {
+                    const sel = window.getSelection();
+                    if (sel && sel.rangeCount > 0 && editor.contains(sel.getRangeAt(0).commonAncestorContainer)) {
+                        savedColorRange = sel.getRangeAt(0).cloneRange();
+                        lastEditorRange = savedColorRange.cloneRange();
+                    } else if (lastEditorRange && editor.contains(lastEditorRange.commonAncestorContainer)) {
+                        savedColorRange = lastEditorRange.cloneRange();
+                    }
+                };
+
+                const restoreColorRange = () => {
                     editor.focus();
-                    document.execCommand('foreColor', false, e.target.value);
+                    if (savedColorRange && editor.contains(savedColorRange.commonAncestorContainer)) {
+                        const sel = window.getSelection();
+                        sel.removeAllRanges();
+                        sel.addRange(savedColorRange);
+                    }
+                };
+
+                const applyPickedColor = (colorVal, closeAfter = false) => {
+                    if (sourceMode || currentLang) return;
+                    restoreColorRange();
+                    applyForeColorValue(colorVal);
+                    // Re-capture active selection so picking multiple swatches/dragging custom color keeps targeting the same text
+                    const sel = window.getSelection();
+                    if (sel && sel.rangeCount > 0 && editor.contains(sel.getRangeAt(0).commonAncestorContainer)) {
+                        savedColorRange = sel.getRangeAt(0).cloneRange();
+                        lastEditorRange = savedColorRange.cloneRange();
+                    }
+                    if (indicator) {
+                        indicator.style.backgroundColor = colorVal || '';
+                    }
+                    if (closeAfter) {
+                        closeAllDropdowns();
+                    }
                     syncContent();
+                    updateToolbarState();
+                };
+
+                const popover = document.createElement('div');
+                popover.className = 'pulse-color-popover';
+                popover.setAttribute('role', 'dialog');
+                popover.setAttribute('aria-label', config.title || t.foreColor);
+
+                const headerEl = document.createElement('div');
+                headerEl.className = 'pulse-color-header';
+                headerEl.textContent = config.title || t.foreColor;
+                popover.appendChild(headerEl);
+
+                const swatchGrid = document.createElement('div');
+                swatchGrid.className = 'pulse-color-grid';
+                const swatches = [
+                    { hex: '#142422', name: 'Deep Pine' },
+                    { hex: '#455e5a', name: 'Muted Pine' },
+                    { hex: '#0f766e', name: 'GRID Teal' },
+                    { hex: '#047857', name: 'GRID Emerald' },
+                    { hex: '#1d4ed8', name: 'Cobalt Blue' },
+                    { hex: '#6d28d9', name: 'Violet' },
+                    { hex: '#b91c1c', name: 'Crimson' },
+                    { hex: '#b45309', name: 'Amber' },
+                    { hex: '#0284c7', name: 'Aqua Blue' },
+                    { hex: '#2dd4bf', name: 'Bright Teal' },
+                    { hex: '#34d399', name: 'Bright Emerald' },
+                    { hex: '#38bdf8', name: 'Sky Blue' },
+                    { hex: '#fbbf24', name: 'Gold' },
+                    { hex: '#f87171', name: 'Coral Red' }
+                ];
+
+                swatches.forEach(({ hex, name }) => {
+                    const sw = document.createElement('button');
+                    sw.type = 'button';
+                    sw.className = 'pulse-color-swatch';
+                    sw.dataset.color = hex;
+                    sw.title = `${name} (${hex})`;
+                    sw.setAttribute('aria-label', `${name} ${hex}`);
+                    sw.style.backgroundColor = hex;
+                    bindToolbarAction(sw, () => {
+                        customInput.value = hex;
+                        hexLabel.textContent = hex.toUpperCase();
+                        applyPickedColor(hex, true);
+                    });
+                    swatchGrid.appendChild(sw);
+                });
+                popover.appendChild(swatchGrid);
+
+                const footerEl = document.createElement('div');
+                footerEl.className = 'pulse-color-footer';
+
+                const customLabel = document.createElement('label');
+                customLabel.className = 'pulse-color-custom';
+
+                const customInput = document.createElement('input');
+                customInput.type = 'color';
+                customInput.className = 'pulse-color-native';
+                customInput.value = '#0f766e';
+                customInput.setAttribute('aria-label', `${t.foreColor} — ${t.foreColorCustom}`);
+
+                const hexLabel = document.createElement('span');
+                hexLabel.className = 'pulse-color-hex';
+                hexLabel.textContent = '#0F766E';
+
+                customLabel.append(customInput, hexLabel);
+
+                // Native color input is OUTSIDE the trigger <button> and stops propagation cleanly
+                customInput.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    captureColorRange();
                 }, { signal });
 
-                bindToolbarAction(button, () => {
-                    if (!sourceMode && !currentLang) colorInput.click();
+                const onNativeColorPick = (e) => {
+                    const val = e.target.value;
+                    hexLabel.textContent = val.toUpperCase();
+                    applyPickedColor(val, false);
+                };
+                customInput.addEventListener('input', onNativeColorPick, { signal });
+                customInput.addEventListener('change', onNativeColorPick, { signal });
+
+                const resetBtn = document.createElement('button');
+                resetBtn.type = 'button';
+                resetBtn.className = 'pulse-color-reset';
+                resetBtn.textContent = t.foreColorReset;
+                bindToolbarAction(resetBtn, () => {
+                    applyPickedColor(null, true);
                 });
+
+                footerEl.append(customLabel, resetBtn);
+                popover.appendChild(footerEl);
+
+                button.addEventListener('mousedown', (e) => {
+                    e.preventDefault();
+                    captureColorRange();
+                }, { signal });
+
+                const alignPopoverToContainer = (pop) => {
+                    pop.style.insetInlineStart = '';
+                    pop.style.insetInlineEnd = '';
+                    const popRect = pop.getBoundingClientRect();
+                    const contRect = container.getBoundingClientRect();
+                    if (popRect.right > contRect.right - 8) {
+                        pop.style.insetInlineStart = 'auto';
+                        pop.style.insetInlineEnd = '0';
+                        const flippedRect = pop.getBoundingClientRect();
+                        if (flippedRect.left < contRect.left + 8) {
+                            pop.style.insetInlineEnd = '';
+                            pop.style.insetInlineStart = `${Math.max(0, contRect.left + 8 - pop.parentElement.getBoundingClientRect().left)}px`;
+                        }
+                    }
+                };
+
+                button.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    if (sourceMode || currentLang) return;
+                    captureColorRange();
+                    const isShown = popover.classList.contains('show');
+                    closeAllDropdowns();
+                    if (!isShown) {
+                        popover.classList.add('show');
+                        button.setAttribute('aria-expanded', 'true');
+                        alignPopoverToContainer(popover);
+                    }
+                }, { signal });
+
+                colorWrap.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape' && popover.classList.contains('show')) {
+                        e.preventDefault();
+                        closeAllDropdowns();
+                        button.focus();
+                    }
+                }, { signal });
+
+                colorWrap.append(button, popover);
+                return colorWrap;
             } else {
                 bindToolbarAction(button, () => {
                     handleCommand(config.command, config);
@@ -2215,9 +2384,84 @@
         }
 
         // ---------------------------------------------------------
+        // TEXT COLOR HELPER (Preserves Selection & Supports Clean Theme Reset)
+        // ---------------------------------------------------------
+        const applyForeColorValue = (colorVal) => {
+            if (!colorVal) {
+                // Reset text color to theme-adaptive default without baking #000000 into dark mode
+                const sel = window.getSelection();
+                if (sel && sel.rangeCount > 0 && !sel.isCollapsed && editor.contains(sel.getRangeAt(0).commonAncestorContainer)) {
+                    const range = sel.getRangeAt(0);
+                    const frag = range.extractContents();
+                    const stripColor = (rootNode) => {
+                        rootNode.querySelectorAll('[style], font[color]').forEach(el => {
+                            if (el.tagName === 'FONT') {
+                                el.removeAttribute('color');
+                            }
+                            if (el.style && el.style.color) {
+                                el.style.removeProperty('color');
+                                if (!el.getAttribute('style') || !el.getAttribute('style').trim()) {
+                                    el.removeAttribute('style');
+                                }
+                            }
+                            if ((el.tagName === 'SPAN' || el.tagName === 'FONT') && el.attributes.length === 0) {
+                                const parent = el.parentNode;
+                                if (parent) {
+                                    while (el.firstChild) parent.insertBefore(el.firstChild, el);
+                                    el.remove();
+                                }
+                            }
+                        });
+                    };
+                    stripColor(frag);
+                    const wrapSpan = document.createElement('span');
+                    wrapSpan.appendChild(frag);
+                    range.insertNode(wrapSpan);
+                    // Unwrap helper span while keeping selection over restored nodes
+                    const newRange = document.createRange();
+                    const first = wrapSpan.firstChild;
+                    const last = wrapSpan.lastChild;
+                    const parent = wrapSpan.parentNode;
+                    if (parent && first && last) {
+                        while (wrapSpan.firstChild) parent.insertBefore(wrapSpan.firstChild, wrapSpan);
+                        wrapSpan.remove();
+                        newRange.setStartBefore(first);
+                        newRange.setEndAfter(last);
+                        sel.removeAllRanges();
+                        sel.addRange(newRange);
+                    }
+                    // Also clear color on an enclosing single colored span/font if entire text was inside it
+                    let anc = newRange.commonAncestorContainer;
+                    if (anc && anc.nodeType === 3) anc = anc.parentNode;
+                    while (anc && anc !== editor && editor.contains(anc)) {
+                        if ((anc.tagName === 'FONT' && anc.hasAttribute('color')) || (anc.tagName === 'SPAN' && anc.style && anc.style.color)) {
+                            if (anc.textContent === sel.toString()) {
+                                anc.removeAttribute('color');
+                                if (anc.style) anc.style.removeProperty('color');
+                                if (anc.getAttribute('style') === '') anc.removeAttribute('style');
+                            }
+                        }
+                        anc = anc.parentNode;
+                    }
+                }
+                return;
+            }
+            try {
+                document.execCommand('styleWithCSS', false, true);
+            } catch (e) {}
+            document.execCommand('foreColor', false, colorVal);
+            try {
+                document.execCommand('styleWithCSS', false, false);
+            } catch (e) {}
+        };
+
+        // ---------------------------------------------------------
         // CLEAN HTML HELPER (Strips Transient Search Marks & Selection Classes)
         // ---------------------------------------------------------
         const getCleanHtml = () => {
+            if (sourceMode && sourceView) {
+                return currentLang ? sourceView.value : (sanitizeEnabled ? sanitizeHtml(sourceView.value) : sourceView.value);
+            }
             if (currentLang) return getCodeLinesText(editor);
             const clone = editor.cloneNode(true);
             clone.querySelectorAll('mark.search-match').forEach(mark => {
@@ -2623,6 +2867,15 @@
                 return;
             }
 
+            // TEXT COLOR COMMAND (Programmatic execCommand('foreColor', '#0f766e'))
+            if (command === 'foreColor') {
+                restoreSelection();
+                applyForeColorValue(config.value || null);
+                syncContent();
+                updateToolbarState();
+                return;
+            }
+
             // STANDARD FORMATTING COMMANDS
             restoreSelection();
             if (config.value) {
@@ -2639,11 +2892,15 @@
         // ---------------------------------------------------------
         const toggleSourceView = () => {
             if (!sourceView) return;
+            closeAllDropdowns();
             deselectImage();
             hideFloatingToolbar();
             sourceMode = !sourceMode;
             const btn = toolbar ? toolbar.querySelector('button[data-command="toggleSource"]') : null;
-            if (btn) btn.classList.toggle('active', sourceMode);
+            if (btn) {
+                btn.classList.toggle('active', sourceMode);
+                btn.setAttribute('aria-pressed', String(sourceMode));
+            }
 
             if (toolbar) {
                 toolbar.querySelectorAll('button').forEach(b => {
@@ -2654,12 +2911,38 @@
             }
 
             if (sourceMode) {
-                sourceView.value = getCleanHtml();
+                const prevHeight = editor.offsetHeight;
+                // Read editor HTML cleanly before switching getCleanHtml() to sourceMode
+                sourceMode = false;
+                const rawHtml = getCleanHtml();
+                sourceMode = true;
+
+                // Normalize common leading indentation from template markup for crisp readability
+                const htmlLines = rawHtml.replace(/\r\n?/g, '\n').replace(/^\n+|\n+$/g, '').split('\n');
+                let minIndent = Infinity;
+                htmlLines.forEach(line => {
+                    if (line.trim().length > 0) {
+                        const m = line.match(/^[ \t]*/);
+                        const len = m ? m[0].length : 0;
+                        if (len > 0 && len < minIndent) minIndent = len;
+                    }
+                });
+                const cleanedHtml = (minIndent > 0 && minIndent < Infinity)
+                    ? htmlLines.map(line => (line.trim().length === 0 ? '' : (line.length >= minIndent && /^[ \t]+$/.test(line.slice(0, minIndent)) ? line.slice(minIndent) : line.replace(/^[ \t]+/, '')))).join('\n')
+                    : htmlLines.join('\n').trim();
+
+                sourceView.value = cleanedHtml;
                 editor.style.display = 'none';
                 if (currentLang) gutter.style.display = 'none';
+                if (wrapper && !wrapper.contains(sourceView)) {
+                    wrapper.style.display = 'none';
+                }
                 sourceView.style.display = 'block';
-                sourceView.style.height = `${editor.offsetHeight || 380}px`;
+                sourceView.style.height = `${Math.max(prevHeight || 380, 380)}px`;
+                updateStats();
                 sourceView.focus();
+                sourceView.setSelectionRange(0, 0);
+                sourceView.scrollTop = 0;
             } else {
                 if (currentLang) {
                     editor.innerHTML = tokenizeText(sourceView.value, currentLang, searchQuery, useRegex);
@@ -2670,12 +2953,21 @@
                     editor.innerHTML = nextHtml || '<p><br></p>';
                 }
                 sourceView.style.display = 'none';
+                if (wrapper) wrapper.style.display = '';
                 editor.style.display = 'block';
                 editor.focus();
                 syncContent();
             }
             triggerEvent('modeChange', { mode: sourceMode ? 'source' : (currentLang || 'rich-text') });
         };
+
+        if (sourceView) {
+            sourceView.addEventListener('input', () => {
+                if (!sourceMode || isDestroyed) return;
+                updateStats();
+                triggerEvent('change', { html: getCleanHtml(), text: getPlainText() });
+            }, { signal });
+        }
 
         // ---------------------------------------------------------
         // TOOLBAR & FLOATING SELECTION STATE
@@ -2757,7 +3049,10 @@
         // ---------------------------------------------------------
         // STATS BAR UPDATE
         // ---------------------------------------------------------
-        const getPlainText = () => currentLang ? getCodeLinesText(editor) : (editor.innerText || '');
+        const getPlainText = () => {
+            if (sourceMode && sourceView) return sourceView.value || '';
+            return currentLang ? getCodeLinesText(editor) : (editor.innerText || '');
+        };
 
         const updateStats = () => {
             updateEmptyState();
@@ -2775,7 +3070,7 @@
             if (wEl) wEl.textContent = `${words} ${words === 1 ? t.wordSingular : t.wordPlural}`;
             if (cEl) cEl.textContent = `${chars} ${chars === 1 ? t.charSingular : t.charPlural}`;
             if (rEl) rEl.textContent = `${readingMin} ${t.readingTime}`;
-            if (bEl) bEl.textContent = currentLang ? currentLang.toUpperCase() : t.richTextBadge;
+            if (bEl) bEl.textContent = sourceMode ? t.sourceBadge : (currentLang ? currentLang.toUpperCase() : t.richTextBadge);
         };
 
         // ---------------------------------------------------------
@@ -3100,6 +3395,9 @@
         };
 
         const applyLanguageMode = (lang, { emit = true, sync = true } = {}) => {
+            if (sourceMode && sourceView) {
+                toggleSourceView();
+            }
             const prevLang = currentLang;
             const rawBefore = prevLang ? getCodeLinesText(editor) : (editor.innerText || '');
             currentLang = lang || '';
@@ -3388,6 +3686,13 @@
                 lastEditorRange = null;
                 deselectImage();
                 hideFloatingToolbar();
+                if (sourceMode && sourceView) {
+                    const nextVal = currentLang ? String(content ?? '') : (sanitizeEnabled ? sanitizeHtml(content || '') : (content || ''));
+                    sourceView.value = nextVal;
+                    updateStats();
+                    triggerEvent('change', { html: getCleanHtml(), text: getPlainText() });
+                    return;
+                }
                 if (currentLang) {
                     foldedStarts = new Set();
                     editor.innerHTML = tokenizeText(String(content ?? ''), currentLang, searchQuery, useRegex);
@@ -3489,6 +3794,12 @@
                 if (createdWrapper && wrapper.parentNode) {
                     wrapper.parentNode.insertBefore(editor, wrapper);
                     wrapper.remove();
+                } else if (wrapper) {
+                    wrapper.style.display = '';
+                }
+                editor.style.display = '';
+                if (sourceView) {
+                    sourceView.style.display = 'none';
                 }
                 if (addedContainerClass) {
                     container.classList.remove('editor-container');

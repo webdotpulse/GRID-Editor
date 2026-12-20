@@ -471,6 +471,115 @@ def run_e2e_tests():
             assert grid_res["restoredLight"], "Editor must auto-sync back to light when host removes data-theme='dark'"
             print("✓ 9. GRID Suite M3 tokens, live host theme/contrast sync & dialog ARIA verified.")
 
+            # ---------------------------------------------------------
+            # 10. HTML Source View (Zero Empty Gap, Live Sync & Badge) & Text Color Picker
+            # ---------------------------------------------------------
+            source_and_color = page.evaluate("""() => {
+                const wrap = document.createElement('div');
+                wrap.className = 'editor-container';
+                const tb = document.createElement('div');
+                const el = document.createElement('div');
+                const src = document.createElement('textarea');
+                src.style.display = 'none';
+                wrap.append(tb, el, src);
+                document.body.appendChild(wrap);
+
+                const ed = initializePulseEditor(tb, el, src, { locale: 'nl' });
+                ed.setContent('<p>Hello color world</p>');
+
+                // 1) Text Color Picker (swatch + custom native input + reset)
+                const pNode = el.querySelector('p');
+                const r = document.createRange();
+                r.selectNodeContents(pNode);
+                const sel = window.getSelection();
+                sel.removeAllRanges();
+                sel.addRange(r);
+                document.dispatchEvent(new Event('selectionchange'));
+
+                const colorBtn = tb.querySelector('button[data-command="foreColor"]');
+                colorBtn.click();
+                const popover = tb.querySelector('.pulse-color-popover');
+                const popoverOpen = popover.classList.contains('show') && colorBtn.getAttribute('aria-expanded') === 'true';
+
+                // Click GRID Teal swatch
+                popover.querySelector('.pulse-color-swatch[data-color="#0f766e"]').click();
+                const htmlAfterSwatch = ed.getContent();
+                const popoverClosedAfterSwatch = !popover.classList.contains('show');
+
+                // Re-open & pick custom color via native color input (must preserve selection!)
+                colorBtn.click();
+                const nativeInput = popover.querySelector('.pulse-color-native');
+                nativeInput.value = '#b91c1c';
+                nativeInput.dispatchEvent(new Event('input', { bubbles: true }));
+                const htmlAfterCustom = ed.getContent();
+
+                // Click Reset ("Standaard") -> removes inline color cleanly
+                popover.querySelector('.pulse-color-reset').click();
+                const htmlAfterReset = ed.getContent();
+
+                // 2) HTML Source View toggle
+                const srcBtn = tb.querySelector('button[data-command="toggleSource"]');
+                const mainWrap = wrap.querySelector('.editor-main-wrap');
+                const badge = wrap.querySelector('.pulse-mode-badge');
+
+                srcBtn.click();
+                const wrapHiddenInSource = mainWrap.style.display === 'none';
+                const srcVisibleInSource = src.style.display === 'block';
+                const srcAriaPressed = srcBtn.getAttribute('aria-pressed');
+                const badgeInSource = badge.textContent;
+                const srcInitialVal = src.value;
+
+                // Edit HTML in Source View -> getContent() reflects live edit & exit renders sanitized HTML
+                src.value = '<p><strong>Source Edited</strong></p><script>window.__xss=99</script>';
+                src.dispatchEvent(new Event('input', { bubbles: true }));
+                const contentWhileInSource = ed.getContent();
+
+                srcBtn.click();
+                const wrapRestored = mainWrap.style.display !== 'none';
+                const srcHiddenAgain = src.style.display === 'none';
+                const htmlAfterSourceExit = ed.getContent();
+                const badgeAfterExit = badge.textContent;
+
+                ed.destroy();
+                wrap.remove();
+
+                return {
+                    popoverOpen,
+                    htmlAfterSwatch,
+                    popoverClosedAfterSwatch,
+                    htmlAfterCustom,
+                    htmlAfterReset,
+                    wrapHiddenInSource,
+                    srcVisibleInSource,
+                    srcAriaPressed,
+                    badgeInSource,
+                    srcInitialVal,
+                    contentWhileInSource,
+                    wrapRestored,
+                    srcHiddenAgain,
+                    htmlAfterSourceExit,
+                    badgeAfterExit
+                };
+            }""")
+            assert source_and_color["popoverOpen"], "Text color button must open GRID M3 color popover"
+            assert "15, 118, 110" in source_and_color["htmlAfterSwatch"] or "#0f766e" in source_and_color["htmlAfterSwatch"].lower(), \
+                f"Swatch must apply #0f766e text color: {source_and_color['htmlAfterSwatch']}"
+            assert source_and_color["popoverClosedAfterSwatch"]
+            assert "185, 28, 28" in source_and_color["htmlAfterCustom"] or "#b91c1c" in source_and_color["htmlAfterCustom"].lower(), \
+                f"Custom color input must preserve selection and apply #b91c1c: {source_and_color['htmlAfterCustom']}"
+            assert "color:" not in source_and_color["htmlAfterReset"].lower() and "color=" not in source_and_color["htmlAfterReset"].lower(), \
+                f"Reset button must strip text color cleanly: {source_and_color['htmlAfterReset']}"
+            assert source_and_color["wrapHiddenInSource"], "Source view must hide .editor-main-wrap to avoid blank 380px gap"
+            assert source_and_color["srcVisibleInSource"] and source_and_color["srcAriaPressed"] == "true"
+            assert source_and_color["badgeInSource"] == "HTML"
+            assert "Hello color world" in source_and_color["srcInitialVal"]
+            assert "<script" not in source_and_color["contentWhileInSource"] and "Source Edited" in source_and_color["contentWhileInSource"]
+            assert source_and_color["wrapRestored"] and source_and_color["srcHiddenAgain"]
+            assert "<strong>Source Edited</strong>" in source_and_color["htmlAfterSourceExit"]
+            assert "<script" not in source_and_color["htmlAfterSourceExit"]
+            assert source_and_color["badgeAfterExit"] == "Rich Text"
+            print("✓ 10. HTML Source View & Text Color Picker verified (zero gap, live sync, swatches, custom & reset).")
+
             assert not page_errors, f"Unexpected page errors: {page_errors}"
             browser.close()
             print("\n🎉 ALL BROWSER E2E TESTS PASSED SUCCESSFULLY!")
