@@ -9,7 +9,7 @@ import re
 import sys
 
 def test_file_existence():
-    files = ['editor.js', 'editor.css', 'demo.html', 'README.md', 'rmanual.md']
+    files = ['editor.js', 'editor.css', 'grid-m3-tokens.css', 'demo.html', 'README.md', 'rmanual.md']
     for f in files:
         assert os.path.exists(f), f"File {f} does not exist"
     print("✓ All core repository files exist.")
@@ -46,7 +46,62 @@ def test_css_design_system():
     for cls in required_classes:
         assert cls in css, f"Missing CSS class: {cls}"
 
-    print("✓ CSS design system and classes validated.")
+    # Verify GRID Suite Unified Material Design 3 alignment & host-token safety
+    grid_m3_checks = [
+        '--md-sys-color-surface-container',
+        '--md-sys-color-on-surface',
+        '--md-sys-color-primary',
+        '--md-sys-color-on-primary',
+        '--md-sys-color-primary-container',
+        '--md-sys-color-on-primary-container',
+        '--md-sys-color-outline',
+        '--md-sys-color-outline-variant',
+        '--md-sys-color-error',
+        '--md-sys-color-scrim',
+        '--grid-cta-gradient',
+        '[data-theme="dark"]',
+        '[data-bs-theme="dark"]',
+        '[data-contrast="medium"]',
+        '[data-contrast="high"]',
+        '@media (prefers-contrast: more)',
+        '@media (any-pointer: coarse)',
+        '@media (forced-colors: active)',
+        '@media (prefers-reduced-motion: reduce)'
+    ]
+    for token in grid_m3_checks:
+        assert token in css, f"Missing GRID Suite M3 contract in editor.css: {token}"
+
+    # Host-token safety: editor.css must NEVER declare --md-sys-* on :root
+    root_block = re.search(r':root\s*(?:,[^{]+)?\{([^}]*)\}', css)
+    assert root_block is not None
+    assert not re.search(r'^\s*--md-sys-', root_block.group(1), re.MULTILINE), \
+        "editor.css must not declare --md-sys-* variables on :root (would clobber host tokens)"
+
+    # Ensure zero legacy Pulse indigo/purple/slate hex leaks remain
+    legacy_hexes = ['#6366f1', '#4f46e5', '#7c3aed', '#a855f7', '#9333ea', '#0f172a', '#1e293b']
+    css_lower = css.lower()
+    for bad_hex in legacy_hexes:
+        assert bad_hex not in css_lower, f"Legacy non-GRID color {bad_hex} found in editor.css"
+
+    # Validate shared grid-m3-tokens.css parity
+    with open('grid-m3-tokens.css', 'r', encoding='utf-8') as f:
+        tokens_css = f.read()
+    for expected in [
+        '--md-sys-color-surface: #f3f7f6',
+        '--md-sys-color-surface: #091113',
+        '--md-sys-color-primary: #0f766e',
+        '--md-sys-color-primary: #10b981',
+        '--grid-cta-gradient:',
+        '[data-contrast="medium"]',
+        '[data-contrast="high"]',
+        '@media (prefers-contrast: more)',
+        '@media (prefers-reduced-motion: reduce)',
+        '.m3-state-layer',
+        '.m3-touch-target'
+    ]:
+        assert expected in tokens_css, f"Missing GRID Suite M3 token in grid-m3-tokens.css: {expected}"
+
+    print("✓ CSS design system, GRID Suite M3 tokens, and host-token safety validated.")
 
 def test_js_syntax_and_exports():
     with open('editor.js', 'r', encoding='utf-8') as f:
@@ -96,13 +151,17 @@ def test_html_demo_structure():
         html = f.read()
 
     assert 'editor.css' in html
+    assert 'grid-m3-tokens.css' in html
     assert 'editor.js' in html
     assert 'initializePulseEditor' in html
     assert 'lang-select' in html
     assert 'Pulse Editor 2.0' in html
     assert 'pulse-table' in html
+    assert 'data-contrast-choice' in html
+    for bad_hex in ['#6366f1', '#4f46e5', '#7c3aed', '#0f172a']:
+        assert bad_hex not in html.lower(), f"Legacy non-GRID color {bad_hex} found in demo.html"
 
-    print("✓ demo.html structure validated.")
+    print("✓ demo.html structure and GRID Suite M3 alignment validated.")
 
 def test_regex_tokenizer_patterns():
     # Test token rules logic

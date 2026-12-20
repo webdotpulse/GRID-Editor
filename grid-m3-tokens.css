@@ -1,0 +1,374 @@
+/**
+ * ============================================================================
+ * GRID Suite Unified Material Design 3 Semantic Token Bridge — GRID-Editor
+ * Shared contract across GRID-OCPP-CPMS, GRID-EMS, GRID-EMS-SERVER,
+ * GRID-CALENDAR, GRID-MAIL, GRID-AREI, and GRID-Editor.
+ *
+ * - Seeded from GRID Brand Teal (#0D9488) & Emerald (#00B87C)
+ * - 5-tier tonal surface ladder (Light Mint & Deep Pine-Obsidian Dark)
+ * - WCAG 2.2 AA/AAA contrast-verified roles (Standard / Medium / High tiers)
+ * - M3 State Layers (0.08 / 0.10 / 0.10 / 0.16) & unclipped 48x48dp touch targets
+ * - M3 Inverse-Surface Snackbars, Visible Focus Rings & Reduced-Motion Gate
+ * ============================================================================
+ */
+
+:root,
+[data-theme="light"],
+[data-bs-theme="light"] {
+  color-scheme: light;
+
+  /* M3 Surface & Outline Hierarchy (Light Mint) */
+  --md-sys-color-surface: #f3f7f6;
+  --md-sys-color-surface-dim: #dce6e4;
+  --md-sys-color-surface-bright: #f8fbfa;
+  --md-sys-color-surface-container-lowest: #ffffff;
+  --md-sys-color-surface-container-low: #f4f9f7;
+  --md-sys-color-surface-container: #edf4f2;
+  --md-sys-color-surface-container-high: #e8f1ee;
+  --md-sys-color-surface-container-highest: #e3ece9;
+  --md-sys-color-on-surface: #142422;
+  --md-sys-color-on-surface-variant: #455e5a;
+  --md-sys-color-outline: #5f7773;              /* 4.80:1 on #ffffff / 4.30:1 on #edf4f2 */
+  --md-sys-color-outline-variant: rgba(13, 148, 136, 0.18);
+
+  /* Primary / Secondary / Tertiary / Error Roles */
+  --md-sys-color-primary: #0f766e;              /* 5.47:1 w/ #ffffff (AA) */
+  --md-sys-color-on-primary: #ffffff;
+  --md-sys-color-primary-container: #ccfbf1;    /* 11.70:1 w/ #003732 (AAA) */
+  --md-sys-color-on-primary-container: #003732;
+
+  --md-sys-color-secondary: #2e5d5e;
+  --md-sys-color-on-secondary: #ffffff;
+  --md-sys-color-secondary-container: #e5efec;
+  --md-sys-color-on-secondary-container: #142422;
+
+  --md-sys-color-tertiary: #1d4ed8;
+  --md-sys-color-on-tertiary: #ffffff;
+  --md-sys-color-tertiary-container: #dbeafe;
+  --md-sys-color-on-tertiary-container: #1e3a8a;
+
+  --md-sys-color-error: #b91c1c;                /* 6.47:1 w/ #ffffff (AA) */
+  --md-sys-color-on-error: #ffffff;
+  --md-sys-color-error-container: #fee2e2;      /* 8.20:1 w/ #7f1d1d (AAA) */
+  --md-sys-color-on-error-container: #7f1d1d;
+
+  /* Inverse & Scrim Roles */
+  --md-sys-color-inverse-surface: #142422;      /* 15.27:1 w/ #ecfdf5 (AAA) */
+  --md-sys-color-inverse-on-surface: #ecfdf5;
+  --md-sys-color-inverse-primary: #5eead4;      /* 10.88:1 on #142422 (AAA) */
+  --md-sys-color-scrim: rgba(9, 17, 19, 0.56);
+
+  /* Theme-invariant Fixed Accent Roles */
+  --md-sys-color-primary-fixed: #a8f2e7;
+  --md-sys-color-primary-fixed-dim: #7ed7cb;
+  --md-sys-color-on-primary-fixed: #00201d;
+  --md-sys-color-on-primary-fixed-variant: #003c36;
+
+  /* M3 State-Layer Opacity Tokens */
+  --md-sys-state-hover-opacity: 0.08;
+  --md-sys-state-focus-opacity: 0.10;
+  --md-sys-state-pressed-opacity: 0.10;
+  --md-sys-state-dragged-opacity: 0.16;
+  --md-sys-state-disabled-content-opacity: 0.38;
+  --md-sys-state-disabled-container-opacity: 0.12;
+
+  /* M3 Named Shape Scale */
+  --md-sys-shape-corner-none: 0px;
+  --md-sys-shape-corner-extra-small: 4px;
+  --md-sys-shape-corner-small: 8px;
+  --md-sys-shape-corner-medium: 12px;
+  --md-sys-shape-corner-large: 16px;
+  --md-sys-shape-corner-large-increased: 20px;
+  --md-sys-shape-corner-extra-large: 28px;
+  --md-sys-shape-corner-extra-large-increased: 32px;
+  --md-sys-shape-corner-full: 9999px;
+
+  /* M3 Motion Easing Tokens */
+  --md-sys-motion-easing-spatial: cubic-bezier(0.2, 0, 0, 1);
+  --md-sys-motion-easing-effects: cubic-bezier(0.2, 0, 0, 1);
+  --md-sys-motion-easing-exit: cubic-bezier(0.3, 0, 0.8, 0.15);
+
+  /* GRID Suite Brand & Contrast-Verified CTA Gradients */
+  --grid-emerald: #00b87c;
+  --grid-aqua: #54a8c7;
+  --grid-teal: #0d9488;
+  --grid-lime: #a3e635;
+  --grid-gradient: linear-gradient(135deg, #00b87c 0%, #54a8c7 100%);
+  --grid-cta-gradient: linear-gradient(135deg, #047857 0%, #0f766e 100%);
+  --grid-cta-gradient-hover: linear-gradient(135deg, #065f46 0%, #115e59 100%);
+
+  /* Contrast-Verified Soft Badge Foregrounds (Light >= 5.74:1) */
+  --grid-badge-primary-fg: #005b53;
+  --grid-badge-success-fg: #065f46;
+  --grid-badge-warning-fg: #92400e;
+  --grid-badge-danger-fg: #991b1b;
+}
+
+:root[data-theme="dark"],
+:root[data-bs-theme="dark"],
+[data-theme="dark"],
+[data-bs-theme="dark"],
+.dark {
+  color-scheme: dark;
+
+  /* M3 5-Tier Deep Pine-Obsidian Surface Hierarchy (Dark) */
+  --md-sys-color-surface: #091113;
+  --md-sys-color-surface-dim: #060b0d;
+  --md-sys-color-surface-bright: #26373c;
+  --md-sys-color-surface-container-lowest: #050a0b;
+  --md-sys-color-surface-container-low: #0e181b;
+  --md-sys-color-surface-container: #122024;
+  --md-sys-color-surface-container-high: #182a2f;
+  --md-sys-color-surface-container-highest: #20363c;
+  --md-sys-color-on-surface: #ecfdf5;
+  --md-sys-color-on-surface-variant: #a3c2bc;
+  --md-sys-color-outline: #7e9e98;              /* 5.75:1 on #122024 / 5.12:1 on #182a2f */
+  --md-sys-color-outline-variant: rgba(45, 212, 191, 0.16);
+
+  --md-sys-color-primary: #10b981;              /* 5.97:1 w/ #022c22 (AA) */
+  --md-sys-color-on-primary: #022c22;
+  --md-sys-color-primary-container: #0d4a43;    /* 8.97:1 w/ #ccfbf1 (AAA) */
+  --md-sys-color-on-primary-container: #ccfbf1;
+
+  --md-sys-color-secondary: #86c9c0;
+  --md-sys-color-on-secondary: #042522;
+  --md-sys-color-secondary-container: #182a2f;
+  --md-sys-color-on-secondary-container: #ecfdf5;
+
+  --md-sys-color-tertiary: #60a5fa;
+  --md-sys-color-on-tertiary: #0b1e3b;
+  --md-sys-color-tertiary-container: #172e52;
+  --md-sys-color-on-tertiary-container: #dbeafe;
+
+  --md-sys-color-error: #f87171;                /* 6.20:1 w/ #3b080a (AA) */
+  --md-sys-color-on-error: #3b080a;
+  --md-sys-color-error-container: #5c1419;      /* 10.96:1 w/ #fee2e2 (AAA) */
+  --md-sys-color-on-error-container: #fee2e2;
+
+  --md-sys-color-inverse-surface: #e4efec;      /* 15.33:1 w/ #0e181b (AAA) */
+  --md-sys-color-inverse-on-surface: #0e181b;
+  --md-sys-color-inverse-primary: #0f766e;      /* 4.65:1 on #e4efec (AA) */
+  --md-sys-color-scrim: rgba(2, 6, 8, 0.72);
+
+  /* Dark CTA Fill & Foreground (7.88:1+ AAA on emerald-teal w/ #022c22 ink) */
+  --grid-cta-gradient: linear-gradient(135deg, #34d399 0%, #2dd4bf 100%);
+  --grid-cta-gradient-hover: linear-gradient(135deg, #6ee7b7 0%, #5eead4 100%);
+
+  /* Contrast-Verified Soft Badge Foregrounds (Dark >= 5.47:1) */
+  --grid-badge-primary-fg: #5eead4;
+  --grid-badge-success-fg: #6ee7b7;
+  --grid-badge-warning-fg: #fcd34d;
+  --grid-badge-danger-fg: #fca5a5;
+}
+
+/* ============================================================================
+   Material Design 3 User-Controlled Contrast Tiers (Medium & High Contrast)
+   ============================================================================ */
+:root:not([data-theme="dark"]):not([data-bs-theme="dark"])[data-contrast="medium"],
+[data-theme="light"][data-contrast="medium"],
+[data-bs-theme="light"][data-contrast="medium"] {
+  --md-sys-color-primary: #005b53;
+  --md-sys-color-on-primary: #ffffff;
+  --md-sys-color-on-surface-variant: #314744;
+  --md-sys-color-outline: #475e5a;
+  --md-sys-color-outline-variant: rgba(13, 148, 136, 0.32);
+  --grid-cta-gradient: linear-gradient(135deg, #005b53 0%, #00665e 100%);
+  --grid-cta-gradient-hover: linear-gradient(135deg, #004740 0%, #00524b 100%);
+  --grid-badge-primary-fg: #004740;
+  --grid-badge-success-fg: #044e39;
+  --grid-badge-warning-fg: #78350f;
+  --grid-badge-danger-fg: #7f1d1d;
+}
+
+[data-theme="dark"][data-contrast="medium"],
+[data-bs-theme="dark"][data-contrast="medium"],
+.dark[data-contrast="medium"] {
+  --md-sys-color-primary: #34d399;
+  --md-sys-color-on-primary: #022c22;
+  --md-sys-color-on-surface-variant: #c2ddd7;
+  --md-sys-color-outline: #98b8b2;
+  --md-sys-color-outline-variant: rgba(94, 234, 212, 0.30);
+  --grid-badge-primary-fg: #99f6e4;
+  --grid-badge-success-fg: #6ee7b7;
+  --grid-badge-warning-fg: #fde68a;
+  --grid-badge-danger-fg: #fecaca;
+}
+
+:root:not([data-theme="dark"]):not([data-bs-theme="dark"])[data-contrast="high"],
+[data-theme="light"][data-contrast="high"],
+[data-bs-theme="light"][data-contrast="high"] {
+  --md-sys-color-surface: #ffffff;
+  --md-sys-color-surface-container-lowest: #ffffff;
+  --md-sys-color-surface-container-low: #eaf2f0;
+  --md-sys-color-surface-container: #dde9e6;
+  --md-sys-color-surface-container-high: #d1e2dd;
+  --md-sys-color-surface-container-highest: #c5d9d4;
+  --md-sys-color-on-surface: #071211;
+  --md-sys-color-on-surface-variant: #1c312e;
+  --md-sys-color-outline: #2e4441;
+  --md-sys-color-outline-variant: rgba(7, 18, 17, 0.50);
+  --md-sys-color-primary: #003d37;              /* 12.19:1 w/ #ffffff (AAA) */
+  --md-sys-color-on-primary: #ffffff;
+  --md-sys-color-primary-container: #b5f0e6;
+  --md-sys-color-on-primary-container: #001f1c;
+  --md-sys-color-error: #7f1d1d;                /* 10.02:1 w/ #ffffff (AAA) */
+  --md-sys-color-on-error: #ffffff;
+  --md-sys-color-error-container: #fecaca;
+  --md-sys-color-on-error-container: #450a0a;
+  --grid-cta-gradient: linear-gradient(135deg, #003d37 0%, #004d45 100%);
+  --grid-cta-gradient-hover: linear-gradient(135deg, #002925 0%, #003832 100%);
+  --grid-badge-primary-fg: #003d37;
+  --grid-badge-success-fg: #024a36;
+  --grid-badge-warning-fg: #662b06;
+  --grid-badge-danger-fg: #7f1d1d;
+}
+
+[data-theme="dark"][data-contrast="high"],
+[data-bs-theme="dark"][data-contrast="high"],
+.dark[data-contrast="high"] {
+  --md-sys-color-surface: #030708;
+  --md-sys-color-surface-container-lowest: #000000;
+  --md-sys-color-surface-container-low: #0a1316;
+  --md-sys-color-surface-container: #101f24;
+  --md-sys-color-surface-container-high: #172c32;
+  --md-sys-color-surface-container-highest: #1f3940;
+  --md-sys-color-on-surface: #ffffff;
+  --md-sys-color-on-surface-variant: #e2f5f0;
+  --md-sys-color-outline: #b4d8d1;
+  --md-sys-color-outline-variant: rgba(94, 234, 212, 0.55);
+  --md-sys-color-primary: #5eead4;              /* 11.90:1 w/ #021d1a (AAA) */
+  --md-sys-color-on-primary: #021d1a;
+  --md-sys-color-primary-container: #06403a;
+  --md-sys-color-on-primary-container: #ecfdf5;
+  --md-sys-color-error: #fecaca;                /* 12.93:1 w/ #2b0406 (AAA) */
+  --md-sys-color-on-error: #2b0406;
+  --md-sys-color-error-container: #6b1117;
+  --md-sys-color-on-error-container: #fff1f2;
+  --md-sys-color-inverse-primary: #004d45;
+  --grid-cta-gradient: linear-gradient(135deg, #5eead4 0%, #6ee7b7 100%);
+  --grid-cta-gradient-hover: linear-gradient(135deg, #99f6e4 0%, #a7f3d0 100%);
+  --grid-badge-primary-fg: #99f6e4;
+  --grid-badge-success-fg: #6ee7b7;
+  --grid-badge-warning-fg: #fde68a;
+  --grid-badge-danger-fg: #fecaca;
+}
+
+@media (prefers-contrast: more) {
+  :root:not([data-theme="dark"]):not([data-bs-theme="dark"]):not([data-contrast="standard"]):not([data-contrast="medium"]) {
+    --md-sys-color-surface: #ffffff;
+    --md-sys-color-surface-container-lowest: #ffffff;
+    --md-sys-color-surface-container-low: #eaf2f0;
+    --md-sys-color-surface-container: #dde9e6;
+    --md-sys-color-on-surface: #071211;
+    --md-sys-color-on-surface-variant: #1c312e;
+    --md-sys-color-primary: #003d37;
+    --md-sys-color-on-primary: #ffffff;
+    --md-sys-color-error: #7f1d1d;
+    --md-sys-color-outline: #2e4441;
+    --md-sys-color-outline-variant: rgba(7, 18, 17, 0.50);
+    --grid-cta-gradient: linear-gradient(135deg, #003d37 0%, #004d45 100%);
+    --grid-cta-gradient-hover: linear-gradient(135deg, #002925 0%, #003832 100%);
+    --grid-badge-primary-fg: #003d37;
+    --grid-badge-success-fg: #024a36;
+    --grid-badge-warning-fg: #662b06;
+    --grid-badge-danger-fg: #7f1d1d;
+  }
+
+  :root[data-theme="dark"]:not([data-contrast="standard"]):not([data-contrast="medium"]),
+  :root[data-bs-theme="dark"]:not([data-contrast="standard"]):not([data-contrast="medium"]),
+  [data-theme="dark"]:not([data-contrast="standard"]):not([data-contrast="medium"]),
+  [data-bs-theme="dark"]:not([data-contrast="standard"]):not([data-contrast="medium"]) {
+    --md-sys-color-surface: #030708;
+    --md-sys-color-surface-container-lowest: #000000;
+    --md-sys-color-surface-container-low: #0a1316;
+    --md-sys-color-surface-container: #101f24;
+    --md-sys-color-surface-container-high: #172c32;
+    --md-sys-color-surface-container-highest: #1f3940;
+    --md-sys-color-on-surface: #ffffff;
+    --md-sys-color-on-surface-variant: #e2f5f0;
+    --md-sys-color-primary: #5eead4;
+    --md-sys-color-on-primary: #021d1a;
+    --md-sys-color-error: #fecaca;
+    --md-sys-color-on-error: #2b0406;
+    --md-sys-color-outline: #b4d8d1;
+    --md-sys-color-outline-variant: rgba(94, 234, 212, 0.55);
+    --grid-cta-gradient: linear-gradient(135deg, #5eead4 0%, #6ee7b7 100%);
+    --grid-cta-gradient-hover: linear-gradient(135deg, #99f6e4 0%, #a7f3d0 100%);
+    --grid-badge-primary-fg: #99f6e4;
+    --grid-badge-success-fg: #6ee7b7;
+    --grid-badge-warning-fg: #fde68a;
+    --grid-badge-danger-fg: #fecaca;
+  }
+}
+
+/* ============================================================================
+   M3 Accessibility, State-Layer & Ergonomic Utilities
+   ============================================================================ */
+
+/* Unclipped M3 State Layer (preserves 48x48dp coarse touch targets) */
+.m3-state-layer {
+  position: relative;
+}
+.m3-state-layer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-color: currentColor;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 150ms var(--md-sys-motion-easing-effects);
+}
+.m3-state-layer:hover::before {
+  opacity: var(--md-sys-state-hover-opacity);
+}
+.m3-state-layer:focus-visible::before {
+  opacity: var(--md-sys-state-focus-opacity);
+}
+.m3-state-layer:active::before {
+  opacity: var(--md-sys-state-pressed-opacity);
+}
+
+/* 48x48dp Coarse Touch Target Expansion */
+@media (any-pointer: coarse) {
+  .m3-touch-target {
+    position: relative;
+  }
+  .m3-touch-target::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    min-width: 48px;
+    min-height: 48px;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+/* Emphasized Tabular Numerals */
+.m3-display-metric {
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+/* High-Contrast Visible Keyboard Focus Ring */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+
+/* Reduced-Motion Accessibility Release Gate */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

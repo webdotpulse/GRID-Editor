@@ -152,6 +152,7 @@
             richTextBadge: 'Rich Text',
             toolbarAria: 'Editor formatting toolbar',
             floatingToolbarAria: 'Text selection toolbar',
+            imageToolbarAria: 'Image formatting controls',
             editorAria: 'Rich text editor',
             dropdownToggleAria: 'Open menu',
             shortcutItems: [
@@ -300,6 +301,7 @@
             richTextBadge: 'Rich Text',
             toolbarAria: 'Opmaakwerkbalk',
             floatingToolbarAria: 'Tekstselectie werkbalk',
+            imageToolbarAria: 'Afbeeldingsopties',
             editorAria: 'Teksteditor',
             dropdownToggleAria: 'Menu openen',
             shortcutItems: [
@@ -560,20 +562,82 @@
     };
 
     // ---------------------------------------------------------
+    // GRID SUITE HOST THEME & CONTRAST DETECTION HELPERS
+    // ---------------------------------------------------------
+    function detectHostTheme(el) {
+        if (typeof document === 'undefined') return null;
+        const ancestor = el && typeof el.closest === 'function'
+            ? el.parentElement && el.parentElement.closest('[data-theme], [data-bs-theme]')
+            : null;
+        const candidates = [ancestor, document.documentElement, document.body].filter(Boolean);
+        for (let i = 0; i < candidates.length; i++) {
+            const node = candidates[i];
+            const attr = (node.getAttribute('data-theme') || node.getAttribute('data-bs-theme') || '').toLowerCase();
+            if (attr === 'dark') return 'dark';
+            if (attr === 'light') return 'light';
+            if (node.classList && (node.classList.contains('dark') || node.classList.contains('demo-dark'))) {
+                return 'dark';
+            }
+        }
+        return null;
+    }
+
+    function detectHostContrast(el) {
+        if (typeof document === 'undefined') return null;
+        const ancestor = el && typeof el.closest === 'function'
+            ? el.closest('[data-contrast]')
+            : null;
+        const candidates = [ancestor, document.documentElement, document.body].filter(Boolean);
+        for (let i = 0; i < candidates.length; i++) {
+            const val = (candidates[i].getAttribute('data-contrast') || '').toLowerCase();
+            if (val === 'standard' || val === 'medium' || val === 'high') return val;
+        }
+        return null;
+    }
+
+    // ---------------------------------------------------------
     // DIALOG SYSTEM (XSS-Safe, Leak-Free, Escape-Safe & Theme-Aware)
     // ---------------------------------------------------------
+    let dialogCounter = 0;
+
     function createPulseDialog(opts = {}) {
         const dialog = document.createElement('dialog');
         dialog.className = 'pulse-dialog';
+        const dialogId = ++dialogCounter;
+        dialog.dataset.pulseDialogId = String(dialogId);
+
+        const hostTheme = detectHostTheme(null);
         const isDark = typeof opts.dark === 'boolean'
             ? opts.dark
-            : (typeof document !== 'undefined' && (
-                document.body.classList.contains('demo-dark') ||
-                document.documentElement.dataset.theme === 'dark' ||
-                !!document.querySelector('.editor-container.pulse-theme-dark')
-            ));
-        if (isDark) dialog.classList.add('pulse-theme-dark');
+            : (hostTheme === 'dark' ||
+                (hostTheme !== 'light' && typeof document !== 'undefined' && !!document.querySelector('.editor-container.pulse-theme-dark')));
+
+        if (isDark) {
+            dialog.classList.add('pulse-theme-dark');
+        } else if (opts.dark === false && hostTheme === 'dark') {
+            dialog.classList.add('pulse-theme-light');
+        }
+
+        const contrast = opts.contrast && opts.contrast !== 'auto'
+            ? opts.contrast
+            : detectHostContrast(null);
+        if (contrast === 'standard' || contrast === 'medium' || contrast === 'high') {
+            dialog.setAttribute('data-contrast', contrast);
+        }
+
         return dialog;
+    }
+
+    function labelPulseDialog(dialog, headerEl, bodyEl) {
+        const idBase = `pulse-dialog-${dialog.dataset.pulseDialogId || ++dialogCounter}`;
+        if (headerEl) {
+            headerEl.id = `${idBase}-title`;
+            dialog.setAttribute('aria-labelledby', headerEl.id);
+        }
+        if (bodyEl) {
+            bodyEl.id = `${idBase}-desc`;
+            dialog.setAttribute('aria-describedby', bodyEl.id);
+        }
     }
 
     const Dialogs = {
@@ -605,6 +669,7 @@
                 actions.appendChild(okBtn);
 
                 form.append(header, body, actions);
+                labelPulseDialog(dialog, header, body);
                 dialog.appendChild(form);
                 document.body.appendChild(dialog);
 
@@ -629,8 +694,9 @@
                 header.textContent = String(title ?? '');
                 form.appendChild(header);
 
+                let hintEl = null;
                 if (hint) {
-                    const hintEl = document.createElement('div');
+                    hintEl = document.createElement('div');
                     hintEl.className = 'dialog-body';
                     hintEl.style.marginBottom = '0.5rem';
                     hintEl.style.fontSize = '0.85em';
@@ -663,6 +729,7 @@
 
                 actions.append(cancelBtn, submitBtn);
                 form.appendChild(actions);
+                labelPulseDialog(dialog, header, hintEl);
                 dialog.appendChild(form);
                 document.body.appendChild(dialog);
 
@@ -702,8 +769,9 @@
                 header.textContent = String(title ?? '');
                 form.appendChild(header);
 
+                let hintEl = null;
                 if (hint) {
-                    const hintEl = document.createElement('div');
+                    hintEl = document.createElement('div');
                     hintEl.className = 'dialog-body';
                     hintEl.style.marginBottom = '0.5rem';
                     hintEl.style.fontSize = '0.85em';
@@ -734,6 +802,7 @@
 
                 actions.append(cancelBtn, submitBtn);
                 form.appendChild(actions);
+                labelPulseDialog(dialog, header, hintEl);
                 dialog.appendChild(form);
                 document.body.appendChild(dialog);
 
@@ -772,8 +841,9 @@
                 header.textContent = String(title ?? '');
                 form.appendChild(header);
 
+                let hintEl = null;
                 if (hint) {
-                    const hintEl = document.createElement('div');
+                    hintEl = document.createElement('div');
                     hintEl.className = 'dialog-body';
                     hintEl.style.marginBottom = '0.5rem';
                     hintEl.style.fontSize = '0.85em';
@@ -813,6 +883,7 @@
 
                 actions.append(cancelBtn, submitBtn);
                 form.appendChild(actions);
+                labelPulseDialog(dialog, header, hintEl);
                 dialog.appendChild(form);
                 document.body.appendChild(dialog);
 
@@ -876,6 +947,7 @@
                 actions.appendChild(okBtn);
 
                 form.append(header, body, actions);
+                labelPulseDialog(dialog, header, body);
                 dialog.appendChild(form);
                 document.body.appendChild(dialog);
 
@@ -1608,6 +1680,7 @@
         const aiModel = options.model || 'gemini-2.5-flash';
         const sanitizeEnabled = options.sanitize !== false;
         const themeOption = options.theme || 'auto';
+        const contrastOption = options.contrast || 'auto';
         const placeholder = options.placeholder || '';
         const floatingMenuEnabled = options.floatingMenu !== false;
         const statsEnabled = options.stats !== false;
@@ -1648,24 +1721,56 @@
 
         if (sourceView) {
             sourceView.classList.add('source-view');
+            if (!sourceView.getAttribute('aria-label') && !sourceView.getAttribute('aria-labelledby')) {
+                sourceView.setAttribute('aria-label', t.sourceView);
+            }
         }
 
-        // Theme setup (supports 'light', 'dark', and 'auto' via matchMedia)
+        // Theme & M3 Contrast setup (syncs with GRID Suite host attributes + OS prefers-color-scheme)
         let activeThemeMode = themeOption;
+        let activeContrastMode = contrastOption;
+        let lastAppliedDark = null;
         const colorSchemeQuery = (typeof window !== 'undefined' && typeof window.matchMedia === 'function')
             ? window.matchMedia('(prefers-color-scheme: dark)')
             : null;
 
+        const resolveAutoDark = () => {
+            const hostTheme = detectHostTheme(container);
+            if (hostTheme === 'dark') return true;
+            if (hostTheme === 'light') return false;
+            return !!(colorSchemeQuery && colorSchemeQuery.matches);
+        };
+
         const applyTheme = (mode, emit = false) => {
             activeThemeMode = mode;
-            const shouldBeDark = mode === 'dark' || (mode === 'auto' && !!(colorSchemeQuery && colorSchemeQuery.matches));
+            const shouldBeDark = mode === 'dark' || (mode === 'auto' && resolveAutoDark());
+            const changed = lastAppliedDark !== shouldBeDark;
+            lastAppliedDark = shouldBeDark;
             container.classList.toggle('pulse-theme-dark', shouldBeDark);
-            if (emit) {
+            container.classList.toggle('pulse-theme-light', mode === 'light');
+            if (emit && (changed || mode !== 'auto')) {
                 triggerEvent('themeChange', { isDark: shouldBeDark, theme: mode });
             }
         };
 
+        const applyContrast = (tier, emit = false) => {
+            const normalized = (tier === 'standard' || tier === 'medium' || tier === 'high') ? tier : 'auto';
+            activeContrastMode = normalized;
+            if (normalized === 'auto') {
+                container.removeAttribute('data-contrast');
+            } else {
+                container.setAttribute('data-contrast', normalized);
+            }
+            if (emit) {
+                triggerEvent('contrastChange', {
+                    contrast: normalized,
+                    resolved: normalized === 'auto' ? (detectHostContrast(container) || 'standard') : normalized
+                });
+            }
+        };
+
         applyTheme(themeOption, false);
+        applyContrast(contrastOption, false);
 
         if (colorSchemeQuery) {
             const onColorSchemeChange = () => {
@@ -1676,6 +1781,19 @@
             if (typeof colorSchemeQuery.addEventListener === 'function') {
                 colorSchemeQuery.addEventListener('change', onColorSchemeChange, { signal });
             }
+        }
+
+        let hostThemeObserver = null;
+        if (typeof MutationObserver !== 'undefined' && typeof document !== 'undefined') {
+            hostThemeObserver = new MutationObserver(() => {
+                if (isDestroyed) return;
+                if (activeThemeMode === 'auto') {
+                    applyTheme('auto', true);
+                }
+            });
+            const observeOpts = { attributes: true, attributeFilter: ['data-theme', 'data-bs-theme', 'data-contrast', 'class'] };
+            if (document.documentElement) hostThemeObserver.observe(document.documentElement, observeOpts);
+            if (document.body) hostThemeObserver.observe(document.body, observeOpts);
         }
 
         // Internal State
@@ -1691,7 +1809,11 @@
         const eventListeners = new Map();
 
         const isDarkTheme = () => container.classList.contains('pulse-theme-dark');
-        const dialogOpts = () => ({ dark: isDarkTheme(), t });
+        const dialogOpts = () => ({
+            dark: isDarkTheme(),
+            contrast: activeContrastMode !== 'auto' ? activeContrastMode : (detectHostContrast(container) || 'auto'),
+            t
+        });
 
         // ---------------------------------------------------------
         // DOM STRUCTURE & SUBCOMPONENTS SETUP
@@ -1733,11 +1855,11 @@
                 <button type="button" class="search-panel-btn pulse-replace-btn">${escapeHtml(t.replace)}</button>
                 <button type="button" class="search-panel-btn pulse-replace-all-btn">${escapeHtml(t.replaceAll)}</button>
             </div>
-            <div class="search-panel-row" style="font-size: 0.85em;">
-                <label style="display: inline-flex; align-items: center; gap: 4px; cursor: pointer;">
+            <div class="search-panel-row search-panel-meta">
+                <label class="search-panel-check">
                     <input type="checkbox" class="pulse-search-regex"> RegExp
                 </label>
-                <span class="pulse-search-count" style="margin-left: auto; color: var(--pulse-text-muted);">0/0</span>
+                <span class="pulse-search-count">0/0</span>
             </div>
         `;
         container.appendChild(searchPanel);
@@ -1764,6 +1886,7 @@
         const imageToolbar = document.createElement('div');
         imageToolbar.className = 'pulse-image-toolbar';
         imageToolbar.setAttribute('role', 'toolbar');
+        imageToolbar.setAttribute('aria-label', t.imageToolbarAria);
         imageToolbar.innerHTML = `
             <button type="button" class="btn" data-size="25%">25%</button>
             <button type="button" class="btn" data-size="50%">50%</button>
@@ -1774,7 +1897,7 @@
             <button type="button" class="btn" data-align="center">${escapeHtml(t.imgCenter)}</button>
             <button type="button" class="btn" data-align="right">${escapeHtml(t.imgRight)}</button>
             <span class="toolbar-divider"></span>
-            <button type="button" class="btn" data-action="delete" style="color: var(--pulse-danger);">${escapeHtml(t.imgDelete)}</button>
+            <button type="button" class="btn btn-danger" data-action="delete">${escapeHtml(t.imgDelete)}</button>
         `;
         container.appendChild(imageToolbar);
 
@@ -1998,6 +2121,27 @@
                     if (!isShown) {
                         dropdownContent.classList.add('show');
                         toggleButton.setAttribute('aria-expanded', 'true');
+                    }
+                }, { signal });
+
+                dropdownContainer.addEventListener('keydown', (e) => {
+                    const isOpen = dropdownContent.classList.contains('show');
+                    if (e.key === 'Escape' && isOpen) {
+                        e.preventDefault();
+                        closeAllDropdowns();
+                        toggleButton.focus();
+                        return;
+                    }
+                    if (!isOpen) return;
+                    const items = Array.from(dropdownContent.querySelectorAll('[role="menuitem"]:not(:disabled)'));
+                    if (!items.length) return;
+                    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+                        e.preventDefault();
+                        const idx = items.indexOf(document.activeElement);
+                        const nextIdx = e.key === 'ArrowDown'
+                            ? (idx < 0 ? 0 : (idx + 1) % items.length)
+                            : (idx <= 0 ? items.length - 1 : idx - 1);
+                        items[nextIdx].focus();
                     }
                 }, { signal });
 
@@ -2258,7 +2402,7 @@
                     mode = 'seo-dialog';
                 } else if (command === 'ai-tags') {
                     const content = selectedText || editor.innerText;
-                    prompt = `Suggest 5-8 relevant tags and 2 categories for this document. Format as HTML badge spans like: <span style="display:inline-block;background:#eef2ff;color:#4f46e5;padding:2px 8px;border-radius:12px;margin:2px;font-size:0.85em;">#tag</span>. Input text:\n${content}`;
+                    prompt = `Suggest 5-8 relevant tags and 2 categories for this document. Format as HTML badge spans like: <span style="display:inline-block;background:#ccfbf1;color:#003732;padding:2px 10px;border-radius:9999px;margin:2px;font-size:0.85em;font-weight:600;">#tag</span>. Input text:\n${content}`;
                     mode = 'tags-insert';
                 } else {
                     return;
@@ -2271,8 +2415,10 @@
                     origBtnHtml = loadingBtn.innerHTML;
                     loadingBtn.innerHTML = '<span class="pulse-ai-loading" style="display:inline-block;width:16px;height:16px;border-radius:50%;"></span>';
                     loadingBtn.disabled = true;
+                    loadingBtn.setAttribute('aria-busy', 'true');
                 }
                 editor.classList.add('pulse-ai-loading');
+                editor.setAttribute('aria-busy', 'true');
 
                 try {
                     const rawResult = await callGeminiAPI(prompt, {
@@ -2303,9 +2449,11 @@
                     await Dialogs.showMessage(t.aiErrorTitle, err.message, dialogOpts());
                 } finally {
                     editor.classList.remove('pulse-ai-loading');
+                    editor.removeAttribute('aria-busy');
                     if (loadingBtn) {
                         loadingBtn.innerHTML = origBtnHtml;
                         loadingBtn.disabled = false;
+                        loadingBtn.removeAttribute('aria-busy');
                     }
                     updateToolbarState();
                 }
@@ -3279,6 +3427,10 @@
                 applyTheme(newTheme === 'dark' || newTheme === 'light' || newTheme === 'auto' ? newTheme : 'light', true);
             },
 
+            setContrast(newContrast) {
+                applyContrast(newContrast, true);
+            },
+
             setLanguage(lang) {
                 applyLanguageMode(lang, { emit: true, sync: true });
             },
@@ -3315,6 +3467,14 @@
                 isDestroyed = true;
                 lastEditorRange = null;
                 abortController.abort();
+                if (hostThemeObserver) {
+                    hostThemeObserver.disconnect();
+                    hostThemeObserver = null;
+                }
+                container.classList.remove('pulse-theme-dark', 'pulse-theme-light');
+                if (activeContrastMode !== 'auto') {
+                    container.removeAttribute('data-contrast');
+                }
                 deselectImage();
                 clearRichTextSearchMarks();
                 gutter.remove();

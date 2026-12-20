@@ -12,13 +12,15 @@
       "import": "./editor.mjs",
       "require": "./editor.js"
     },
-    "./editor.css": "./editor.css"
+    "./editor.css": "./editor.css",
+    "./grid-m3-tokens.css": "./grid-m3-tokens.css"
   },
   "files": [
     "editor.js",
     "editor.mjs",
     "editor.d.ts",
     "editor.css",
+    "grid-m3-tokens.css",
     "README.md",
     "rmanual.md"
   ],

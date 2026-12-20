@@ -2,7 +2,7 @@
 
 A modern, lightweight, truly zero-dependency AI-powered rich text and code editor for the web.
 
-![Pulse Editor](https://img.shields.io/badge/Pulse-2.1.0-6366f1)
+![Pulse Editor](https://img.shields.io/badge/Pulse-2.1.0-0f766e)
 ![License](https://img.shields.io/badge/License-MIT-green)
 ![Dependencies](https://img.shields.io/badge/Dependencies-None-blue)
 
@@ -46,10 +46,12 @@ A modern, lightweight, truly zero-dependency AI-powered rich text and code edito
   - TreeWalker search and replace in **Rich Text Mode** and token-aware search in **Code Mode** without polluting `getContent()`.
   - RegExp (infinite-loop safe), Next / Previous navigation, Replace, Replace All, and `Esc` to close.
 
-- 🌓 **Dark Mode, Localization (i18n) & Accessibility:**
-  - Built-in `'light'`, `'dark'`, and OS-synced `'auto'` (`prefers-color-scheme`) themes propagated to native `<dialog>` modals.
+- 🌓 **GRID Suite Material Design 3 Theme Engine, Localization (i18n) & Accessibility:**
+  - Built on the **GRID Suite Unified Material Design 3 Semantic Token Bridge** (seed `#0D9488` Teal / `#00B87C` Emerald, 5-tier Light Mint & Deep Pine-Obsidian Dark surfaces, and WCAG 2.2 AA/AAA contrast-verified roles).
+  - **Host-Token Safe:** Automatically inherits host `--md-sys-*` / `--grid-*` tokens, white-label tenant accents, `[data-theme]` / `[data-bs-theme]` / `.dark`, and M3 contrast tiers (`[data-contrast="standard"|"medium"|"high"]` + `prefers-contrast: more`) without overriding host `:root` tokens.
+  - Built-in `'light'`, `'dark'`, and live host/OS-synced `'auto'` themes propagated to native `<dialog>` modals alongside `standard` / `medium` / `high` contrast tiers, M3 state layers (`0.08`/`0.10`/`0.10`), 48×48dp coarse touch targets, Windows `forced-colors`, and `prefers-reduced-motion` support.
   - Built-in `en` and `nl` locales (auto-detected from `<html lang>` or configurable via `locale` & `messages`).
-  - Keyboard-accessible toolbar buttons, ARIA roles/states (`aria-pressed`, `aria-expanded`), and `:focus-visible` outlines.
+  - Keyboard-accessible toolbar buttons & dropdown menus (`ArrowUp`/`ArrowDown`/`Esc`), ARIA roles/states (`aria-pressed`, `aria-expanded`, `aria-labelledby`, `aria-busy`), and visible `:focus-visible` outlines.
 
 - 🧩 **Multi-Instance, Framework-Friendly & Typed:**
   - 100% scoped with full `AbortController` cleanup in `destroy()`.
@@ -134,7 +136,8 @@ document.addEventListener('DOMContentLoaded', () => {
 | `apiKey` | `string` | `""` | Google Gemini API Key (sent via `x-goog-api-key` header) |
 | `apiEndpoint` | `string` | `""` | Custom backend proxy URL for Gemini requests (recommended for production) |
 | `model` | `string` | `"gemini-2.5-flash"` | Gemini model name |
-| `theme` | `string` | `"auto"` | `"light"`, `"dark"`, or `"auto"` (tracks OS `prefers-color-scheme`) |
+| `theme` | `string` | `"auto"` | `"light"`, `"dark"`, or `"auto"` (tracks host `[data-theme]` / `[data-bs-theme]` / `.dark` and OS `prefers-color-scheme`) |
+| `contrast` | `string` | `"auto"` | `"auto"`, `"standard"`, `"medium"`, or `"high"` (M3 contrast tier; `"auto"` inherits host `[data-contrast]` and OS `prefers-contrast: more`) |
 | `locale` | `string` | auto | `"en"` or `"nl"` (auto-detected from `<html lang>` if omitted) |
 | `messages` | `object` | `{}` | Partial UI string overrides for custom translations |
 | `placeholder` | `string` | `""` | Placeholder text when empty |
@@ -146,6 +149,7 @@ document.addEventListener('DOMContentLoaded', () => {
 | `onChange` | `function` | `undefined` | Callback fired on content change |
 | `onInit` | `function` | `undefined` | Callback fired when initialization completes |
 | `onThemeChange` | `function` | `undefined` | Callback fired on theme change |
+| `onContrastChange` | `function` | `undefined` | Callback fired on M3 contrast tier change |
 | `onModeChange` | `function` | `undefined` | Callback fired on mode/language change |
 
 #### Controller Instance Methods
@@ -157,6 +161,7 @@ document.addEventListener('DOMContentLoaded', () => {
 - `editor.getText()`: Returns plain text without tags.
 - `editor.getStats()`: Returns `{ words, characters, readingTimeMinutes }`.
 - `editor.setTheme('dark' | 'light' | 'auto')`: Switches editor theme dynamically.
+- `editor.setContrast('auto' | 'standard' | 'medium' | 'high')`: Switches the editor's M3 contrast tier dynamically.
 - `editor.setLanguage(lang)`: Switches between Rich Text (`""`) and Code Mode (`"javascript"`, `"sql"`, etc.).
 - `editor.setApiKey(key)`: Updates the instance's Gemini API key dynamically.
 - `editor.execCommand(command, value)`: Executes a formatting or editor command programmatically.

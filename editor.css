@@ -1,122 +1,469 @@
 /**
- * Pulse Editor - Modern CSS Design System & Theme Engine
- * Supports Light & Dark modes, Floating Bubble Toolbar, Code Editor, Table Tools, Image Controls & Dialogs
+ * ============================================================================
+ * GRID Editor (Pulse Editor) — Unified GRID Suite Material Design 3 Stylesheet
+ * Shared visual contract with GRID-CALENDAR, GRID-MAIL, GRID-EMS-SERVER,
+ * GRID-AREI, GRID-OCPP-CPMS, and material-datetime-picker.
+ *
+ * Host-Token Safe Architecture:
+ * - Never writes `--md-sys-*` on `:root` so host `grid-m3-tokens.css` and
+ *   white-label tenant accents are always respected regardless of import order.
+ * - Bridges `--pulse-*` component tokens to host `--md-sys-*` & `--grid-*`
+ *   tokens with contrast-verified GRID Light Mint & Deep Pine-Obsidian
+ *   fallbacks across Standard, Medium, and High contrast tiers, OS
+ *   `prefers-contrast: more`, `forced-colors: active`, and reduced motion.
+ * ============================================================================
  */
 
-:root {
-    --pulse-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    --pulse-mono-font: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace;
+/* --------------------------------------------------------------------------
+ * Base Token Bridge (:root for legacy consumers + scoped on editor/dialog so
+ * nearest ancestor --md-sys-* / --grid-* tenant & contrast overrides apply)
+ * -------------------------------------------------------------------------- */
+:root,
+.editor-container,
+dialog.pulse-dialog {
+    --pulse-font-family: "THICCCBOI", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --pulse-mono-font: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
 
-    /* Light Theme (Default) */
-    --pulse-bg: #ffffff;
-    --pulse-surface: #f8f9fa;
-    --pulse-surface-hover: #e9ecef;
-    --pulse-surface-active: #dee2e6;
-    --pulse-border: #e2e8f0;
-    --pulse-border-focus: #3b82f6;
-    --pulse-text: #1e293b;
-    --pulse-text-muted: #64748b;
-    --pulse-text-dim: #94a3b8;
+    /* Light Mint Surface & Ink Bridge (falls back cleanly when standalone) */
+    --pulse-bg: var(--md-sys-color-surface-container-lowest, #ffffff);
+    --pulse-elevated-bg: var(--md-sys-color-surface-container-lowest, #ffffff);
+    --pulse-surface: var(--md-sys-color-surface-container-low, #f4f9f7);
+    --pulse-surface-hover: var(--md-sys-color-surface-container, #edf4f2);
+    --pulse-surface-active: var(--md-sys-color-surface-container-highest, #e3ece9);
+    --pulse-border: var(--md-sys-color-outline-variant, rgba(13, 148, 136, 0.18));
+    --pulse-input-border: var(--md-sys-color-outline, #5f7773);
+    --pulse-border-focus: var(--md-sys-color-primary, #0f766e);
+    --pulse-text: var(--md-sys-color-on-surface, #142422);
+    --pulse-text-muted: var(--md-sys-color-on-surface-variant, #455e5a);
+    --pulse-text-dim: var(--md-sys-color-outline, #5f7773);
 
-    --pulse-primary: #6366f1;
-    --pulse-primary-hover: #4f46e5;
-    --pulse-primary-light: #eef2ff;
-    --pulse-primary-text: #ffffff;
+    /* GRID Teal & Emerald Primary Roles (AA/AAA verified) */
+    --pulse-primary: var(--md-sys-color-primary, #0f766e);
+    --pulse-primary-hover: #115e59;
+    --pulse-primary-deep: var(--grid-badge-primary-fg, #005b53);
+    --pulse-primary-light: var(--md-sys-color-primary-container, #ccfbf1);
+    --pulse-primary-container-text: var(--md-sys-color-on-primary-container, #003732);
+    --pulse-primary-text: var(--md-sys-color-on-primary, #ffffff);
+    --pulse-secondary-container: var(--md-sys-color-secondary-container, #e5efec);
+    --pulse-on-secondary-container: var(--md-sys-color-on-secondary-container, #142422);
 
-    --pulse-ai-gradient: linear-gradient(135deg, #7c3aed 0%, #6366f1 100%);
-    --pulse-ai-color: #7c3aed;
-    --pulse-ai-hover: #6d28d9;
-    --pulse-ai-light: #f5f3ff;
-    --pulse-ai-border: #ddd6fe;
+    /* GRID CTA Gradient for Primary AI Focal Action */
+    --pulse-ai-gradient: var(--grid-cta-gradient, linear-gradient(135deg, #047857 0%, #0f766e 100%));
+    --pulse-ai-gradient-hover: var(--grid-cta-gradient-hover, linear-gradient(135deg, #065f46 0%, #115e59 100%));
+    --pulse-ai-color: var(--md-sys-color-primary, #0f766e);
+    --pulse-ai-hover: #115e59;
+    --pulse-ai-light: var(--md-sys-color-primary-container, #ccfbf1);
+    --pulse-ai-border: var(--md-sys-color-outline-variant, rgba(13, 148, 136, 0.24));
+    --pulse-ai-text: var(--md-sys-color-on-primary, #ffffff);
 
-    --pulse-danger: #ef4444;
-    --pulse-danger-light: #fef2f2;
-    --pulse-success: #10b981;
-    --pulse-warning: #f59e0b;
+    /* Semantic Status Roles */
+    --pulse-danger: var(--md-sys-color-error, #b91c1c);
+    --pulse-on-danger: var(--md-sys-color-on-error, #ffffff);
+    --pulse-danger-light: var(--md-sys-color-error-container, #fee2e2);
+    --pulse-on-danger-light: var(--md-sys-color-on-error-container, #7f1d1d);
+    --pulse-success: var(--grid-badge-success-fg, #065f46);
+    --pulse-warning: var(--grid-badge-warning-fg, #92400e);
+    --pulse-scrim: var(--md-sys-color-scrim, rgba(9, 17, 19, 0.56));
 
-    --pulse-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-    --pulse-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
-    --pulse-shadow-lg: 0 10px 25px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
-    --pulse-shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+    /* M3 State Layers & Motion Easing */
+    --pulse-state-hover: var(--md-sys-state-hover-opacity, 0.08);
+    --pulse-state-focus: var(--md-sys-state-focus-opacity, 0.10);
+    --pulse-state-pressed: var(--md-sys-state-pressed-opacity, 0.10);
+    --pulse-state-disabled-content: var(--md-sys-state-disabled-content-opacity, 0.38);
+    --pulse-ease-spatial: var(--md-sys-motion-easing-spatial, cubic-bezier(0.2, 0, 0, 1));
+    --pulse-ease-effects: var(--md-sys-motion-easing-effects, cubic-bezier(0.2, 0, 0, 1));
 
-    --pulse-radius-sm: 4px;
-    --pulse-radius: 8px;
-    --pulse-radius-lg: 12px;
-    --pulse-radius-full: 9999px;
+    /* Tonal GRID Elevation Shadows (subtle in light, never decorative) */
+    --pulse-shadow-sm: 0 1px 3px rgba(15, 41, 38, 0.05);
+    --pulse-shadow: 0 6px 20px rgba(15, 41, 38, 0.06);
+    --pulse-shadow-lg: 0 14px 36px rgba(9, 17, 19, 0.14);
+    --pulse-shadow-xl: 0 20px 48px rgba(9, 17, 19, 0.18);
 
-    --pulse-gutter-bg: #f8fafc;
-    --pulse-gutter-text: #94a3b8;
-    --pulse-gutter-border: #e2e8f0;
+    /* M3 Named Shape Scale */
+    --pulse-radius-xs: var(--md-sys-shape-corner-extra-small, 4px);
+    --pulse-radius-sm: var(--md-sys-shape-corner-small, 8px);
+    --pulse-radius: var(--md-sys-shape-corner-medium, 12px);
+    --pulse-radius-lg: var(--md-sys-shape-corner-large, 16px);
+    --pulse-radius-dialog: var(--md-sys-shape-corner-large-increased, 20px);
+    --pulse-radius-full: var(--md-sys-shape-corner-full, 9999px);
 
+    /* Code Mode Gutter (WCAG AA 6.58:1 on Light Mint surface-container-low) */
+    --pulse-gutter-bg: var(--md-sys-color-surface-container-low, #f4f9f7);
+    --pulse-gutter-text: var(--md-sys-color-on-surface-variant, #455e5a);
+    --pulse-gutter-border: var(--md-sys-color-outline-variant, rgba(13, 148, 136, 0.18));
+
+    /* Search Highlighting (Light: 13.83:1 & 9.64:1 AAA) */
     --pulse-match-bg: #fef08a;
-    --pulse-match-active-bg: #facc15;
+    --pulse-match-fg: #142422;
+    --pulse-match-active-bg: #fbbf24;
+    --pulse-match-active-fg: #142422;
 
-    /* Syntax Highlighting Light */
-    --token-keyword: #d73a49;
-    --token-string: #032f62;
-    --token-comment: #6a737d;
-    --token-number: #005cc5;
-    --token-tag: #22863a;
-    --token-attr: #6f42c1;
-    --token-operator: #d73a49;
-    --token-variable: #e36209;
+    /* Syntax Highlighting — Light Mint (every token verified >= 6.37:1 AA/AAA on #ffffff) */
+    --token-keyword: #b91c1c;
+    --token-string: #0c4a6e;
+    --token-comment: #4c6460;
+    --token-number: #1d4ed8;
+    --token-tag: #0f5132;
+    --token-attr: #6d28d9;
+    --token-operator: #b91c1c;
+    --token-variable: #9a3412;
 }
 
-/* Dark Theme (scoped to containers and dialogs) */
-.pulse-theme-dark,
-[data-theme="dark"] .editor-container,
-.editor-container.dark-mode,
-dialog.pulse-dialog.pulse-theme-dark {
-    --pulse-bg: #0f172a;
-    --pulse-surface: #1e293b;
-    --pulse-surface-hover: #334155;
-    --pulse-surface-active: #475569;
-    --pulse-border: #334155;
-    --pulse-border-focus: #6366f1;
-    --pulse-text: #f1f5f9;
-    --pulse-text-muted: #94a3b8;
-    --pulse-text-dim: #64748b;
+/* --------------------------------------------------------------------------
+ * Dark Mode Bridge — Host Dark Ancestors ([data-theme="dark"], [data-bs-theme="dark"], .dark)
+ * Inherits custom host/tenant --md-sys-* dark tokens with Deep Pine-Obsidian fallbacks.
+ * -------------------------------------------------------------------------- */
+:is([data-theme="dark"], [data-bs-theme="dark"], .dark) .editor-container:not(.pulse-theme-light),
+:is([data-theme="dark"], [data-bs-theme="dark"], .dark) dialog.pulse-dialog:not(.pulse-theme-light),
+.editor-container:is([data-theme="dark"], [data-bs-theme="dark"], .dark, .pulse-theme-dark, .dark-mode),
+dialog.pulse-dialog:is([data-theme="dark"], [data-bs-theme="dark"], .dark, .pulse-theme-dark) {
+    color-scheme: dark;
 
-    --pulse-primary: #818cf8;
-    --pulse-primary-hover: #6366f1;
-    --pulse-primary-light: #1e1b4b;
+    --pulse-bg: var(--md-sys-color-surface-container, #122024);
+    --pulse-elevated-bg: var(--md-sys-color-surface-container-high, #182a2f);
+    --pulse-surface: var(--md-sys-color-surface-container-low, #0e181b);
+    --pulse-surface-hover: var(--md-sys-color-surface-container-high, #182a2f);
+    --pulse-surface-active: var(--md-sys-color-surface-container-highest, #20363c);
+    --pulse-border: var(--md-sys-color-outline-variant, rgba(45, 212, 191, 0.16));
+    --pulse-input-border: var(--md-sys-color-outline, #7e9e98);
+    --pulse-border-focus: var(--md-sys-color-primary, #10b981);
+    --pulse-text: var(--md-sys-color-on-surface, #ecfdf5);
+    --pulse-text-muted: var(--md-sys-color-on-surface-variant, #a3c2bc);
+    --pulse-text-dim: var(--md-sys-color-outline, #7e9e98);
+
+    --pulse-primary: var(--md-sys-color-primary, #10b981);
+    --pulse-primary-hover: #34d399;
+    --pulse-primary-deep: var(--grid-badge-primary-fg, #5eead4);
+    --pulse-primary-light: var(--md-sys-color-primary-container, #0d4a43);
+    --pulse-primary-container-text: var(--md-sys-color-on-primary-container, #ccfbf1);
+    --pulse-primary-text: var(--md-sys-color-on-primary, #022c22);
+    --pulse-secondary-container: var(--md-sys-color-secondary-container, #182a2f);
+    --pulse-on-secondary-container: var(--md-sys-color-on-secondary-container, #ecfdf5);
+
+    --pulse-ai-gradient: var(--grid-cta-gradient, linear-gradient(135deg, #34d399 0%, #2dd4bf 100%));
+    --pulse-ai-gradient-hover: var(--grid-cta-gradient-hover, linear-gradient(135deg, #6ee7b7 0%, #5eead4 100%));
+    --pulse-ai-color: var(--md-sys-color-primary, #10b981);
+    --pulse-ai-hover: #34d399;
+    --pulse-ai-light: var(--md-sys-color-primary-container, #0d4a43);
+    --pulse-ai-border: var(--md-sys-color-outline-variant, rgba(45, 212, 191, 0.28));
+    --pulse-ai-text: var(--md-sys-color-on-primary, #022c22);
+
+    --pulse-danger: var(--md-sys-color-error, #f87171);
+    --pulse-on-danger: var(--md-sys-color-on-error, #3b080a);
+    --pulse-danger-light: var(--md-sys-color-error-container, #5c1419);
+    --pulse-on-danger-light: var(--md-sys-color-on-error-container, #fee2e2);
+    --pulse-success: var(--grid-badge-success-fg, #6ee7b7);
+    --pulse-warning: var(--grid-badge-warning-fg, #fcd34d);
+    --pulse-scrim: var(--md-sys-color-scrim, rgba(2, 6, 8, 0.72));
+
+    --pulse-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
+    --pulse-shadow: 0 8px 24px rgba(0, 0, 0, 0.36);
+    --pulse-shadow-lg: 0 18px 42px rgba(0, 0, 0, 0.48);
+    --pulse-shadow-xl: 0 22px 54px rgba(0, 0, 0, 0.56);
+
+    --pulse-gutter-bg: var(--md-sys-color-surface-container-low, #0e181b);
+    --pulse-gutter-text: var(--md-sys-color-on-surface-variant, #a3c2bc);
+    --pulse-gutter-border: var(--md-sys-color-outline-variant, rgba(45, 212, 191, 0.16));
+
+    /* Search Highlighting — Dark Pine-Obsidian (8.61:1 & 11.42:1 AAA) */
+    --pulse-match-bg: #78350f;
+    --pulse-match-fg: #ecfdf5;
+    --pulse-match-active-bg: #fbbf24;
+    --pulse-match-active-fg: #091113;
+
+    /* Syntax Highlighting — Deep Pine-Obsidian (every token verified >= 7.47:1 AAA on #122024) */
+    --token-keyword: #fca5a5;
+    --token-string: #7dd3fc;
+    --token-comment: #94b4ae;
+    --token-number: #93c5fd;
+    --token-tag: #6ee7b7;
+    --token-attr: #d8b4fe;
+    --token-operator: #fca5a5;
+    --token-variable: #fdba74;
+}
+
+/* --------------------------------------------------------------------------
+ * Local Dark Override Inside a Light Host Page (e.g. per-instance setTheme('dark'))
+ * Scopes Deep Pine-Obsidian --md-sys-* values ONLY to the dark editor/dialog so
+ * light host :root tokens never bleed into a locally dark editor instance, while
+ * preserving host dark tenant/accent tokens when the host itself is already dark.
+ * -------------------------------------------------------------------------- */
+:root:not([data-theme="dark"]):not([data-bs-theme="dark"]):not(.dark) body:not([data-theme="dark"]):not([data-bs-theme="dark"]):not(.dark) .editor-container.pulse-theme-dark,
+:root:not([data-theme="dark"]):not([data-bs-theme="dark"]):not(.dark) body:not([data-theme="dark"]):not([data-bs-theme="dark"]):not(.dark) .editor-container.dark-mode,
+:root:not([data-theme="dark"]):not([data-bs-theme="dark"]):not(.dark) body:not([data-theme="dark"]):not([data-bs-theme="dark"]):not(.dark) dialog.pulse-dialog.pulse-theme-dark {
+    --md-sys-color-surface: #091113;
+    --md-sys-color-surface-container-lowest: #050a0b;
+    --md-sys-color-surface-container-low: #0e181b;
+    --md-sys-color-surface-container: #122024;
+    --md-sys-color-surface-container-high: #182a2f;
+    --md-sys-color-surface-container-highest: #20363c;
+    --md-sys-color-on-surface: #ecfdf5;
+    --md-sys-color-on-surface-variant: #a3c2bc;
+    --md-sys-color-outline: #7e9e98;
+    --md-sys-color-outline-variant: rgba(45, 212, 191, 0.16);
+    --md-sys-color-primary: #10b981;
+    --md-sys-color-on-primary: #022c22;
+    --md-sys-color-primary-container: #0d4a43;
+    --md-sys-color-on-primary-container: #ccfbf1;
+    --md-sys-color-secondary-container: #182a2f;
+    --md-sys-color-on-secondary-container: #ecfdf5;
+    --md-sys-color-error: #f87171;
+    --md-sys-color-on-error: #3b080a;
+    --md-sys-color-error-container: #5c1419;
+    --md-sys-color-on-error-container: #fee2e2;
+    --md-sys-color-scrim: rgba(2, 6, 8, 0.72);
+    --grid-cta-gradient: linear-gradient(135deg, #34d399 0%, #2dd4bf 100%);
+    --grid-cta-gradient-hover: linear-gradient(135deg, #6ee7b7 0%, #5eead4 100%);
+    --grid-badge-primary-fg: #5eead4;
+    --grid-badge-success-fg: #6ee7b7;
+    --grid-badge-warning-fg: #fcd34d;
+    --grid-badge-danger-fg: #fca5a5;
+}
+
+/* Local Light Override Inside a Dark Host Page (e.g. per-instance setTheme('light')) */
+.editor-container.pulse-theme-light,
+dialog.pulse-dialog.pulse-theme-light {
+    color-scheme: light;
+    --md-sys-color-surface: #f3f7f6;
+    --md-sys-color-surface-container-lowest: #ffffff;
+    --md-sys-color-surface-container-low: #f4f9f7;
+    --md-sys-color-surface-container: #edf4f2;
+    --md-sys-color-surface-container-high: #e8f1ee;
+    --md-sys-color-surface-container-highest: #e3ece9;
+    --md-sys-color-on-surface: #142422;
+    --md-sys-color-on-surface-variant: #455e5a;
+    --md-sys-color-outline: #5f7773;
+    --md-sys-color-outline-variant: rgba(13, 148, 136, 0.18);
+    --md-sys-color-primary: #0f766e;
+    --md-sys-color-on-primary: #ffffff;
+    --md-sys-color-primary-container: #ccfbf1;
+    --md-sys-color-on-primary-container: #003732;
+    --md-sys-color-secondary-container: #e5efec;
+    --md-sys-color-on-secondary-container: #142422;
+    --md-sys-color-error: #b91c1c;
+    --md-sys-color-on-error: #ffffff;
+    --md-sys-color-error-container: #fee2e2;
+    --md-sys-color-on-error-container: #7f1d1d;
+    --md-sys-color-scrim: rgba(9, 17, 19, 0.56);
+    --grid-cta-gradient: linear-gradient(135deg, #047857 0%, #0f766e 100%);
+    --grid-cta-gradient-hover: linear-gradient(135deg, #065f46 0%, #115e59 100%);
+    --grid-badge-primary-fg: #005b53;
+    --grid-badge-success-fg: #065f46;
+    --grid-badge-warning-fg: #92400e;
+    --grid-badge-danger-fg: #991b1b;
+
+    --pulse-bg: var(--md-sys-color-surface-container-lowest);
+    --pulse-elevated-bg: var(--md-sys-color-surface-container-lowest);
+    --pulse-surface: var(--md-sys-color-surface-container-low);
+    --pulse-surface-hover: var(--md-sys-color-surface-container);
+    --pulse-surface-active: var(--md-sys-color-surface-container-highest);
+    --pulse-border: var(--md-sys-color-outline-variant);
+    --pulse-input-border: var(--md-sys-color-outline);
+    --pulse-border-focus: var(--md-sys-color-primary);
+    --pulse-text: var(--md-sys-color-on-surface);
+    --pulse-text-muted: var(--md-sys-color-on-surface-variant);
+    --pulse-text-dim: var(--md-sys-color-outline);
+    --pulse-primary: var(--md-sys-color-primary);
+    --pulse-primary-hover: #115e59;
+    --pulse-primary-deep: var(--grid-badge-primary-fg);
+    --pulse-primary-light: var(--md-sys-color-primary-container);
+    --pulse-primary-container-text: var(--md-sys-color-on-primary-container);
+    --pulse-primary-text: var(--md-sys-color-on-primary);
+    --pulse-ai-gradient: var(--grid-cta-gradient);
+    --pulse-ai-gradient-hover: var(--grid-cta-gradient-hover);
+    --pulse-ai-color: var(--md-sys-color-primary);
+    --pulse-ai-text: var(--md-sys-color-on-primary);
+    --pulse-danger: var(--md-sys-color-error);
+    --pulse-on-danger: var(--md-sys-color-on-error);
+    --pulse-danger-light: var(--md-sys-color-error-container);
+    --pulse-on-danger-light: var(--md-sys-color-on-error-container);
+    --pulse-scrim: var(--md-sys-color-scrim);
+    --pulse-shadow-sm: 0 1px 3px rgba(15, 41, 38, 0.05);
+    --pulse-shadow: 0 6px 20px rgba(15, 41, 38, 0.06);
+    --pulse-shadow-lg: 0 14px 36px rgba(9, 17, 19, 0.14);
+    --pulse-shadow-xl: 0 20px 48px rgba(9, 17, 19, 0.18);
+    --pulse-gutter-bg: var(--md-sys-color-surface-container-low);
+    --pulse-gutter-text: var(--md-sys-color-on-surface-variant);
+    --pulse-gutter-border: var(--md-sys-color-outline-variant);
+    --pulse-match-bg: #fef08a;
+    --pulse-match-fg: #142422;
+    --pulse-match-active-bg: #fbbf24;
+    --pulse-match-active-fg: #142422;
+    --token-keyword: #b91c1c;
+    --token-string: #0c4a6e;
+    --token-comment: #4c6460;
+    --token-number: #1d4ed8;
+    --token-tag: #0f5132;
+    --token-attr: #6d28d9;
+    --token-operator: #b91c1c;
+    --token-variable: #9a3412;
+}
+
+/* --------------------------------------------------------------------------
+ * M3 User-Controlled Contrast Tiers (Medium & High) + OS prefers-contrast: more
+ * Works both when set on host <html>/[data-contrast] OR directly on editor/dialog.
+ * -------------------------------------------------------------------------- */
+[data-contrast="medium"] .editor-container:not(.pulse-theme-dark):not(.dark-mode),
+.editor-container[data-contrast="medium"]:not(.pulse-theme-dark):not(.dark-mode),
+[data-contrast="medium"] dialog.pulse-dialog:not(.pulse-theme-dark),
+dialog.pulse-dialog[data-contrast="medium"]:not(.pulse-theme-dark) {
+    --pulse-primary: #005b53;
+    --pulse-primary-hover: #004740;
+    --pulse-primary-deep: #004740;
     --pulse-primary-text: #ffffff;
-
-    --pulse-ai-gradient: linear-gradient(135deg, #9333ea 0%, #6366f1 100%);
-    --pulse-ai-color: #a855f7;
-    --pulse-ai-hover: #9333ea;
-    --pulse-ai-light: #2e1065;
-    --pulse-ai-border: #581c87;
-
-    --pulse-danger: #f87171;
-    --pulse-danger-light: #450a0a;
-    --pulse-success: #34d399;
-    --pulse-warning: #fbbf24;
-
-    --pulse-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
-    --pulse-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -2px rgba(0, 0, 0, 0.3);
-    --pulse-shadow-lg: 0 10px 25px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -4px rgba(0, 0, 0, 0.4);
-    --pulse-shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.5);
-
-    --pulse-gutter-bg: #111827;
-    --pulse-gutter-text: #64748b;
-    --pulse-gutter-border: #1f2937;
-
-    --pulse-match-bg: #854d0e;
-    --pulse-match-active-bg: #ca8a04;
-
-    /* Syntax Highlighting Dark */
-    --token-keyword: #ff7b72;
-    --token-string: #a5d6ff;
-    --token-comment: #8b949e;
-    --token-number: #79c0ff;
-    --token-tag: #7ee787;
-    --token-attr: #d2a8ff;
-    --token-operator: #ff7b72;
-    --token-variable: #ffa657;
+    --pulse-text-muted: #314744;
+    --pulse-text-dim: #475e5a;
+    --pulse-input-border: #475e5a;
+    --pulse-border: rgba(13, 148, 136, 0.32);
+    --pulse-gutter-border: rgba(13, 148, 136, 0.32);
+    --pulse-ai-gradient: linear-gradient(135deg, #005b53 0%, #00665e 100%);
+    --pulse-ai-gradient-hover: linear-gradient(135deg, #004740 0%, #00524b 100%);
+    --pulse-ai-text: #ffffff;
 }
 
-/* Base Editor Container */
+:is([data-theme="dark"], [data-bs-theme="dark"], .dark)[data-contrast="medium"] .editor-container:not(.pulse-theme-light),
+[data-contrast="medium"] .editor-container.pulse-theme-dark,
+.editor-container.pulse-theme-dark[data-contrast="medium"],
+:is([data-theme="dark"], [data-bs-theme="dark"], .dark)[data-contrast="medium"] dialog.pulse-dialog:not(.pulse-theme-light),
+[data-contrast="medium"] dialog.pulse-dialog.pulse-theme-dark,
+dialog.pulse-dialog.pulse-theme-dark[data-contrast="medium"] {
+    --pulse-primary: #34d399;
+    --pulse-primary-hover: #6ee7b7;
+    --pulse-primary-deep: #99f6e4;
+    --pulse-primary-text: #022c22;
+    --pulse-text-muted: #c2ddd7;
+    --pulse-text-dim: #98b8b2;
+    --pulse-input-border: #98b8b2;
+    --pulse-border: rgba(94, 234, 212, 0.30);
+    --pulse-gutter-border: rgba(94, 234, 212, 0.30);
+    --pulse-ai-text: #022c22;
+}
+
+[data-contrast="high"] .editor-container:not(.pulse-theme-dark):not(.dark-mode),
+.editor-container[data-contrast="high"]:not(.pulse-theme-dark):not(.dark-mode),
+[data-contrast="high"] dialog.pulse-dialog:not(.pulse-theme-dark),
+dialog.pulse-dialog[data-contrast="high"]:not(.pulse-theme-dark) {
+    --pulse-bg: #ffffff;
+    --pulse-elevated-bg: #ffffff;
+    --pulse-surface: #eaf2f0;
+    --pulse-surface-hover: #dde9e6;
+    --pulse-surface-active: #c5d9d4;
+    --pulse-border: rgba(7, 18, 17, 0.50);
+    --pulse-input-border: #2e4441;
+    --pulse-border-focus: #003d37;
+    --pulse-text: #071211;
+    --pulse-text-muted: #1c312e;
+    --pulse-text-dim: #1c312e;
+    --pulse-primary: #003d37;
+    --pulse-primary-hover: #002925;
+    --pulse-primary-deep: #003d37;
+    --pulse-primary-light: #b5f0e6;
+    --pulse-primary-container-text: #001f1c;
+    --pulse-primary-text: #ffffff;
+    --pulse-ai-gradient: linear-gradient(135deg, #003d37 0%, #004d45 100%);
+    --pulse-ai-gradient-hover: linear-gradient(135deg, #002925 0%, #003832 100%);
+    --pulse-ai-text: #ffffff;
+    --pulse-danger: #7f1d1d;
+    --pulse-danger-light: #fecaca;
+    --pulse-on-danger-light: #450a0a;
+    --pulse-gutter-bg: #eaf2f0;
+    --pulse-gutter-text: #1c312e;
+    --pulse-gutter-border: rgba(7, 18, 17, 0.50);
+}
+
+:is([data-theme="dark"], [data-bs-theme="dark"], .dark)[data-contrast="high"] .editor-container:not(.pulse-theme-light),
+[data-contrast="high"] .editor-container.pulse-theme-dark,
+.editor-container.pulse-theme-dark[data-contrast="high"],
+:is([data-theme="dark"], [data-bs-theme="dark"], .dark)[data-contrast="high"] dialog.pulse-dialog:not(.pulse-theme-light),
+[data-contrast="high"] dialog.pulse-dialog.pulse-theme-dark,
+dialog.pulse-dialog.pulse-theme-dark[data-contrast="high"] {
+    --pulse-bg: #101f24;
+    --pulse-elevated-bg: #172c32;
+    --pulse-surface: #0a1316;
+    --pulse-surface-hover: #172c32;
+    --pulse-surface-active: #1f3940;
+    --pulse-border: rgba(94, 234, 212, 0.55);
+    --pulse-input-border: #b4d8d1;
+    --pulse-border-focus: #5eead4;
+    --pulse-text: #ffffff;
+    --pulse-text-muted: #e2f5f0;
+    --pulse-text-dim: #e2f5f0;
+    --pulse-primary: #5eead4;
+    --pulse-primary-hover: #99f6e4;
+    --pulse-primary-deep: #99f6e4;
+    --pulse-primary-light: #06403a;
+    --pulse-primary-container-text: #ecfdf5;
+    --pulse-primary-text: #021d1a;
+    --pulse-ai-gradient: linear-gradient(135deg, #5eead4 0%, #6ee7b7 100%);
+    --pulse-ai-gradient-hover: linear-gradient(135deg, #99f6e4 0%, #a7f3d0 100%);
+    --pulse-ai-text: #021d1a;
+    --pulse-danger: #fecaca;
+    --pulse-on-danger: #2b0406;
+    --pulse-danger-light: #6b1117;
+    --pulse-on-danger-light: #fff1f2;
+    --pulse-gutter-bg: #0a1316;
+    --pulse-gutter-text: #e2f5f0;
+    --pulse-gutter-border: rgba(94, 234, 212, 0.55);
+}
+
+/* High-Contrast Structural Surface Clarity (matches GRID Suite contract) */
+[data-contrast="high"] .editor-container,
+.editor-container[data-contrast="high"],
+[data-contrast="high"] .pulse-editor-dropdown-content,
+.editor-container[data-contrast="high"] .pulse-editor-dropdown-content,
+[data-contrast="high"] .pulse-floating-toolbar,
+.editor-container[data-contrast="high"] .pulse-floating-toolbar,
+[data-contrast="high"] .pulse-image-toolbar,
+.editor-container[data-contrast="high"] .pulse-image-toolbar,
+[data-contrast="high"] .pulse-search-panel,
+.editor-container[data-contrast="high"] .pulse-search-panel,
+[data-contrast="high"] dialog.pulse-dialog,
+dialog.pulse-dialog[data-contrast="high"] {
+    border-width: 1.5px;
+    border-color: var(--pulse-input-border);
+}
+
+@media (prefers-contrast: more) {
+    :root:not([data-contrast="standard"]):not([data-contrast="medium"]) .editor-container:not(.pulse-theme-dark):not([data-contrast="standard"]):not([data-contrast="medium"]),
+    :root:not([data-contrast="standard"]):not([data-contrast="medium"]) dialog.pulse-dialog:not(.pulse-theme-dark):not([data-contrast="standard"]):not([data-contrast="medium"]) {
+        --pulse-bg: #ffffff;
+        --pulse-surface: #eaf2f0;
+        --pulse-border: rgba(7, 18, 17, 0.50);
+        --pulse-input-border: #2e4441;
+        --pulse-text: #071211;
+        --pulse-text-muted: #1c312e;
+        --pulse-text-dim: #1c312e;
+        --pulse-primary: #003d37;
+        --pulse-primary-deep: #003d37;
+        --pulse-primary-text: #ffffff;
+        --pulse-ai-gradient: linear-gradient(135deg, #003d37 0%, #004d45 100%);
+        --pulse-ai-text: #ffffff;
+        border-width: 1.5px;
+        border-color: #2e4441;
+    }
+
+    :root:not([data-contrast="standard"]):not([data-contrast="medium"]) .editor-container.pulse-theme-dark:not([data-contrast="standard"]):not([data-contrast="medium"]),
+    :root:not([data-contrast="standard"]):not([data-contrast="medium"]) dialog.pulse-dialog.pulse-theme-dark:not([data-contrast="standard"]):not([data-contrast="medium"]) {
+        --pulse-bg: #101f24;
+        --pulse-surface: #0a1316;
+        --pulse-border: rgba(94, 234, 212, 0.55);
+        --pulse-input-border: #b4d8d1;
+        --pulse-text: #ffffff;
+        --pulse-text-muted: #e2f5f0;
+        --pulse-text-dim: #e2f5f0;
+        --pulse-primary: #5eead4;
+        --pulse-primary-deep: #99f6e4;
+        --pulse-primary-text: #021d1a;
+        --pulse-ai-gradient: linear-gradient(135deg, #5eead4 0%, #6ee7b7 100%);
+        --pulse-ai-text: #021d1a;
+        border-width: 1.5px;
+        border-color: #b4d8d1;
+    }
+}
+
+/* --------------------------------------------------------------------------
+ * Base Editor Container (GRID Suite M3 Tonal Card)
+ * -------------------------------------------------------------------------- */
 .editor-container {
     position: relative;
     border-radius: var(--pulse-radius-lg);
@@ -127,30 +474,48 @@ dialog.pulse-dialog.pulse-theme-dark {
     font-family: var(--pulse-font-family);
     max-width: 100%;
     margin: 0 auto;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    transition:
+        border-color 150ms var(--pulse-ease-effects),
+        box-shadow 150ms var(--pulse-ease-effects),
+        background-color 150ms var(--pulse-ease-effects);
     display: flex;
     flex-direction: column;
     overflow: visible;
+    accent-color: var(--pulse-primary);
+    -webkit-font-smoothing: antialiased;
+}
+
+.editor-container *,
+.editor-container *::before,
+.editor-container *::after {
+    box-sizing: border-box;
 }
 
 .editor-container:focus-within {
     border-color: var(--pulse-border-focus);
-    box-shadow: var(--pulse-shadow), 0 0 0 1px var(--pulse-border-focus);
+    box-shadow:
+        var(--pulse-shadow),
+        0 0 0 3px color-mix(in srgb, var(--pulse-primary) 22%, transparent);
 }
 
 /* Fullscreen Mode */
 .editor-container.fullscreen-mode {
     position: fixed !important;
-    top: 0 !important;
-    left: 0 !important;
+    inset: 0 !important;
     width: 100vw !important;
     height: 100vh !important;
+    height: 100dvh !important;
     max-width: none !important;
     margin: 0 !important;
     border-radius: 0 !important;
     border: none !important;
     z-index: 10000 !important;
     box-shadow: none !important;
+}
+
+.editor-container.fullscreen-mode .pulse-editor-toolbar,
+.editor-container.fullscreen-mode .pulse-status-bar {
+    border-radius: 0;
 }
 
 .editor-container.fullscreen-mode .editor-main-wrap,
@@ -161,19 +526,23 @@ dialog.pulse-dialog.pulse-theme-dark {
     max-height: none !important;
 }
 
-/* Toolbar Styling */
+/* --------------------------------------------------------------------------
+ * Toolbar Styling (Tonal Surface Container Low)
+ * -------------------------------------------------------------------------- */
 .pulse-editor-toolbar {
     background-color: var(--pulse-surface);
     padding: 0.5rem 0.75rem;
     border-bottom: 1px solid var(--pulse-border);
-    border-top-left-radius: var(--pulse-radius-lg);
-    border-top-right-radius: var(--pulse-radius-lg);
+    border-start-start-radius: var(--pulse-radius-lg);
+    border-start-end-radius: var(--pulse-radius-lg);
     display: flex;
     flex-wrap: wrap;
     gap: 0.25rem;
     align-items: center;
     user-select: none;
-    transition: background-color 0.2s ease, border-color 0.2s ease;
+    transition:
+        background-color 150ms var(--pulse-ease-effects),
+        border-color 150ms var(--pulse-ease-effects);
 }
 
 .pulse-editor-toolbar .toolbar-group {
@@ -182,34 +551,85 @@ dialog.pulse-dialog.pulse-theme-dark {
     gap: 2px;
 }
 
-/* Toolbar Buttons */
+/* Toolbar Buttons (M3 State Layer ::before + 48dp Coarse Touch Target ::after) */
 .pulse-editor-toolbar .btn,
 .pulse-floating-toolbar .btn,
 .pulse-image-toolbar .btn {
-    border: none;
+    position: relative;
+    border: 1px solid transparent;
     background: transparent;
     padding: 0.375rem 0.5rem;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    height: 32px;
-    min-width: 32px;
-    border-radius: var(--pulse-radius);
+    min-height: 2.125rem;
+    min-width: 2.125rem;
+    border-radius: var(--pulse-radius-sm);
     color: var(--pulse-text-muted);
     font-size: 0.875rem;
-    font-weight: 500;
+    font-weight: 600;
     cursor: pointer;
-    transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
-    outline: none;
-    box-sizing: border-box;
+    transition:
+        background-color 150ms var(--pulse-ease-effects),
+        color 150ms var(--pulse-ease-effects),
+        border-color 150ms var(--pulse-ease-effects),
+        border-radius 180ms var(--pulse-ease-spatial),
+        transform 120ms var(--pulse-ease-spatial);
     font-family: inherit;
+    line-height: 1.2;
 }
 
+/* Unclipped M3 State-Layer Overlay */
+.pulse-editor-toolbar .btn::before,
+.pulse-floating-toolbar .btn::before,
+.pulse-image-toolbar .btn::before,
+.pulse-search-panel .search-panel-btn::before,
+.pulse-search-panel .search-panel-close::before,
+dialog.pulse-dialog .dialog-btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background-color: currentColor;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 150ms var(--pulse-ease-effects);
+}
+
+.pulse-editor-toolbar .btn:hover:not(:disabled)::before,
+.pulse-floating-toolbar .btn:hover:not(:disabled)::before,
+.pulse-image-toolbar .btn:hover:not(:disabled)::before,
+.pulse-search-panel .search-panel-btn:hover:not(:disabled)::before,
+.pulse-search-panel .search-panel-close:hover:not(:disabled)::before,
+dialog.pulse-dialog .dialog-btn:hover:not(:disabled)::before {
+    opacity: var(--pulse-state-hover);
+}
+
+.pulse-editor-toolbar .btn:focus-visible::before,
+.pulse-floating-toolbar .btn:focus-visible::before,
+.pulse-image-toolbar .btn:focus-visible::before,
+.pulse-search-panel .search-panel-btn:focus-visible::before,
+.pulse-search-panel .search-panel-close:focus-visible::before,
+dialog.pulse-dialog .dialog-btn:focus-visible::before {
+    opacity: var(--pulse-state-focus);
+}
+
+.pulse-editor-toolbar .btn:active:not(:disabled)::before,
+.pulse-floating-toolbar .btn:active:not(:disabled)::before,
+.pulse-image-toolbar .btn:active:not(:disabled)::before,
+.pulse-search-panel .search-panel-btn:active:not(:disabled)::before,
+.pulse-search-panel .search-panel-close:active:not(:disabled)::before,
+dialog.pulse-dialog .dialog-btn:active:not(:disabled)::before {
+    opacity: var(--pulse-state-pressed);
+}
+
+/* High-Contrast Visible Keyboard Focus Ring */
 .pulse-editor-toolbar .btn:focus-visible,
 .pulse-floating-toolbar .btn:focus-visible,
 .pulse-image-toolbar .btn:focus-visible,
 .pulse-search-panel .search-panel-btn:focus-visible,
 .pulse-search-panel .search-panel-close:focus-visible,
+.pulse-search-panel .pulse-search-regex:focus-visible,
 dialog.pulse-dialog .dialog-btn:focus-visible {
     outline: 2px solid var(--pulse-primary);
     outline-offset: 2px;
@@ -218,29 +638,32 @@ dialog.pulse-dialog .dialog-btn:focus-visible {
 .pulse-editor-toolbar .btn:hover:not(:disabled),
 .pulse-floating-toolbar .btn:hover:not(:disabled),
 .pulse-image-toolbar .btn:hover:not(:disabled) {
-    background-color: var(--pulse-surface-hover);
     color: var(--pulse-text);
 }
 
 .pulse-editor-toolbar .btn:active:not(:disabled),
 .pulse-floating-toolbar .btn:active:not(:disabled),
 .pulse-image-toolbar .btn:active:not(:disabled) {
-    background-color: var(--pulse-surface-active);
-    transform: scale(0.97);
+    transform: translateY(0.5px);
 }
 
+/* Active / Pressed Toggle State (Non-color reinforcement: container + border + shape) */
 .pulse-editor-toolbar .btn.active,
+.pulse-editor-toolbar .btn[aria-pressed="true"],
 .pulse-floating-toolbar .btn.active,
+.pulse-floating-toolbar .btn[aria-pressed="true"],
 .pulse-image-toolbar .btn.active {
     background-color: var(--pulse-primary-light);
-    color: var(--pulse-primary);
-    font-weight: 600;
+    color: var(--pulse-primary-container-text);
+    border-color: color-mix(in srgb, var(--pulse-primary) 38%, transparent);
+    border-radius: var(--pulse-radius);
+    font-weight: 700;
 }
 
 .pulse-editor-toolbar .btn:disabled,
 .pulse-floating-toolbar .btn:disabled,
 .pulse-image-toolbar .btn:disabled {
-    opacity: 0.45;
+    opacity: var(--pulse-state-disabled-content);
     cursor: not-allowed;
 }
 
@@ -254,8 +677,19 @@ dialog.pulse-dialog .dialog-btn:focus-visible {
 .pulse-editor-toolbar .btn span,
 .pulse-floating-toolbar .btn span,
 .pulse-image-toolbar .btn span {
-    margin-left: 0.375rem;
-    line-height: 1;
+    margin-inline-start: 0.375rem;
+    line-height: 1.2;
+}
+
+/* Destructive Toolbar Action (Image Delete) */
+.pulse-image-toolbar .btn.btn-danger {
+    color: var(--pulse-danger);
+}
+
+.pulse-image-toolbar .btn.btn-danger:hover:not(:disabled) {
+    background-color: var(--pulse-danger-light);
+    color: var(--pulse-on-danger-light);
+    border-color: color-mix(in srgb, var(--pulse-danger) 35%, transparent);
 }
 
 /* Dividers */
@@ -264,45 +698,60 @@ dialog.pulse-dialog .dialog-btn:focus-visible {
 .pulse-image-toolbar .toolbar-divider {
     display: inline-block;
     width: 1px;
-    height: 20px;
+    height: 1.25rem;
     background-color: var(--pulse-border);
     margin: 0 0.25rem;
     align-self: center;
 }
 
-/* AI Magic Buttons */
-.pulse-editor-toolbar .btn-magic,
-.pulse-floating-toolbar .btn-magic {
-    background: var(--pulse-ai-gradient) !important;
-    color: #ffffff !important;
-    box-shadow: 0 2px 4px rgba(124, 58, 237, 0.25);
+/* --------------------------------------------------------------------------
+ * Primary Focal CTA — GRID Suite Emerald-Teal AI Split Button
+ * (Single focal M3 Expressive pill accent; routine controls stay calm)
+ * -------------------------------------------------------------------------- */
+.pulse-editor-toolbar .btn.btn-magic,
+.pulse-floating-toolbar .btn.btn-magic {
+    background: var(--pulse-ai-gradient);
+    color: var(--pulse-ai-text);
+    border-color: var(--pulse-primary);
+    border-radius: var(--pulse-radius-full);
+    padding-inline: 0.75rem;
+    font-weight: 700;
+    box-shadow: 0 3px 10px color-mix(in srgb, var(--pulse-primary) 26%, transparent);
 }
 
-.pulse-editor-toolbar .btn-magic:hover:not(:disabled),
-.pulse-floating-toolbar .btn-magic:hover:not(:disabled) {
-    opacity: 0.92;
-    transform: translateY(-1px);
-    box-shadow: 0 4px 8px rgba(124, 58, 237, 0.35);
+.pulse-editor-toolbar .btn.btn-magic:hover:not(:disabled),
+.pulse-floating-toolbar .btn.btn-magic:hover:not(:disabled) {
+    background: var(--pulse-ai-gradient-hover);
+    color: var(--pulse-ai-text);
+    border-color: var(--pulse-primary);
 }
 
-.pulse-editor-toolbar .btn-magic:active:not(:disabled),
-.pulse-floating-toolbar .btn-magic:active:not(:disabled) {
-    transform: translateY(0);
+.pulse-editor-toolbar .btn.btn-magic:active:not(:disabled),
+.pulse-floating-toolbar .btn.btn-magic:active:not(:disabled) {
+    transform: translateY(1px);
 }
 
-.pulse-editor-toolbar .btn-ai-preset {
-    background-color: var(--pulse-ai-light) !important;
-    color: var(--pulse-ai-color) !important;
-    border: 1px solid var(--pulse-ai-border) !important;
+/* AI Preset Menu Items (clean M3 menu typography, primary-tinted icons) */
+.pulse-editor-toolbar .pulse-editor-dropdown-content .btn.btn-ai-preset {
+    background-color: transparent;
+    color: var(--pulse-text);
+    border: 1px solid transparent;
     font-size: 0.8125rem;
-    font-weight: 500;
+    font-weight: 600;
 }
 
-.pulse-editor-toolbar .btn-ai-preset:hover:not(:disabled) {
-    background-color: var(--pulse-ai-border) !important;
+.pulse-editor-toolbar .pulse-editor-dropdown-content .btn.btn-ai-preset svg {
+    color: var(--pulse-primary-deep);
 }
 
-/* Dropdowns */
+.pulse-editor-toolbar .pulse-editor-dropdown-content .btn.btn-ai-preset:hover:not(:disabled) {
+    background-color: var(--pulse-surface-hover);
+    color: var(--pulse-text);
+}
+
+/* --------------------------------------------------------------------------
+ * Split Button Dropdowns (AI, Table, Markdown)
+ * -------------------------------------------------------------------------- */
 .pulse-editor-dropdown {
     position: relative;
     display: inline-flex;
@@ -310,41 +759,74 @@ dialog.pulse-dialog .dialog-btn:focus-visible {
 
 .pulse-editor-dropdown-group {
     display: inline-flex;
-    border-radius: var(--pulse-radius);
+    align-items: stretch;
+    gap: 1px;
+    border-radius: var(--pulse-radius-sm);
 }
 
-.pulse-editor-toolbar .btn-dropdown-toggle {
-    background-color: var(--pulse-surface-hover) !important;
-    border-top-left-radius: 0 !important;
-    border-bottom-left-radius: 0 !important;
-    padding: 0 0.25rem !important;
-    min-width: 20px !important;
+.pulse-editor-dropdown-group > .btn:first-child,
+.pulse-editor-toolbar .btn.dropdown-main {
+    border-start-end-radius: 2px;
+    border-end-end-radius: 2px;
 }
 
-.pulse-editor-toolbar .btn-magic.dropdown-main {
-    border-top-right-radius: 0 !important;
-    border-bottom-right-radius: 0 !important;
+.pulse-editor-toolbar .btn.btn-dropdown-toggle {
+    background-color: var(--pulse-surface-hover);
+    color: var(--pulse-text-muted);
+    border-start-start-radius: 2px;
+    border-end-start-radius: 2px;
+    padding-inline: 0.3rem;
+    min-width: 1.5rem;
 }
 
-.pulse-editor-toolbar .btn-magic + .btn-dropdown-toggle {
-    background: var(--pulse-ai-color) !important;
-    color: #ffffff !important;
-    border-left: 1px solid rgba(255, 255, 255, 0.2) !important;
+.pulse-editor-toolbar .btn.btn-dropdown-toggle svg {
+    transition: transform 160ms var(--pulse-ease-spatial);
+}
+
+.pulse-editor-toolbar .btn.btn-dropdown-toggle[aria-expanded="true"] svg {
+    transform: rotate(180deg);
+}
+
+.pulse-editor-toolbar .btn.btn-magic.dropdown-main {
+    border-start-start-radius: var(--pulse-radius-full);
+    border-end-start-radius: var(--pulse-radius-full);
+    border-start-end-radius: 2px;
+    border-end-end-radius: 2px;
+    padding-inline-end: 0.625rem;
+}
+
+.pulse-editor-toolbar .btn.btn-magic + .btn.btn-dropdown-toggle {
+    background: var(--pulse-ai-gradient);
+    color: var(--pulse-ai-text);
+    border-color: var(--pulse-primary);
+    border-inline-start: 1px solid color-mix(in srgb, var(--pulse-ai-text) 24%, transparent);
+    border-start-start-radius: 2px;
+    border-end-start-radius: 2px;
+    border-start-end-radius: var(--pulse-radius-full);
+    border-end-end-radius: var(--pulse-radius-full);
+    padding-inline: 0.45rem 0.55rem;
+    min-width: 1.75rem;
+    box-shadow: 0 3px 10px color-mix(in srgb, var(--pulse-primary) 26%, transparent);
+}
+
+.pulse-editor-toolbar .btn.btn-magic + .btn.btn-dropdown-toggle:hover:not(:disabled) {
+    background: var(--pulse-ai-gradient-hover);
+    color: var(--pulse-ai-text);
 }
 
 .pulse-editor-dropdown-content {
     display: none;
     position: absolute;
-    top: calc(100% + 4px);
-    left: 0;
-    background-color: var(--pulse-bg);
-    min-width: 200px;
+    top: calc(100% + 6px);
+    inset-inline-start: 0;
+    background-color: var(--pulse-elevated-bg);
+    min-width: 216px;
     box-shadow: var(--pulse-shadow-lg);
     border: 1px solid var(--pulse-border);
-    border-radius: var(--pulse-radius);
+    border-radius: var(--pulse-radius-lg);
     z-index: 1050;
     padding: 0.375rem;
-    animation: pulseFadeIn 0.15s ease-out;
+    animation: pulseFadeIn 150ms var(--pulse-ease-spatial);
 }
 
 .pulse-editor-dropdown-content.show {
@@ -355,12 +837,19 @@ dialog.pulse-dialog .dialog-btn:focus-visible {
 
 .pulse-editor-dropdown-content .btn {
     width: 100%;
-    text-align: left;
+    text-align: start;
     justify-content: flex-start;
     border-radius: var(--pulse-radius-sm);
     padding: 0.5rem 0.75rem;
+    min-height: 2.25rem;
     height: auto;
     font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--pulse-text);
+}
+
+.pulse-editor-dropdown-content .btn:hover:not(:disabled) {
+    background-color: var(--pulse-surface-hover);
 }
 
 .pulse-editor-dropdown-content .dropdown-header {
@@ -369,7 +858,7 @@ dialog.pulse-dialog .dialog-btn:focus-visible {
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    color: var(--pulse-text-dim);
+    color: var(--pulse-text-muted);
 }
 
 .pulse-editor-dropdown-content .dropdown-divider {
@@ -383,19 +872,21 @@ dialog.pulse-dialog .dialog-btn:focus-visible {
     to { opacity: 1; transform: translateY(0); }
 }
 
-/* Floating Bubble Toolbar (Medium/Notion Style) */
+/* --------------------------------------------------------------------------
+ * Floating Bubble Selection Toolbar (M3 Floating Toolbar)
+ * -------------------------------------------------------------------------- */
 .pulse-floating-toolbar {
     position: absolute;
     display: none;
-    background-color: var(--pulse-bg);
+    background-color: var(--pulse-elevated-bg);
     border: 1px solid var(--pulse-border);
     border-radius: var(--pulse-radius-full);
     box-shadow: var(--pulse-shadow-xl);
-    padding: 0.25rem 0.5rem;
+    padding: 0.25rem 0.45rem;
     z-index: 1100;
     gap: 0.125rem;
     align-items: center;
-    animation: pulsePopIn 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+    animation: pulsePopIn 180ms var(--pulse-ease-spatial);
 }
 
 .pulse-floating-toolbar.show {
@@ -403,14 +894,14 @@ dialog.pulse-dialog .dialog-btn:focus-visible {
 }
 
 .pulse-floating-toolbar::after {
-    content: '';
+    content: "";
     position: absolute;
     bottom: -6px;
     left: 50%;
     transform: translateX(-50%) rotate(45deg);
-    width: 12px;
-    height: 12px;
-    background-color: var(--pulse-bg);
+    width: 11px;
+    height: 11px;
+    background-color: var(--pulse-elevated-bg);
     border-right: 1px solid var(--pulse-border);
     border-bottom: 1px solid var(--pulse-border);
 }
@@ -425,11 +916,13 @@ dialog.pulse-dialog .dialog-btn:focus-visible {
 }
 
 @keyframes pulsePopIn {
-    from { opacity: 0; transform: scale(0.92) translateY(6px); }
+    from { opacity: 0; transform: scale(0.94) translateY(5px); }
     to { opacity: 1; transform: scale(1) translateY(0); }
 }
 
-/* Editor Main Content Area */
+/* --------------------------------------------------------------------------
+ * Editor Main Content Area
+ * -------------------------------------------------------------------------- */
 .editor-main-wrap {
     display: flex;
     flex-direction: row;
@@ -441,13 +934,28 @@ dialog.pulse-dialog .dialog-btn:focus-visible {
     overflow: hidden;
 }
 
+.editor-main-wrap:first-child,
+.pulse-editor-toolbar[style*="display: none"] + .editor-main-wrap {
+    border-start-start-radius: calc(var(--pulse-radius-lg) - 1px);
+    border-start-end-radius: calc(var(--pulse-radius-lg) - 1px);
+}
+
+.editor-main-wrap:last-child {
+    border-end-start-radius: calc(var(--pulse-radius-lg) - 1px);
+    border-end-end-radius: calc(var(--pulse-radius-lg) - 1px);
+}
+
+.editor-container.fullscreen-mode .editor-main-wrap {
+    border-radius: 0;
+}
+
 .editor-content-area,
 .source-view {
     min-height: 380px;
     max-height: 70vh;
     padding: 1.5rem;
     outline: none;
-    line-height: 1.7;
+    line-height: 1.65;
     font-size: 1rem;
     color: var(--pulse-text);
     background-color: transparent;
@@ -456,6 +964,8 @@ dialog.pulse-dialog .dialog-btn:focus-visible {
     width: 100%;
     flex: 1;
     position: relative;
+    scrollbar-width: thin;
+    scrollbar-color: var(--pulse-input-border) transparent;
 }
 
 .editor-content-area.is-empty[data-placeholder]::before,
@@ -465,8 +975,7 @@ dialog.pulse-dialog .dialog-btn:focus-visible {
     pointer-events: none;
     position: absolute;
     top: 1.5rem;
-    left: 1.5rem;
-    right: 1.5rem;
+    inset-inline: 1.5rem;
 }
 
 .editor-content-area[placeholder]:not([data-placeholder]):empty::before {
@@ -486,30 +995,32 @@ dialog.pulse-dialog .dialog-btn:focus-visible {
 .editor-content-area h6 {
     color: var(--pulse-text);
     font-weight: 700;
+    letter-spacing: -0.015em;
     line-height: 1.3;
     margin-top: 1.5rem;
     margin-bottom: 0.75rem;
 }
 
-.editor-content-area h1 { font-size: 1.875rem; }
-.editor-content-area h2 { font-size: 1.5rem; }
-.editor-content-area h3 { font-size: 1.25rem; }
-.editor-content-area h4 { font-size: 1.125rem; }
+.editor-content-area h1 { font-size: 1.75rem; }
+.editor-content-area h2 { font-size: 1.4rem; }
+.editor-content-area h3 { font-size: 1.2rem; }
+.editor-content-area h4 { font-size: 1.0625rem; }
 
 .editor-content-area blockquote {
-    border-left: 4px solid var(--pulse-primary);
+    border-inline-start: 4px solid var(--pulse-primary);
     margin: 1.25rem 0;
-    padding: 0.5rem 0 0.5rem 1.25rem;
+    padding: 0.625rem 1rem 0.625rem 1.25rem;
     color: var(--pulse-text-muted);
     font-style: italic;
     background-color: var(--pulse-surface);
-    border-radius: 0 var(--pulse-radius) var(--pulse-radius) 0;
+    border-start-end-radius: var(--pulse-radius);
+    border-end-end-radius: var(--pulse-radius);
 }
 
 .editor-content-area ul,
 .editor-content-area ol {
     margin: 1rem 0;
-    padding-left: 1.75rem;
+    padding-inline-start: 1.75rem;
 }
 
 .editor-content-area li {
@@ -517,15 +1028,16 @@ dialog.pulse-dialog .dialog-btn:focus-visible {
 }
 
 .editor-content-area a {
-    color: var(--pulse-primary);
+    color: var(--pulse-primary-deep);
     text-decoration: underline;
     text-underline-offset: 2px;
+    font-weight: 500;
 }
 
 .editor-content-area hr {
     border: none;
     border-top: 1px solid var(--pulse-border);
-    margin: 2rem 0;
+    margin: 1.75rem 0;
 }
 
 /* Rich Text Code Blocks */
@@ -533,19 +1045,19 @@ dialog.pulse-dialog .dialog-btn:focus-visible {
     background-color: var(--pulse-surface);
     border: 1px solid var(--pulse-border);
     border-radius: var(--pulse-radius);
-    padding: 1rem;
+    padding: 1rem 1.125rem;
     overflow-x: auto;
     font-family: var(--pulse-mono-font);
-    font-size: 0.9em;
-    line-height: 1.5;
+    font-size: 0.875rem;
+    line-height: 1.55;
     margin: 1.25rem 0;
 }
 
 .editor-content-area code {
     font-family: var(--pulse-mono-font);
     background-color: var(--pulse-surface);
-    padding: 0.2rem 0.4rem;
-    border-radius: var(--pulse-radius-sm);
+    padding: 0.15rem 0.4rem;
+    border-radius: var(--pulse-radius-xs);
     font-size: 0.875em;
     border: 1px solid var(--pulse-border);
 }
@@ -556,7 +1068,7 @@ dialog.pulse-dialog .dialog-btn:focus-visible {
     background-color: transparent;
 }
 
-/* Tables */
+/* Tables (GRID Tonal Table Aesthetics) */
 .editor-content-area .pulse-table {
     border-collapse: collapse;
     width: 100%;
@@ -568,11 +1080,12 @@ dialog.pulse-dialog .dialog-btn:focus-visible {
 
 .editor-content-area .pulse-table th {
     background-color: var(--pulse-surface);
-    font-weight: 600;
-    text-align: left;
+    font-weight: 700;
+    text-align: start;
     padding: 0.75rem 1rem;
     border: 1px solid var(--pulse-border);
     color: var(--pulse-text);
+    font-size: 0.875rem;
 }
 
 .editor-content-area .pulse-table td {
@@ -582,11 +1095,7 @@ dialog.pulse-dialog .dialog-btn:focus-visible {
 }
 
 .editor-content-area .pulse-table tr:nth-child(even) td {
-    background-color: rgba(0, 0, 0, 0.015);
-}
-
-.pulse-theme-dark .editor-content-area .pulse-table tr:nth-child(even) td {
-    background-color: rgba(255, 255, 255, 0.02);
+    background-color: color-mix(in srgb, var(--pulse-surface) 55%, transparent);
 }
 
 /* Image Selection & Floating Controls (mounted on .editor-container, outside contenteditable) */
@@ -594,7 +1103,8 @@ dialog.pulse-dialog .dialog-btn:focus-visible {
     max-width: 100%;
     height: auto;
     cursor: pointer;
-    transition: outline 0.12s ease;
+    border-radius: var(--pulse-radius-sm);
+    transition: outline 120ms var(--pulse-ease-effects);
 }
 
 .editor-content-area img.pulse-image-selected {
@@ -604,7 +1114,7 @@ dialog.pulse-dialog .dialog-btn:focus-visible {
 
 .pulse-image-toolbar {
     position: absolute;
-    background-color: var(--pulse-bg);
+    background-color: var(--pulse-elevated-bg);
     border: 1px solid var(--pulse-border);
     border-radius: var(--pulse-radius-full);
     box-shadow: var(--pulse-shadow-lg);
@@ -621,16 +1131,17 @@ dialog.pulse-dialog .dialog-btn:focus-visible {
 }
 
 .pulse-image-toolbar .btn {
-    height: 28px;
+    min-height: 1.875rem;
     min-width: auto;
-    padding: 0.2rem 0.5rem;
+    padding: 0.2rem 0.55rem;
     font-size: 0.75rem;
+    border-radius: var(--pulse-radius-full);
 }
 
 /* Source View */
 .source-view {
     font-family: var(--pulse-mono-font);
-    font-size: 0.9rem;
+    font-size: 0.875rem;
     color: var(--pulse-text);
     background-color: var(--pulse-surface);
     white-space: pre-wrap;
@@ -640,19 +1151,21 @@ dialog.pulse-dialog .dialog-btn:focus-visible {
     resize: vertical;
 }
 
-/* Code Mode & Gutter */
+/* --------------------------------------------------------------------------
+ * Code Mode & Gutter (Tabular Numerals & Pine/Mint Surface Ladder)
+ * -------------------------------------------------------------------------- */
 .pulse-gutter {
-    width: 56px;
+    width: 3.5rem;
     flex-shrink: 0;
     background: var(--pulse-gutter-bg);
-    border-right: 1px solid var(--pulse-gutter-border);
-    text-align: right;
+    border-inline-end: 1px solid var(--pulse-gutter-border);
+    text-align: end;
     padding: 1.5rem 0.5rem 1.5rem 0;
     user-select: none;
     font-family: var(--pulse-mono-font);
-    font-size: 0.9em;
+    font-variant-numeric: tabular-nums;
+    font-size: 0.875rem;
     color: var(--pulse-gutter-text);
-    box-sizing: border-box;
     overflow: hidden;
     max-height: 70vh;
 }
@@ -662,14 +1175,13 @@ dialog.pulse-dialog .dialog-btn:focus-visible {
 }
 
 .pulse-gutter .gutter-line {
-    min-height: 1.7em;
-    line-height: 1.7;
+    min-height: 1.65em;
+    line-height: 1.65;
     cursor: pointer;
     display: flex;
     justify-content: flex-end;
     align-items: flex-start;
-    padding-right: 4px;
-    box-sizing: border-box;
+    padding-inline-end: 4px;
 }
 
 .pulse-gutter .gutter-line.folded {
@@ -682,31 +1194,31 @@ dialog.pulse-dialog .dialog-btn:focus-visible {
 
 .pulse-gutter .fold-icon {
     font-size: 0.7em;
-    margin-left: 4px;
+    margin-inline-start: 4px;
     color: var(--pulse-text-muted);
-    line-height: 2.4;
-    transition: transform 0.15s ease;
+    line-height: 2.35;
+    transition: transform 150ms var(--pulse-ease-spatial);
     cursor: pointer;
 }
 
 .editor-content-area.code-mode-active {
     font-family: var(--pulse-mono-font);
-    font-size: 0.9em;
+    font-size: 0.875rem;
     white-space: pre-wrap;
     word-wrap: break-word;
     tab-size: 4;
 }
 
 .editor-content-area .code-line {
-    min-height: 1.7em;
-    line-height: 1.7;
+    min-height: 1.65em;
+    line-height: 1.65;
 }
 
 .editor-content-area .code-line.folded {
     display: none;
 }
 
-/* Syntax Tokens (scoped to editor container) */
+/* Syntax Tokens (scoped to editor container, WCAG AA/AAA verified) */
 .editor-container .token.keyword { color: var(--token-keyword); font-weight: 600; }
 .editor-container .token.string { color: var(--token-string); }
 .editor-container .token.comment { color: var(--token-comment); font-style: italic; }
@@ -716,12 +1228,14 @@ dialog.pulse-dialog .dialog-btn:focus-visible {
 .editor-container .token.operator { color: var(--token-operator); }
 .editor-container .token.variable { color: var(--token-variable); }
 
-/* Search & Replace Panel */
+/* --------------------------------------------------------------------------
+ * Search & Replace Panel (M3 Elevated Panel, WCAG 1.4.11 Inputs)
+ * -------------------------------------------------------------------------- */
 .pulse-search-panel {
     position: absolute;
     top: 0.75rem;
-    right: 0.75rem;
-    background: var(--pulse-bg);
+    inset-inline-end: 0.75rem;
+    background: var(--pulse-elevated-bg);
     border: 1px solid var(--pulse-border);
     border-radius: var(--pulse-radius-lg);
     box-shadow: var(--pulse-shadow-xl);
@@ -730,8 +1244,9 @@ dialog.pulse-dialog .dialog-btn:focus-visible {
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
-    min-width: 320px;
-    animation: pulseFadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    min-width: 20rem;
+    max-width: calc(100% - 1.5rem);
+    animation: pulseFadeIn 180ms var(--pulse-ease-spatial);
 }
 
 .pulse-search-panel .search-panel-row {
@@ -740,78 +1255,118 @@ dialog.pulse-dialog .dialog-btn:focus-visible {
     align-items: center;
 }
 
+.pulse-search-panel .search-panel-meta {
+    font-size: 0.8125rem;
+    color: var(--pulse-text-muted);
+}
+
+.pulse-search-panel .search-panel-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    cursor: pointer;
+    font-weight: 500;
+    color: var(--pulse-text);
+}
+
+.pulse-search-panel .pulse-search-count {
+    margin-inline-start: auto;
+    color: var(--pulse-text-muted);
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+}
+
 .pulse-search-panel .search-panel-input {
     flex: 1;
-    padding: 0.4rem 0.6rem;
-    border: 1px solid var(--pulse-border);
-    background-color: var(--pulse-surface);
+    min-width: 0;
+    padding: 0.45rem 0.65rem;
+    border: 1px solid var(--pulse-input-border);
+    background-color: var(--pulse-bg);
     color: var(--pulse-text);
-    border-radius: var(--pulse-radius);
+    border-radius: var(--pulse-radius-sm);
     font-size: 0.875rem;
-    outline: none;
-    transition: border-color 0.15s ease;
+    font-family: inherit;
+    transition:
+        border-color 150ms var(--pulse-ease-effects),
+        box-shadow 150ms var(--pulse-ease-effects);
 }
 
 .pulse-search-panel .search-panel-input:focus {
+    outline: none;
     border-color: var(--pulse-primary);
-    background-color: var(--pulse-bg);
-    box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--pulse-primary) 26%, transparent);
 }
 
 .pulse-search-panel .search-panel-btn {
+    position: relative;
     border: 1px solid var(--pulse-border);
     background: var(--pulse-surface);
     color: var(--pulse-text);
-    padding: 0.35rem 0.65rem;
-    border-radius: var(--pulse-radius);
+    padding: 0.4rem 0.65rem;
+    min-height: 2rem;
+    border-radius: var(--pulse-radius-sm);
     cursor: pointer;
     font-size: 0.8125rem;
-    font-weight: 500;
-    transition: all 0.15s ease;
+    font-weight: 600;
+    font-family: inherit;
+    transition:
+        background-color 150ms var(--pulse-ease-effects),
+        border-color 150ms var(--pulse-ease-effects);
 }
 
 .pulse-search-panel .search-panel-btn:hover {
-    background: var(--pulse-surface-hover);
+    border-color: var(--pulse-primary);
 }
 
 .pulse-search-panel .search-panel-close {
+    position: relative;
     border: none;
-    background: none;
+    background: transparent;
     cursor: pointer;
     font-size: 1.25rem;
     line-height: 1;
     color: var(--pulse-text-muted);
-    padding: 0.25rem;
-    border-radius: var(--pulse-radius-sm);
+    min-width: 2rem;
+    min-height: 2rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--pulse-radius-full);
+    transition: color 150ms var(--pulse-ease-effects);
 }
 
 .pulse-search-panel .search-panel-close:hover {
     color: var(--pulse-text);
-    background-color: var(--pulse-surface-hover);
 }
 
 .editor-content-area mark.search-match {
     background-color: var(--pulse-match-bg);
-    color: var(--pulse-text);
-    border-radius: 2px;
-    padding: 1px 0;
+    color: var(--pulse-match-fg);
+    border-radius: 3px;
+    padding: 0 2px;
 }
 
 .editor-content-area mark.search-match.active {
     background-color: var(--pulse-match-active-bg);
-    outline: 2px solid var(--pulse-warning);
+    color: var(--pulse-match-active-fg);
+    outline: 2px solid var(--pulse-primary);
+    outline-offset: 1px;
 }
 
-/* Status Bar */
+/* --------------------------------------------------------------------------
+ * Status Bar (Tonal Surface Container Low + Tabular Stats + GRID Pill Badge)
+ * -------------------------------------------------------------------------- */
 .pulse-status-bar {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 0.375rem 0.875rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0.45rem 0.875rem;
     background-color: var(--pulse-surface);
     border-top: 1px solid var(--pulse-border);
-    border-bottom-left-radius: var(--pulse-radius-lg);
-    border-bottom-right-radius: var(--pulse-radius-lg);
+    border-end-start-radius: var(--pulse-radius-lg);
+    border-end-end-radius: var(--pulse-radius-lg);
     font-size: 0.75rem;
     color: var(--pulse-text-muted);
     user-select: none;
@@ -819,80 +1374,97 @@ dialog.pulse-dialog .dialog-btn:focus-visible {
 
 .pulse-status-stats {
     display: flex;
+    flex-wrap: wrap;
     gap: 1rem;
     align-items: center;
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
 }
 
 .pulse-status-badge {
-    background-color: var(--pulse-surface-active);
-    padding: 0.15rem 0.45rem;
+    display: inline-flex;
+    align-items: center;
+    background-color: var(--pulse-primary-light);
+    color: var(--pulse-primary-container-text);
+    padding: 0.175rem 0.6rem;
     border-radius: var(--pulse-radius-full);
-    font-weight: 600;
-    color: var(--pulse-text);
+    font-weight: 700;
+    font-size: 0.7rem;
+    letter-spacing: 0.03em;
 }
 
-/* Modern Native Dialogs */
+/* --------------------------------------------------------------------------
+ * Native M3 Dialogs (GRID Modal Visual DNA)
+ * -------------------------------------------------------------------------- */
 dialog.pulse-dialog {
     border: 1px solid var(--pulse-border);
-    border-radius: var(--pulse-radius-lg);
+    border-radius: var(--pulse-radius-dialog);
     box-shadow: var(--pulse-shadow-xl);
     padding: 1.5rem;
-    max-width: 480px;
-    width: 90%;
-    background: var(--pulse-bg);
+    max-width: min(30rem, calc(100vw - 1.5rem));
+    width: 100%;
+    max-height: calc(100dvh - 2rem);
+    overflow-y: auto;
+    background: var(--pulse-elevated-bg);
     color: var(--pulse-text);
     font-family: var(--pulse-font-family);
     z-index: 10000;
-    animation: pulseDialogEntry 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    box-sizing: border-box;
+    accent-color: var(--pulse-primary);
+    animation: pulseDialogEntry 200ms var(--pulse-ease-spatial);
 }
 
 dialog.pulse-dialog::backdrop {
-    background: rgba(15, 23, 42, 0.5);
+    background: var(--pulse-scrim);
     backdrop-filter: blur(4px);
-    animation: pulseFadeIn 0.2s ease;
+    animation: pulseFadeIn 180ms var(--pulse-ease-effects);
 }
 
 @keyframes pulseDialogEntry {
-    from { opacity: 0; transform: scale(0.95) translateY(8px); }
+    from { opacity: 0; transform: scale(0.96) translateY(8px); }
     to { opacity: 1; transform: scale(1) translateY(0); }
 }
 
 dialog.pulse-dialog .dialog-header {
     margin-bottom: 0.75rem;
     font-weight: 700;
-    font-size: 1.15rem;
+    font-size: 1.125rem;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
     color: var(--pulse-text);
 }
 
 dialog.pulse-dialog .dialog-body {
-    margin-bottom: 1.25rem;
+    margin-bottom: 1.125rem;
     color: var(--pulse-text-muted);
     font-size: 0.9rem;
-    line-height: 1.5;
+    line-height: 1.55;
 }
 
 dialog.pulse-dialog .dialog-input,
 dialog.pulse-dialog .dialog-textarea,
 dialog.pulse-dialog .dialog-select {
     width: 100%;
-    padding: 0.6rem 0.75rem;
-    border: 1px solid var(--pulse-border);
-    background-color: var(--pulse-surface);
+    padding: 0.625rem 0.75rem;
+    border: 1px solid var(--pulse-input-border);
+    background-color: var(--pulse-bg);
     color: var(--pulse-text);
     border-radius: var(--pulse-radius);
     font-size: 0.9rem;
     box-sizing: border-box;
     margin-bottom: 0.75rem;
-    outline: none;
     font-family: inherit;
+    transition:
+        border-color 150ms var(--pulse-ease-effects),
+        box-shadow 150ms var(--pulse-ease-effects);
 }
 
 dialog.pulse-dialog .dialog-input:focus,
 dialog.pulse-dialog .dialog-textarea:focus,
 dialog.pulse-dialog .dialog-select:focus {
+    outline: none;
     border-color: var(--pulse-primary);
-    background-color: var(--pulse-bg);
-    box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--pulse-primary) 26%, transparent);
 }
 
 dialog.pulse-dialog .dialog-actions {
@@ -903,40 +1475,57 @@ dialog.pulse-dialog .dialog-actions {
 }
 
 dialog.pulse-dialog .dialog-btn {
-    padding: 0.5rem 1rem;
-    border-radius: var(--pulse-radius);
+    position: relative;
+    padding: 0.55rem 1.125rem;
+    min-height: 2.375rem;
+    border-radius: var(--pulse-radius-full);
     font-size: 0.875rem;
-    font-weight: 600;
+    font-weight: 700;
     cursor: pointer;
     border: 1px solid transparent;
-    transition: all 0.15s ease;
+    font-family: inherit;
+    transition:
+        background-color 150ms var(--pulse-ease-effects),
+        border-color 150ms var(--pulse-ease-effects),
+        transform 120ms var(--pulse-ease-spatial);
+}
+
+dialog.pulse-dialog .dialog-btn:active {
+    transform: translateY(1px);
 }
 
 dialog.pulse-dialog .dialog-btn-cancel {
-    background-color: var(--pulse-surface);
+    background-color: transparent;
     color: var(--pulse-text);
     border-color: var(--pulse-border);
 }
 
 dialog.pulse-dialog .dialog-btn-cancel:hover {
-    background-color: var(--pulse-surface-hover);
+    border-color: var(--pulse-primary);
 }
 
 dialog.pulse-dialog .dialog-btn-primary {
-    background-color: var(--pulse-primary);
-    color: var(--pulse-primary-text);
+    background: var(--pulse-ai-gradient);
+    color: var(--pulse-ai-text);
+    border-color: var(--pulse-primary);
+    box-shadow: 0 3px 10px color-mix(in srgb, var(--pulse-primary) 24%, transparent);
 }
 
 dialog.pulse-dialog .dialog-btn-primary:hover {
-    background-color: var(--pulse-primary-hover);
+    background: var(--pulse-ai-gradient-hover);
 }
 
-/* AI Shimmer / Loader */
+/* AI Shimmer / Loader (GRID Teal/Emerald tonal pulse) */
 .pulse-ai-loading {
-    background: linear-gradient(90deg, rgba(99, 102, 241, 0.1) 0%, rgba(168, 85, 247, 0.3) 50%, rgba(99, 102, 241, 0.1) 100%);
+    background: linear-gradient(
+        90deg,
+        color-mix(in srgb, var(--pulse-primary) 10%, transparent) 0%,
+        color-mix(in srgb, var(--pulse-primary) 28%, transparent) 50%,
+        color-mix(in srgb, var(--pulse-primary) 10%, transparent) 100%
+    );
     background-size: 200% 100%;
     animation: pulseShimmer 1.5s infinite linear;
-    border-radius: var(--pulse-radius-sm);
+    border-radius: var(--pulse-radius-xs);
 }
 
 @keyframes pulseShimmer {
@@ -947,32 +1536,139 @@ dialog.pulse-dialog .dialog-btn-primary:hover {
 /* Shortcuts Cheat Sheet Modal Content */
 dialog.pulse-dialog .shortcuts-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 0.75rem;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    gap: 0.625rem;
     max-height: 380px;
     overflow-y: auto;
-    margin: 1rem 0;
-    padding-right: 0.5rem;
+    margin: 0.75rem 0;
+    padding-inline-end: 0.25rem;
 }
 
 dialog.pulse-dialog .shortcut-item {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 0.375rem 0.5rem;
+    gap: 0.5rem;
+    padding: 0.45rem 0.625rem;
     background-color: var(--pulse-surface);
+    border: 1px solid var(--pulse-border);
     border-radius: var(--pulse-radius-sm);
     font-size: 0.8125rem;
+    color: var(--pulse-text);
 }
 
 dialog.pulse-dialog kbd,
 .editor-container kbd {
     background: var(--pulse-bg);
-    border: 1px solid var(--pulse-border);
-    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
-    border-radius: 4px;
+    border: 1px solid var(--pulse-input-border);
+    box-shadow: 0 1px 0 var(--pulse-border);
+    border-radius: var(--pulse-radius-xs);
     padding: 2px 6px;
     font-family: var(--pulse-mono-font);
     font-size: 0.75rem;
+    font-weight: 600;
     color: var(--pulse-text);
+    white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+ * Responsive Ergonomics & 48x48dp Coarse Touch Target Expansion
+ * -------------------------------------------------------------------------- */
+@media (any-pointer: coarse) {
+    .pulse-editor-toolbar .btn::after,
+    .pulse-floating-toolbar .btn::after,
+    .pulse-image-toolbar .btn::after,
+    .pulse-search-panel .search-panel-btn::after,
+    .pulse-search-panel .search-panel-close::after,
+    dialog.pulse-dialog .dialog-btn::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        min-width: 48px;
+        min-height: 48px;
+        width: 100%;
+        height: 100%;
+    }
+
+    .pulse-editor-toolbar {
+        gap: 0.375rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .pulse-editor-toolbar {
+        padding: 0.5rem;
+    }
+
+    .editor-content-area,
+    .source-view {
+        padding: 1rem;
+    }
+
+    .editor-content-area.is-empty[data-placeholder]::before,
+    .editor-content-area[placeholder]:empty::before {
+        top: 1rem;
+        inset-inline: 1rem;
+    }
+
+    .pulse-search-panel {
+        inset-inline: 0.5rem;
+        min-width: 0;
+    }
+}
+
+/* --------------------------------------------------------------------------
+ * Windows High Contrast / Forced Colors Compatibility
+ * -------------------------------------------------------------------------- */
+@media (forced-colors: active) {
+    .editor-container,
+    .pulse-editor-dropdown-content,
+    .pulse-floating-toolbar,
+    .pulse-image-toolbar,
+    .pulse-search-panel,
+    dialog.pulse-dialog {
+        border: 1px solid CanvasText;
+        forced-color-adjust: auto;
+    }
+
+    .pulse-editor-toolbar .btn.active,
+    .pulse-editor-toolbar .btn[aria-pressed="true"],
+    .pulse-floating-toolbar .btn.active,
+    .pulse-floating-toolbar .btn[aria-pressed="true"],
+    .pulse-editor-toolbar .btn.btn-magic,
+    dialog.pulse-dialog .dialog-btn-primary {
+        border: 2px solid Highlight;
+        background: Highlight;
+        color: HighlightText;
+    }
+
+    .pulse-editor-toolbar .btn:focus-visible,
+    .pulse-floating-toolbar .btn:focus-visible,
+    .pulse-image-toolbar .btn:focus-visible,
+    dialog.pulse-dialog .dialog-btn:focus-visible {
+        outline: 2px solid Highlight;
+        outline-offset: 2px;
+    }
+}
+
+/* --------------------------------------------------------------------------
+ * Reduced-Motion Accessibility Release Gate (scoped to editor & dialogs)
+ * -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+    .editor-container,
+    .editor-container *,
+    .editor-container *::before,
+    .editor-container *::after,
+    dialog.pulse-dialog,
+    dialog.pulse-dialog *,
+    dialog.pulse-dialog *::before,
+    dialog.pulse-dialog *::after,
+    dialog.pulse-dialog::backdrop {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
 }

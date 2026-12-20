@@ -164,7 +164,8 @@ onBeforeUnmount(() => {
 | `apiKey` | `string` | `""` | Google Gemini API Key (sent via `x-goog-api-key` header). If omitted and no `apiEndpoint` is provided, falls back to `window.geminiApiKey`, `localStorage`, or a password-masked modal prompt. |
 | `apiEndpoint` | `string` | `""` | Custom backend proxy URL to forward Gemini requests securely without exposing API keys in the browser. |
 | `model` | `string` | `"gemini-2.5-flash"` | Gemini model identifier used when calling Google's endpoint directly. |
-| `theme` | `string` | `"auto"` | `"light"`, `"dark"`, or `"auto"` (automatically tracks OS `prefers-color-scheme: dark`). |
+| `theme` | `string` | `"auto"` | `"light"`, `"dark"`, or `"auto"` (tracks host `[data-theme]` / `[data-bs-theme]` / `.dark` and OS `prefers-color-scheme: dark`). |
+| `contrast` | `string` | `"auto"` | `"auto"`, `"standard"`, `"medium"`, or `"high"` (M3 contrast tier; `"auto"` inherits host `[data-contrast]` and OS `prefers-contrast: more`). |
 | `locale` | `string` | auto | `"en"` or `"nl"`. Automatically inferred from `<html lang>` when omitted. |
 | `messages` | `object` | `{}` | Optional partial dictionary overriding any UI string in the active locale. |
 | `placeholder` | `string` | `""` | Ghost text shown when the editor has no text or media content. |
@@ -177,6 +178,7 @@ onBeforeUnmount(() => {
 | `onChange` | `function` | `undefined` | Callback invoked whenever editor content changes: `onChange({ html, text })`. |
 | `onInit` | `function` | `undefined` | Callback invoked when initialization finishes: `onInit({ controller })`. |
 | `onThemeChange` | `function` | `undefined` | Callback invoked on theme change: `onThemeChange({ isDark, theme })`. |
+| `onContrastChange` | `function` | `undefined` | Callback invoked on M3 contrast tier change: `onContrastChange({ contrast, resolved })`. |
 | `onModeChange` | `function` | `undefined` | Callback invoked when switching between Rich Text, Code Mode, or Source View: `onModeChange({ mode })`. |
 
 ---
@@ -192,11 +194,12 @@ The object returned by `initializePulseEditor(...)` provides the following metho
 - **`getText()`**: Returns plain unformatted text content (preserving folded lines in Code Mode).
 - **`getStats()`**: Returns `{ words: number, characters: number, readingTimeMinutes: number }`.
 - **`setTheme('dark' | 'light' | 'auto')`**: Changes the active theme dynamically.
+- **`setContrast('auto' | 'standard' | 'medium' | 'high')`**: Sets the active Material Design 3 contrast tier dynamically.
 - **`setLanguage(lang)`**: Switches between Rich Text (`""`) and Code Mode (`"javascript"`, `"sql"`, etc.), escaping raw code safely when returning to Rich Text.
 - **`setApiKey(apiKey)`**: Updates the instance's Gemini API key dynamically.
 - **`execCommand(command, value)`**: Executes any native or custom command programmatically (e.g., `'bold'`, `'insertHTML'`, `'toggleSearch'`).
 - **`focus()` / `blur()`**: Sets or removes focus from the editor content area.
-- **`on(event, handler)` / `off(event, handler)`**: Subscribes/unsubscribes to events (`'change'`, `'themeChange'`, `'modeChange'`, `'init'`).
+- **`on(event, handler)` / `off(event, handler)`**: Subscribes/unsubscribes to events (`'change'`, `'themeChange'`, `'contrastChange'`, `'modeChange'`, `'init'`).
 - **`destroy()`**: Aborts all event listeners via `AbortController` and removes all injected DOM subcomponents cleanly.
 
 ---
@@ -226,3 +229,13 @@ Pulse Editor includes 8 built-in AI commands (`ai-custom`, `ai-grammar`, `ai-exp
 - `Ctrl + /` / `Cmd + /`: Open Shortcuts Dialog
 - `Tab`: Indent 4 spaces (in Code Mode)
 - `Esc`: Close Search Panel, exit Fullscreen, or close open modal dialog
+
+---
+
+## 6. GRID Suite Material Design 3 Theming
+
+`editor.css` implements the **GRID Suite Unified Material Design 3** contract and is **host-token safe**:
+
+- **Zero `:root` clobbering:** `editor.css` never writes `--md-sys-*` custom properties onto `:root`. When embedded inside `GRID-CALENDAR`, `GRID-MAIL`, `GRID-EMS-SERVER`, `GRID-AREI`, or any host app loading `grid-m3-tokens.css`, the editor automatically inherits host Light Mint / Deep Pine-Obsidian surfaces, tenant primary accents, and `[data-contrast="medium"|"high"]` overrides.
+- **Standalone readiness:** When loaded without `grid-m3-tokens.css`, scoped GRID Suite M3 fallbacks (seed `#0D9488` Teal / `#00B87C` Emerald) provide contrast-verified Light, Dark, Medium, High Contrast, Windows `forced-colors`, and `prefers-reduced-motion` support out of the box.
+- **Optional token sheet:** Standalone pages can include `grid-m3-tokens.css` alongside `editor.css` (see `demo.html`).

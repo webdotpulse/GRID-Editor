@@ -3,97 +3,157 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pulse Editor 2.0 - AI-Powered Rich Text & Code Editor</title>
+    <meta name="color-scheme" content="light dark">
+    <title>GRID Editor (Pulse Editor 2.0) — Unified GRID Suite M3 Rich Text &amp; Code Editor</title>
+    <script>
+        (function () {
+            try {
+                var savedTheme = localStorage.getItem('grid_editor_theme');
+                if (savedTheme === 'dark' || savedTheme === 'light') {
+                    document.documentElement.setAttribute('data-theme', savedTheme);
+                } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                    document.documentElement.setAttribute('data-theme', 'dark');
+                }
+                var savedContrast = localStorage.getItem('grid_editor_contrast');
+                if (savedContrast === 'medium' || savedContrast === 'high') {
+                    document.documentElement.setAttribute('data-contrast', savedContrast);
+                }
+            } catch (e) {}
+        })();
+    </script>
+    <link rel="stylesheet" href="grid-m3-tokens.css">
     <link rel="stylesheet" href="editor.css">
     <style>
-        :root {
-            --demo-bg: #f1f5f9;
-            --demo-text: #0f172a;
-            --demo-card: #ffffff;
-            --demo-border: #e2e8f0;
-        }
-
-        body.demo-dark {
-            --demo-bg: #0b0f19;
-            --demo-text: #f8fafc;
-            --demo-card: #111827;
-            --demo-border: #1f2937;
-        }
-
-        * {
+        *, *::before, *::after {
             box-sizing: border-box;
         }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-family: var(--pulse-font-family);
             margin: 0;
-            padding: 2rem 1rem;
-            background-color: var(--demo-bg);
-            color: var(--demo-text);
-            transition: background-color 0.3s ease, color 0.3s ease;
+            background-color: var(--md-sys-color-surface);
+            color: var(--md-sys-color-on-surface);
+            transition:
+                background-color 180ms var(--md-sys-motion-easing-effects),
+                color 180ms var(--md-sys-motion-easing-effects);
             min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
         }
 
-        .container {
-            max-width: 1060px;
+        /* Skip-to-main keyboard link (GRID Suite M3 Accessibility Contract) */
+        .grid-skip-link {
+            position: fixed;
+            top: -100px;
+            inset-inline-start: 0.75rem;
+            z-index: 2000;
+            padding: 0.5rem 1rem;
+            border-radius: var(--md-sys-shape-corner-full);
+            background: var(--md-sys-color-primary);
+            color: var(--md-sys-color-on-primary);
+            font-weight: 700;
+            font-size: 0.8125rem;
+            text-decoration: none;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+            transition: top 120ms var(--md-sys-motion-easing-spatial);
+        }
+
+        .grid-skip-link:focus,
+        .grid-skip-link:focus-visible {
+            top: 0.75rem;
+            outline: 2px solid var(--md-sys-color-on-surface);
+            outline-offset: 2px;
+        }
+
+        /* Unified GRID Suite Frosted Topbar */
+        .grid-topbar {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            min-height: 62px;
+            background: color-mix(in srgb, var(--md-sys-color-surface-container-lowest) 88%, transparent);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--md-sys-color-outline-variant);
+        }
+
+        [data-theme="dark"] .grid-topbar {
+            background: color-mix(in srgb, var(--md-sys-color-surface-container-low) 90%, transparent);
+        }
+
+        .grid-topbar-inner {
+            max-width: 1120px;
             margin: 0 auto;
-        }
-
-        .demo-header {
+            padding: 0.625rem 1.25rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 2rem;
             flex-wrap: wrap;
-            gap: 1rem;
+            gap: 0.75rem;
+        }
+
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 1.5rem 1.25rem 3rem;
         }
 
         .brand-wrap {
             display: flex;
             align-items: center;
             gap: 0.75rem;
+            min-width: 0;
         }
 
         .brand-icon {
-            width: 40px;
-            height: 40px;
-            background: linear-gradient(135deg, #7c3aed 0%, #6366f1 100%);
-            border-radius: 10px;
+            width: 38px;
+            height: 38px;
+            background: var(--grid-gradient);
+            border-radius: 25%;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #fff;
-            box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3);
+            color: #ffffff;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(0, 184, 124, 0.28);
         }
 
         .brand-title {
             margin: 0;
-            font-size: 1.5rem;
+            font-size: 1.125rem;
             font-weight: 800;
-            letter-spacing: -0.02em;
-            background: linear-gradient(135deg, #7c3aed 0%, #4f46e5 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.015em;
+            color: var(--md-sys-color-on-surface);
+            line-height: 1.2;
+        }
+
+        .brand-title-accent {
+            color: var(--grid-badge-primary-fg);
         }
 
         .brand-subtitle {
-            margin: 0;
-            font-size: 0.85rem;
-            color: #64748b;
+            margin: 0.125rem 0 0;
+            font-size: 0.78rem;
+            color: var(--md-sys-color-on-surface-variant);
         }
 
         .demo-controls-bar {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            background: var(--demo-card);
-            border: 1px solid var(--demo-border);
-            border-radius: 12px;
+            background: var(--md-sys-color-surface-container-lowest);
+            border: 1px solid var(--md-sys-color-outline-variant);
+            border-radius: var(--md-sys-shape-corner-large);
             padding: 0.75rem 1rem;
-            margin-bottom: 1.5rem;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+            margin-bottom: 1.25rem;
+            box-shadow: 0 6px 20px rgba(15, 41, 38, 0.05);
             flex-wrap: wrap;
             gap: 0.75rem;
+        }
+
+        [data-theme="dark"] .demo-controls-bar,
+        [data-theme="dark"] .demo-card-box {
+            background: var(--md-sys-color-surface-container);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
         }
 
         .control-group {
@@ -103,115 +163,230 @@
             flex-wrap: wrap;
         }
 
-        .demo-select, .demo-btn {
-            padding: 0.5rem 0.85rem;
-            border-radius: 8px;
-            border: 1px solid var(--demo-border);
-            background: var(--demo-card);
-            color: var(--demo-text);
-            font-size: 0.875rem;
-            font-weight: 500;
+        .control-label {
+            font-size: 0.8125rem;
+            font-weight: 700;
+            color: var(--md-sys-color-on-surface-variant);
+        }
+
+        .demo-select,
+        .demo-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            min-height: 2.25rem;
+            padding: 0.45rem 0.85rem;
+            border-radius: var(--md-sys-shape-corner-medium);
+            border: 1px solid var(--md-sys-color-outline-variant);
+            background: var(--md-sys-color-surface-container-lowest);
+            color: var(--md-sys-color-on-surface);
+            font-family: inherit;
+            font-size: 0.8125rem;
+            font-weight: 600;
             cursor: pointer;
-            outline: none;
-            transition: all 0.15s ease;
+            transition:
+                background-color 150ms var(--md-sys-motion-easing-effects),
+                border-color 150ms var(--md-sys-motion-easing-effects),
+                color 150ms var(--md-sys-motion-easing-effects);
         }
 
-        .demo-btn:hover, .demo-select:hover {
-            border-color: #6366f1;
+        .demo-select {
+            border-color: var(--md-sys-color-outline);
         }
 
-        .demo-btn-primary {
-            background: #6366f1;
-            color: #ffffff;
-            border-color: #6366f1;
+        [data-theme="dark"] .demo-select,
+        [data-theme="dark"] .demo-btn:not(.demo-btn-primary) {
+            background: var(--md-sys-color-surface-container-low);
         }
 
-        .demo-btn-primary:hover {
-            background: #4f46e5;
+        .demo-btn:not(.demo-btn-primary):hover,
+        .demo-select:hover {
+            background: var(--md-sys-color-surface-container);
+            border-color: var(--md-sys-color-primary);
+        }
+
+        [data-theme="dark"] .demo-btn:not(.demo-btn-primary):hover,
+        [data-theme="dark"] .demo-select:hover {
+            background: var(--md-sys-color-surface-container-high);
+        }
+
+        .demo-btn-pill {
+            border-radius: var(--md-sys-shape-corner-full);
+        }
+
+        .demo-btn.demo-btn-primary {
+            background: var(--grid-cta-gradient);
+            color: var(--md-sys-color-on-primary);
+            border-color: var(--md-sys-color-primary);
+            border-radius: var(--md-sys-shape-corner-full);
+            box-shadow: 0 3px 10px color-mix(in srgb, var(--md-sys-color-primary) 26%, transparent);
+        }
+
+        .demo-btn.demo-btn-primary:hover {
+            background: var(--grid-cta-gradient-hover);
+            color: var(--md-sys-color-on-primary);
+            border-color: var(--md-sys-color-primary);
+        }
+
+        /* M3 Contrast Tier Segmented Group (matches GRID-MAIL & GRID-CALENDAR) */
+        .grid-contrast-group {
+            display: inline-flex;
+            align-items: center;
+            padding: 3px;
+            gap: 2px;
+            border-radius: var(--md-sys-shape-corner-full);
+            background: var(--md-sys-color-surface-container-low);
+            border: 1px solid var(--md-sys-color-outline-variant);
+        }
+
+        .grid-contrast-seg {
+            border: none;
+            background: transparent;
+            color: var(--md-sys-color-on-surface-variant);
+            font-family: inherit;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.3rem 0.65rem;
+            border-radius: var(--md-sys-shape-corner-full);
+            cursor: pointer;
+            min-height: 1.85rem;
+            transition:
+                background-color 150ms var(--md-sys-motion-easing-effects),
+                color 150ms var(--md-sys-motion-easing-effects);
+        }
+
+        .grid-contrast-seg:hover {
+            color: var(--md-sys-color-on-surface);
+        }
+
+        .grid-contrast-seg[aria-pressed="true"] {
+            background: var(--md-sys-color-primary-container);
+            color: var(--md-sys-color-on-primary-container);
         }
 
         .demo-badge {
-            background: #eef2ff;
-            color: #4f46e5;
-            padding: 0.2rem 0.5rem;
-            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            background: var(--md-sys-color-primary-container);
+            color: var(--md-sys-color-on-primary-container);
+            padding: 0.175rem 0.6rem;
+            border-radius: var(--md-sys-shape-corner-full);
             font-size: 0.75rem;
-            font-weight: 600;
+            font-weight: 700;
         }
 
         .demo-card-box {
-            background: var(--demo-card);
-            border: 1px solid var(--demo-border);
-            border-radius: 12px;
-            padding: 1.5rem;
+            background: var(--md-sys-color-surface-container-lowest);
+            border: 1px solid var(--md-sys-color-outline-variant);
+            border-radius: var(--md-sys-shape-corner-large);
+            padding: 1.25rem 1.5rem;
             margin-top: 1.5rem;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+            box-shadow: 0 6px 20px rgba(15, 41, 38, 0.05);
         }
 
-        .demo-card-box h3 {
-            margin-top: 0;
-            margin-bottom: 0.5rem;
-            font-size: 1.1rem;
+        .demo-card-box h2 {
+            margin: 0 0 0.75rem;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--md-sys-color-on-surface);
+        }
+
+        .demo-section-heading {
+            margin: 0 0 0.625rem;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--md-sys-color-on-surface);
         }
 
         pre.demo-log {
-            background: #0f172a;
-            color: #38bdf8;
-            padding: 1rem;
-            border-radius: 8px;
-            font-family: monospace;
-            font-size: 0.825rem;
+            background: var(--md-sys-color-inverse-surface);
+            color: var(--md-sys-color-inverse-on-surface);
+            padding: 0.875rem 1rem;
+            border-radius: var(--md-sys-shape-corner-medium);
+            font-family: var(--pulse-mono-font);
+            font-variant-numeric: tabular-nums;
+            font-size: 0.8125rem;
+            line-height: 1.5;
             overflow-x: auto;
             max-height: 150px;
+            margin: 0;
+        }
+
+        [data-theme="dark"] pre.demo-log {
+            background: var(--md-sys-color-surface-container-lowest);
+            color: var(--grid-badge-primary-fg);
+            border: 1px solid var(--md-sys-color-outline-variant);
+        }
+
+        [data-contrast="high"] .demo-controls-bar,
+        [data-contrast="high"] .demo-card-box,
+        [data-contrast="high"] .grid-contrast-group {
+            border-width: 1.5px;
+            border-color: var(--md-sys-color-outline);
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <!-- Header -->
-        <header class="demo-header">
+    <a class="grid-skip-link" href="#editor-main">Ga naar editor</a>
+
+    <!-- Unified GRID Suite Frosted Topbar -->
+    <header class="grid-topbar">
+        <div class="grid-topbar-inner">
             <div class="brand-wrap">
-                <div class="brand-icon">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+                <div class="brand-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 20h9"/>
+                        <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+                    </svg>
                 </div>
                 <div>
-                    <h1 class="brand-title">Pulse Editor 2.0</h1>
-                    <p class="brand-subtitle">AI-Powered Rich Text & Code Editor &bull; Lightweight & Dependency-Free</p>
+                    <h1 class="brand-title">GRID <span class="brand-title-accent">Editor</span></h1>
+                    <p class="brand-subtitle">Pulse Editor 2.0 &bull; Unified GRID Suite Material Design 3</p>
                 </div>
             </div>
             <div class="control-group">
-                <button type="button" id="btn-theme-toggle" class="demo-btn">🌓 Donkere Modus</button>
-                <button type="button" id="btn-api-key" class="demo-btn">🔑 Gemini API Sleutel</button>
-                <button type="button" id="btn-shortcuts" class="demo-btn">⌨️ Sneltoetsen</button>
+                <div class="grid-contrast-group" role="group" aria-label="Contrastniveau">
+                    <button type="button" class="grid-contrast-seg" data-contrast-choice="standard" aria-pressed="true">Standard</button>
+                    <button type="button" class="grid-contrast-seg" data-contrast-choice="medium" aria-pressed="false">Medium</button>
+                    <button type="button" class="grid-contrast-seg" data-contrast-choice="high" aria-pressed="false">High</button>
+                </div>
+                <button type="button" id="btn-theme-toggle" class="demo-btn demo-btn-pill m3-state-layer m3-touch-target" aria-pressed="false">Donkere Modus</button>
+                <button type="button" id="btn-api-key" class="demo-btn demo-btn-pill m3-state-layer m3-touch-target">Gemini API Sleutel</button>
+                <button type="button" id="btn-shortcuts" class="demo-btn demo-btn-pill m3-state-layer m3-touch-target">Sneltoetsen</button>
             </div>
-        </header>
+        </div>
+    </header>
 
+    <main id="editor-main" class="container">
         <!-- Top Control Bar -->
         <div class="demo-controls-bar">
             <div class="control-group">
-                <label for="lang-select" style="font-size: 0.875rem; font-weight: 600;">Modus:</label>
+                <label for="lang-select" class="control-label">Modus:</label>
                 <select id="lang-select" class="demo-select">
-                    <option value="">📝 Rich Text Modus</option>
-                    <option value="javascript">⚡ JavaScript Modus</option>
-                    <option value="html">🌐 HTML Modus</option>
-                    <option value="css">🎨 CSS Modus</option>
-                    <option value="python">🐍 Python Modus</option>
-                    <option value="php">🐘 PHP Modus</option>
-                    <option value="json">📦 JSON Modus</option>
-                    <option value="sql">🗄️ SQL Modus</option>
+                    <option value="">Rich Text Modus</option>
+                    <option value="javascript">JavaScript Modus</option>
+                    <option value="typescript">TypeScript Modus</option>
+                    <option value="html">HTML Modus</option>
+                    <option value="css">CSS Modus</option>
+                    <option value="python">Python Modus</option>
+                    <option value="php">PHP Modus</option>
+                    <option value="json">JSON Modus</option>
+                    <option value="sql">SQL Modus</option>
+                    <option value="bash">Bash Modus</option>
                 </select>
 
+                <label for="template-select" class="control-label">Sjabloon:</label>
                 <select id="template-select" class="demo-select">
-                    <option value="">📂 Kies Voorbeeld Sjabloon...</option>
-                    <option value="article">📰 Blog Artikel met Tabel & Afbeelding</option>
-                    <option value="docs">📘 Technische Documentatie & Code</option>
-                    <option value="ai">🤖 AI Schrijfopdracht (Prompt)</option>
+                    <option value="">Kies Voorbeeld Sjabloon...</option>
+                    <option value="article">Blog Artikel met Tabel &amp; Afbeelding</option>
+                    <option value="docs">Technische Documentatie &amp; Code</option>
+                    <option value="ai">AI Schrijfopdracht (Prompt)</option>
                 </select>
             </div>
 
             <div class="control-group">
-                <button type="button" id="btn-find" class="demo-btn">🔍 Zoeken & Vervangen</button>
-                <button type="button" id="btn-toggle-second" class="demo-btn">➕ 2e Editor Tonen</button>
+                <button type="button" id="btn-find" class="demo-btn demo-btn-pill m3-state-layer">Zoeken &amp; Vervangen</button>
+                <button type="button" id="btn-toggle-second" class="demo-btn demo-btn-primary m3-state-layer">2e Editor Tonen</button>
             </div>
         </div>
 
@@ -220,19 +395,19 @@
             <div id="toolbar-1"></div>
             <div id="editor-1">
                 <h1>Welkom bij Pulse Editor 2.0</h1>
-                <p>Pulse Editor is een geavanceerde, lichtgewicht en afhankelijkheidsvrije rich text en code editor, uitgerust met <strong>Google Gemini 2.5 Generative AI</strong> mogelijkheden.</p>
-                
+                <p>GRID Editor is een lichtgewicht, afhankelijkheidsvrije rich text en code editor in de <strong>Unified GRID Suite Material Design 3</strong> stijl, uitgerust met <strong>Google Gemini 2.5 Generative AI</strong> mogelijkheden.</p>
+
                 <blockquote>
-                    "Selecteer willekeurige tekst om de zwevende bubble-toolbar te zien of gebruik de magische AI-tools in de toolbar!"
+                    "Selecteer willekeurige tekst om de zwevende bubble-toolbar te zien of gebruik de AI-tools in de werkbalk."
                 </blockquote>
 
-                <h3>Belangrijkste Mogelijkheden</h3>
+                <h2>Belangrijkste Mogelijkheden</h2>
                 <ul>
+                    <li><strong>GRID Suite M3 Theme Engine:</strong> Synchroniseert automatisch met Light Mint, Deep Pine-Obsidian Dark en Standard / Medium / High contrastniveaus.</li>
                     <li><strong>Generatieve AI Suite:</strong> Grammatica verbeteren, Samenvatten, Schrijfstijl / Toon wijzigen, Tekst Uitbreiden, Vertalen en SEO-optimalisatie.</li>
                     <li><strong>Zwevende Bubble Toolbar:</strong> Snelle opmaak direct boven geselecteerde tekst.</li>
-                    <li><strong>Afbeeldingen & Tabellen:</strong> Klik op afbeeldingen voor schaal- en uitlijnopties; voeg responsieve tabellen in.</li>
-                    <li><strong>Code Modus:</strong> Volledige syntaxkleuring voor JavaScript, HTML, CSS, Python, PHP & JSON met regelnummers en code-folding.</li>
-                    <li><strong>Zoeken & Vervangen:</strong> Zowel in Rich Text als in Code Mode zonder DOM-verlies.</li>
+                    <li><strong>Afbeeldingen &amp; Tabellen:</strong> Klik op afbeeldingen voor schaal- en uitlijnopties; voeg responsieve tabellen in.</li>
+                    <li><strong>Code Modus:</strong> Volledige syntaxkleuring voor JavaScript, TypeScript, HTML, CSS, Python, PHP, JSON, SQL &amp; Bash met regelnummers en code-folding.</li>
                 </ul>
 
                 <table class="pulse-table">
@@ -245,55 +420,72 @@
                     </thead>
                     <tbody>
                         <tr>
+                            <td>GRID M3 Tokens</td>
+                            <td>Seed #0D9488 Teal &amp; #00B87C Emerald met 5-laags oppervlakken en WCAG 2.2 AA/AAA contrast</td>
+                            <td><span class="demo-badge">Actief</span></td>
+                        </tr>
+                        <tr>
                             <td>Generative AI</td>
-                            <td>Gemini 2.5 Flash integratie met strikte HTML-behoud regels</td>
+                            <td>Gemini 2.5 Flash integratie met strikte HTML-sanitatie en veilige header-auth</td>
                             <td><span class="demo-badge">Actief</span></td>
                         </tr>
                         <tr>
-                            <td>Search & Replace</td>
-                            <td>Volledige TreeWalker zoek- en vervangengine voor Rich Text</td>
-                            <td><span class="demo-badge">Actief</span></td>
-                        </tr>
-                        <tr>
-                            <td>Dark Mode</td>
-                            <td>Modern CSS design system met instelbaar donker thema</td>
+                            <td>Search &amp; Replace</td>
+                            <td>Volledige TreeWalker zoek- en vervangengine voor Rich Text en Code Mode</td>
                             <td><span class="demo-badge">Actief</span></td>
                         </tr>
                     </tbody>
                 </table>
 
-                <p><img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80" alt="Code & Writing" style="max-width: 100%; border-radius: 8px;"></p>
+                <p><img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80" alt="Code en redactie werkplek" style="max-width: 100%; border-radius: 8px;"></p>
             </div>
-            <textarea id="source-1" style="display:none;"></textarea>
+            <textarea id="source-1" aria-label="HTML broncode editor 1" style="display:none;"></textarea>
         </div>
 
         <!-- Optional Second Instance Container -->
-        <div id="second-instance-wrap" style="display: none; margin-top: 2rem;">
-            <h3 style="margin-bottom: 0.5rem;">Tweede Editor Instantie (Multi-Instance Demonstratie)</h3>
+        <section id="second-instance-wrap" style="display: none; margin-top: 2rem;" aria-label="Tweede Editor Instantie">
+            <h2 class="demo-section-heading">Tweede Editor Instantie (Multi-Instance Demonstratie)</h2>
             <div class="editor-container" id="editor-wrapper-2">
                 <div id="toolbar-2"></div>
                 <div id="editor-2">
-                    <p>Dit is een <strong>onafhankelijke tweede editor</strong> op dezelfde pagina. Pulse Editor ondersteunt meerdere instanties zonder ID-conflicten.</p>
+                    <p>Dit is een <strong>onafhankelijke tweede editor</strong> op dezelfde pagina. GRID Editor ondersteunt meerdere instanties en erft automatisch de actieve GRID-thema- en contrasttokens.</p>
                 </div>
-                <textarea id="source-2" style="display:none;"></textarea>
+                <textarea id="source-2" aria-label="HTML broncode editor 2" style="display:none;"></textarea>
             </div>
-        </div>
+        </section>
 
         <!-- Live Event & Data Output -->
-        <div class="demo-card-box">
-            <h3>Live Gebeurtenissen & Inhoudsstatistieken</h3>
+        <section class="demo-card-box" aria-label="Live Gebeurtenissen">
+            <h2>Live Gebeurtenissen &amp; Inhoudsstatistieken</h2>
             <pre class="demo-log" id="event-log">Editor geïnitialiseerd. Wijzig tekst om realtime events te volgen.</pre>
-        </div>
-    </div>
+        </section>
+    </main>
 
     <!-- Script Assets -->
     <script src="editor.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            // Check for saved API key
+            const root = document.documentElement;
             const savedApiKey = localStorage.getItem('pulse_gemini_api_key') || '';
+            const themeBtn = document.getElementById('btn-theme-toggle');
+            const contrastBtns = Array.from(document.querySelectorAll('[data-contrast-choice]'));
 
-            // Initialize Primary Editor
+            const syncThemeButton = () => {
+                const isDark = root.getAttribute('data-theme') === 'dark';
+                themeBtn.textContent = isDark ? 'Lichte Modus' : 'Donkere Modus';
+                themeBtn.setAttribute('aria-pressed', String(isDark));
+            };
+
+            const syncContrastButtons = (tier) => {
+                contrastBtns.forEach((btn) => {
+                    btn.setAttribute('aria-pressed', String(btn.dataset.contrastChoice === tier));
+                });
+            };
+
+            syncThemeButton();
+            syncContrastButtons(root.getAttribute('data-contrast') || 'standard');
+
+            // Initialize Primary Editor (automatically syncs with host data-theme & data-contrast)
             const editor1 = initializePulseEditor('toolbar-1', 'editor-1', 'source-1', {
                 apiKey: savedApiKey,
                 placeholder: 'Begin met typen of plak uw tekst hier...',
@@ -312,7 +504,7 @@
                 const wrap = document.getElementById('second-instance-wrap');
                 const isHidden = wrap.style.display === 'none';
                 wrap.style.display = isHidden ? 'block' : 'none';
-                document.getElementById('btn-toggle-second').innerText = isHidden ? '➖ 2e Editor Verbergen' : '➕ 2e Editor Tonen';
+                document.getElementById('btn-toggle-second').textContent = isHidden ? '2e Editor Verbergen' : '2e Editor Tonen';
 
                 if (isHidden && !editor2) {
                     editor2 = initializePulseEditor('toolbar-2', 'editor-2', 'source-2', {
@@ -339,7 +531,7 @@
                         <table class="pulse-table">
                             <thead><tr><th>Technologie</th><th>Toepassing</th><th>Impact</th></tr></thead>
                             <tbody>
-                                <tr><td>LLM's</td><td>Tekstgeneratie & Code Assistentie</td><td>Hoog</td></tr>
+                                <tr><td>LLM's</td><td>Tekstgeneratie &amp; Code Assistentie</td><td>Hoog</td></tr>
                                 <tr><td>Browser API's</td><td>Lokale AI-executie</td><td>Gemiddeld</td></tr>
                             </tbody>
                         </table>
@@ -347,27 +539,41 @@
                     `);
                 } else if (val === 'docs') {
                     editor1.setContent(`
-                        <h1>API Referentie & Gebruik</h1>
-                        <p>Pulse Editor kan eenvoudig worden geïntegreerd in elk webproject met Vanilla JS, React of Vue.</p>
-                        <pre><code class="language-javascript">import { initializePulseEditor } from './editor.mjs';\n\nconst editor = initializePulseEditor('toolbar', 'editor', 'source', {\n    apiKey: 'AI_KEY',\n    theme: 'dark'\n});</code></pre>
+                        <h1>API Referentie &amp; Gebruik</h1>
+                        <p>GRID Editor kan eenvoudig worden geïntegreerd in elk GRID Suite project met Vanilla JS, PHP, React of Vue.</p>
+                        <pre><code class="language-javascript">import { initializePulseEditor } from './editor.mjs';\n\nconst editor = initializePulseEditor('toolbar', 'editor', 'source', {\n    apiEndpoint: '/api/ai-proxy',\n    theme: 'auto',\n    contrast: 'auto'\n});</code></pre>
                         <p>Raadpleeg de handleiding voor meer configuratieopties.</p>
                     `);
                 } else if (val === 'ai') {
                     editor1.setContent(`
                         <h1>AI Creatieve Opdracht</h1>
-                        <p>Schrijf een enthousiaste introductie voor een innovatieve software startup genaamd PulseSync, die real-time documentensynchronisatie aanbiedt.</p>
-                        <p><em>(Selecteer bovenstaande tekst en klik in de toolbar op 'Vraag AI' of 'Tekst Uitbreiden' om de magie te ervaren!)</em></p>
+                        <p>Schrijf een heldere introductie voor een slim energiemanagementsysteem binnen de GRID Suite dat zonne-energie, batterijopslag en laadpalen automatisch optimaliseert.</p>
+                        <p><em>(Selecteer bovenstaande tekst en klik in de toolbar op 'AI' of 'Tekst Uitbreiden' om de assistent te testen.)</em></p>
                     `);
                 }
             });
 
-            // Theme Toggle
-            const themeBtn = document.getElementById('btn-theme-toggle');
+            // Host Theme Toggle (editors automatically follow via MutationObserver)
             themeBtn.addEventListener('click', () => {
-                const isDark = document.body.classList.toggle('demo-dark');
-                editor1.setTheme(isDark ? 'dark' : 'light');
-                if (editor2) editor2.setTheme(isDark ? 'dark' : 'light');
-                themeBtn.innerText = isDark ? '☀️ Lichte Modus' : '🌓 Donkere Modus';
+                const nextDark = root.getAttribute('data-theme') !== 'dark';
+                const nextTheme = nextDark ? 'dark' : 'light';
+                root.setAttribute('data-theme', nextTheme);
+                try { localStorage.setItem('grid_editor_theme', nextTheme); } catch (e) {}
+                syncThemeButton();
+            });
+
+            // Host Contrast Tier Toggle (Standard / Medium / High)
+            contrastBtns.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const tier = btn.dataset.contrastChoice || 'standard';
+                    if (tier === 'standard') {
+                        root.removeAttribute('data-contrast');
+                    } else {
+                        root.setAttribute('data-contrast', tier);
+                    }
+                    try { localStorage.setItem('grid_editor_contrast', tier); } catch (e) {}
+                    syncContrastButtons(tier);
+                });
             });
 
             // API Key Button

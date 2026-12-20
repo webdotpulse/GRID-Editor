@@ -1,4 +1,5 @@
 export type PulseTheme = 'light' | 'dark' | 'auto';
+export type PulseContrast = 'auto' | 'standard' | 'medium' | 'high';
 export type PulseLocale = 'en' | 'nl';
 export type PulseLanguage =
   | ''
@@ -28,6 +29,11 @@ export interface PulseThemeChangeEvent {
   theme: PulseTheme;
 }
 
+export interface PulseContrastChangeEvent {
+  contrast: PulseContrast;
+  resolved: 'standard' | 'medium' | 'high';
+}
+
 export interface PulseModeChangeEvent {
   mode: string;
 }
@@ -54,6 +60,7 @@ export interface PulseEditorOptions {
   apiEndpoint?: string;
   model?: string;
   theme?: PulseTheme;
+  contrast?: PulseContrast;
   locale?: PulseLocale;
   messages?: Record<string, unknown>;
   placeholder?: string;
@@ -66,6 +73,7 @@ export interface PulseEditorOptions {
   onChange?: (event: PulseChangeEvent) => void;
   onInit?: (event: PulseInitEvent) => void;
   onThemeChange?: (event: PulseThemeChangeEvent) => void;
+  onContrastChange?: (event: PulseContrastChangeEvent) => void;
   onModeChange?: (event: PulseModeChangeEvent) => void;
 }
 
@@ -82,6 +90,7 @@ export interface PulseEditorController {
   getText(): string;
   getStats(): PulseStats;
   setTheme(theme: PulseTheme): void;
+  setContrast(contrast: PulseContrast): void;
   setLanguage(lang: PulseLanguage): void;
   setApiKey(apiKey: string): void;
   focus(): void;
@@ -89,6 +98,7 @@ export interface PulseEditorController {
   execCommand(command: string, value?: string | null): Promise<void> | void;
   on(event: 'change', callback: (data: PulseChangeEvent) => void): void;
   on(event: 'themeChange', callback: (data: PulseThemeChangeEvent) => void): void;
+  on(event: 'contrastChange', callback: (data: PulseContrastChangeEvent) => void): void;
   on(event: 'modeChange', callback: (data: PulseModeChangeEvent) => void): void;
   on(event: 'init', callback: (data: PulseInitEvent) => void): void;
   on(event: string, callback: (data: unknown) => void): void;
@@ -98,6 +108,7 @@ export interface PulseEditorController {
 
 export interface PulseDialogOptions {
   dark?: boolean;
+  contrast?: PulseContrast;
   allowHtml?: boolean;
   inputType?: string;
   required?: boolean;

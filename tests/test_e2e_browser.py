@@ -8,6 +8,7 @@ Table operations, Floating Toolbar, Dark Mode, Accessibility, and destroy() clea
 import functools
 import http.server
 import os
+import shutil
 import socketserver
 import threading
 import time
@@ -36,7 +37,17 @@ def run_e2e_tests():
 
     try:
         with sync_playwright() as p:
-            browser = p.chromium.launch(headless=True)
+            launch_kwargs = {"headless": True}
+            env_exec = os.environ.get("PLAYWRIGHT_EXECUTABLE_PATH")
+            if env_exec:
+                launch_kwargs["executable_path"] = env_exec
+            try:
+                browser = p.chromium.launch(**launch_kwargs)
+            except Exception:
+                sys_chrome = shutil.which("google-chrome") or shutil.which("chromium") or shutil.which("chromium-browser")
+                if not sys_chrome or "executable_path" in launch_kwargs:
+                    raise
+                browser = p.chromium.launch(headless=True, executable_path=sys_chrome)
             context = browser.new_context(color_scheme="light")
             page = context.new_page()
 
@@ -398,6 +409,67 @@ def run_e2e_tests():
             assert auto_is_dark, "theme: 'auto' must enable dark mode when OS prefers dark"
             dark_context.close()
             print("✓ 8. theme: 'auto' OS prefers-color-scheme sync verified.")
+
+            # ---------------------------------------------------------
+            # 9. GRID Suite M3 Tokens, Live Host Theme/Contrast Sync & Dialog ARIA
+            # ---------------------------------------------------------
+            grid_res = page.evaluate("""async () => {
+                const root = document.documentElement;
+                const wrap = document.getElementById('editor-wrapper-1');
+
+                // Light Mint baseline tokens
+                const lightSurface = getComputedStyle(root).getPropertyValue('--md-sys-color-surface').trim().toLowerCase();
+                const lightPrimary = getComputedStyle(wrap).getPropertyValue('--pulse-primary').trim().toLowerCase();
+
+                // Switch host to Dark via data-theme="dark" -> editor auto-syncs live
+                root.setAttribute('data-theme', 'dark');
+                await new Promise(r => setTimeout(r, 30));
+                const darkAutoSynced = wrap.classList.contains('pulse-theme-dark');
+                const darkBg = getComputedStyle(wrap).getPropertyValue('--pulse-bg').trim().toLowerCase();
+                const darkPrimary = getComputedStyle(wrap).getPropertyValue('--pulse-primary').trim().toLowerCase();
+
+                // Switch host contrast tier to High -> inherited by editor & dialogs
+                root.setAttribute('data-contrast', 'high');
+                await new Promise(r => setTimeout(r, 30));
+                const highPrimary = getComputedStyle(wrap).getPropertyValue('--pulse-primary').trim().toLowerCase();
+
+                const dlgP = PulseEditor.Dialogs.showMessage('GRID M3 Check', 'Contrast & ARIA');
+                const dlg = document.querySelector('dialog.pulse-dialog');
+                const dlgDark = dlg.classList.contains('pulse-theme-dark');
+                const dlgContrast = dlg.getAttribute('data-contrast');
+                const dlgLabelledBy = dlg.getAttribute('aria-labelledby');
+                const hasTitleNode = !!(dlgLabelledBy && document.getElementById(dlgLabelledBy));
+                dlg.querySelector('button[type="submit"]').click();
+                await dlgP;
+
+                // Restore Light Standard
+                root.removeAttribute('data-theme');
+                root.removeAttribute('data-contrast');
+                await new Promise(r => setTimeout(r, 30));
+                const restoredLight = !wrap.classList.contains('pulse-theme-dark');
+
+                return {
+                    lightSurface,
+                    lightPrimary,
+                    darkAutoSynced,
+                    darkBg,
+                    darkPrimary,
+                    highPrimary,
+                    dlgDark,
+                    dlgContrast,
+                    hasTitleNode,
+                    restoredLight
+                };
+            }""")
+            assert grid_res["lightSurface"] == "#f3f7f6", f"Expected GRID Light Mint surface, got {grid_res}"
+            assert grid_res["lightPrimary"] == "#0f766e", f"Expected GRID Teal primary, got {grid_res}"
+            assert grid_res["darkAutoSynced"], "Editor must auto-sync when host sets data-theme='dark'"
+            assert grid_res["darkBg"] == "#122024", f"Expected GRID Deep Pine-Obsidian container, got {grid_res}"
+            assert grid_res["darkPrimary"] == "#10b981", f"Expected GRID Dark Emerald primary, got {grid_res}"
+            assert grid_res["highPrimary"] == "#5eead4", f"Expected GRID Dark High-Contrast primary, got {grid_res}"
+            assert grid_res["dlgDark"] and grid_res["dlgContrast"] == "high" and grid_res["hasTitleNode"]
+            assert grid_res["restoredLight"], "Editor must auto-sync back to light when host removes data-theme='dark'"
+            print("✓ 9. GRID Suite M3 tokens, live host theme/contrast sync & dialog ARIA verified.")
 
             assert not page_errors, f"Unexpected page errors: {page_errors}"
             browser.close()
