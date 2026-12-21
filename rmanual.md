@@ -239,10 +239,11 @@ Pulse Editor includes 8 built-in AI commands (`ai-custom`, `ai-grammar`, `ai-exp
 - `Ctrl + Alt + 0`: Paragraph (Normal)
 - `Ctrl + Shift + 8`: Bulleted List
 - `Ctrl + Shift + 7`: Numbered List
+- `Ctrl + ]` / `Ctrl + [`: Indent More / Indent Less (blocks & lists)
+- `Tab` / `Shift + Tab`: Indent / Outdent list items (Rich Text) or 4 spaces (Code Mode)
 - `Ctrl + F` / `Ctrl + H`: Open Search & Replace
 - `Ctrl + Z` / `Ctrl + Y`: Undo / Redo
 - `Ctrl + /` / `Cmd + /`: Open Shortcuts Dialog
-- `Tab`: Indent 4 spaces (in Code Mode)
 - `Esc`: Close Search Panel, exit Fullscreen, or close open modal dialog
 
 ---

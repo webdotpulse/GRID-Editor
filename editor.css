@@ -1249,6 +1249,14 @@ dialog.pulse-dialog .dialog-upload-btn {
     padding-inline-start: 1.75rem;
 }
 
+.editor-content-area ul ul,
+.editor-content-area ul ol,
+.editor-content-area ol ul,
+.editor-content-area ol ol {
+    margin-top: 0.25rem;
+    margin-bottom: 0.25rem;
+}
+
 .editor-content-area li {
     margin-bottom: 0.375rem;
 }

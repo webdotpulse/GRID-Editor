@@ -649,6 +649,122 @@ def run_e2e_tests():
             assert suite_res["taRestored"], "enhanceTextarea().destroy() must unwrap and restore original textarea"
             print("✓ 11. Email/Compact presets, cid: images, upload dialog, FR/DE locales & enhanceTextarea() verified.")
 
+            # ---------------------------------------------------------
+            # 12. Indent More / Indent Less across Paragraphs, Multi-Block, Nested Lists & All Presets
+            # ---------------------------------------------------------
+            indent_res = page.evaluate("""() => {
+                const results = {};
+                for (const preset of ['default', 'email', 'compact']) {
+                    const wrap = document.createElement('div');
+                    wrap.className = 'editor-container';
+                    const tb = document.createElement('div');
+                    const el = document.createElement('div');
+                    wrap.append(tb, el);
+                    document.body.appendChild(wrap);
+
+                    const ed = initializePulseEditor(tb, el, null, { preset, locale: 'en' });
+                    const hasBtns = Boolean(
+                        tb.querySelector('button[data-command="indent"]') &&
+                        tb.querySelector('button[data-command="outdent"]')
+                    );
+                    results[preset] = hasBtns;
+                    ed.destroy();
+                    wrap.remove();
+                }
+
+                const wrap = document.createElement('div');
+                wrap.className = 'editor-container';
+                const tb = document.createElement('div');
+                const el = document.createElement('div');
+                wrap.append(tb, el);
+                document.body.appendChild(wrap);
+
+                const ed = initializePulseEditor(tb, el, null, { preset: 'email', locale: 'en' });
+                const indentBtn = tb.querySelector('button[data-command="indent"]');
+                const outdentBtn = tb.querySelector('button[data-command="outdent"]');
+
+                // Single paragraph step 0 -> 32px -> 64px -> 32px -> '' (no blockquote)
+                ed.setContent('<p>Indented line</p>');
+                const p = el.querySelector('p');
+                const sel = window.getSelection();
+                const r = document.createRange();
+                r.setStart(p.firstChild, 2);
+                r.collapse(true);
+                sel.removeAllRanges();
+                sel.addRange(r);
+                document.dispatchEvent(new Event('selectionchange'));
+
+                indentBtn.click();
+                const m1 = p.style.marginLeft;
+                const bqCount = el.querySelectorAll('blockquote').length;
+                indentBtn.click();
+                const m2 = p.style.marginLeft;
+                outdentBtn.click();
+                const m3 = p.style.marginLeft;
+                el.dispatchEvent(new KeyboardEvent('keydown', { key: '[', code: 'BracketLeft', ctrlKey: true, bubbles: true, cancelable: true }));
+                const m4 = p.style.marginLeft;
+                el.dispatchEvent(new KeyboardEvent('keydown', { key: ']', code: 'BracketRight', ctrlKey: true, bubbles: true, cancelable: true }));
+                const m5 = p.style.marginLeft;
+
+                // Multi-paragraph selection indent & outdent
+                ed.setContent('<p>Alpha</p><p>Beta</p>');
+                const mr = document.createRange();
+                mr.selectNodeContents(el);
+                sel.removeAllRanges();
+                sel.addRange(mr);
+                document.dispatchEvent(new Event('selectionchange'));
+                indentBtn.click();
+                const multiIn = Array.from(el.querySelectorAll('p')).map(n => n.style.marginLeft);
+                outdentBtn.click();
+                const multiOut = Array.from(el.querySelectorAll('p')).map(n => n.style.marginLeft);
+
+                // Nested list via Indent button + Tab / Shift+Tab
+                ed.setContent('<ul><li>Parent</li><li>Child</li></ul>');
+                const li2 = el.querySelectorAll('li')[1];
+                const lr = document.createRange();
+                lr.setStart(li2.firstChild, 0);
+                lr.collapse(true);
+                sel.removeAllRanges();
+                sel.addRange(lr);
+                document.dispatchEvent(new Event('selectionchange'));
+                indentBtn.click();
+                const nestedByBtn = el.querySelectorAll('ul ul li').length;
+                outdentBtn.click();
+                const unnestedByBtn = el.querySelectorAll('ul ul').length;
+
+                const li2b = el.querySelectorAll('li')[1];
+                const lr2 = document.createRange();
+                lr2.setStart(li2b.firstChild, 0);
+                lr2.collapse(true);
+                sel.removeAllRanges();
+                sel.addRange(lr2);
+                el.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', bubbles: true, cancelable: true }));
+                const nestedByTab = el.querySelectorAll('ul ul li').length;
+                const mdOut = ed.getMarkdown();
+                el.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', shiftKey: true, bubbles: true, cancelable: true }));
+                const unnestedByShiftTab = el.querySelectorAll('ul ul').length;
+
+                ed.destroy();
+                wrap.remove();
+                return {
+                    presets: results,
+                    m1, bqCount, m2, m3, m4, m5,
+                    multiIn, multiOut,
+                    nestedByBtn, unnestedByBtn,
+                    nestedByTab, unnestedByShiftTab,
+                    mdOut
+                };
+            }""")
+            assert all(indent_res["presets"].values()), f"Indent/outdent buttons missing from preset: {indent_res['presets']}"
+            assert indent_res["m1"] == "32px" and indent_res["bqCount"] == 0
+            assert indent_res["m2"] == "64px" and indent_res["m3"] == "32px"
+            assert indent_res["m4"] == "" and indent_res["m5"] == "32px"
+            assert indent_res["multiIn"] == ["32px", "32px"] and indent_res["multiOut"] == ["", ""]
+            assert indent_res["nestedByBtn"] == 1 and indent_res["unnestedByBtn"] == 0
+            assert indent_res["nestedByTab"] == 1 and indent_res["unnestedByShiftTab"] == 0
+            assert "  - Child" in indent_res["mdOut"]
+            print("✓ 12. Indent More / Indent Less verified (all presets, paragraphs, multi-block, Ctrl+[/], nested lists & Tab/Shift+Tab).")
+
             assert not page_errors, f"Unexpected page errors: {page_errors}"
             browser.close()
             print("\n🎉 ALL BROWSER E2E TESTS PASSED SUCCESSFULLY!")

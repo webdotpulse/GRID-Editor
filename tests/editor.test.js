@@ -17,16 +17,29 @@ test('CJS and ESM exports expose identical API', async () => {
     assert.equal(esm.PulseEditor, PulseEditor);
 });
 
-test('ICONS.help has a valid SVG path starting with M', () => {
+test('ICONS.help, ICONS.indent, and ICONS.outdent expose valid SVGs', () => {
     assert.match(PulseEditor.ICONS.help, /d="M9\.09 9/);
+    assert.match(PulseEditor.ICONS.indent, /<svg/);
+    assert.match(PulseEditor.ICONS.outdent, /<svg/);
 });
 
-test('LOCALES en, nl, fr, and de contain the same keys', () => {
+test('LOCALES en, nl, fr, and de contain the same keys including indent/outdent and shortcuts', () => {
     const enKeys = Object.keys(PulseEditor.LOCALES.en).sort();
-    for (const lang of ['nl', 'fr', 'de']) {
+    assert.ok(enKeys.includes('indent') && enKeys.includes('outdent'));
+    for (const lang of ['en', 'nl', 'fr', 'de']) {
         const langKeys = Object.keys(PulseEditor.LOCALES[lang]).sort();
         assert.deepEqual(langKeys, enKeys, `Locale ${lang} must match en keys`);
+        const scKeys = PulseEditor.LOCALES[lang].shortcutItems.map((item) => item.key);
+        assert.ok(scKeys.some((k) => k.includes(']')), `Locale ${lang} must document Indent More shortcut`);
+        assert.ok(scKeys.some((k) => k.includes('[')), `Locale ${lang} must document Indent Less shortcut`);
     }
+});
+
+test('sanitizeHtml preserves safe emailSafe margin-left indentation while stripping scripts', () => {
+    const indented = '<p style="margin-left: 32px;">Indented paragraph</p><script>alert(1)</script>';
+    const clean = PulseEditor.sanitizeHtml(indented, { emailSafe: true });
+    assert.ok(clean.includes('margin-left: 32px') || clean.includes('margin-left:32px'));
+    assert.ok(!clean.includes('<script'));
 });
 
 test('sanitizeUrl & sanitizeHtml support cid:/blob: images and emailSafe styles without XSS regressions', () => {

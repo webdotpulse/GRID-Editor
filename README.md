@@ -118,10 +118,11 @@ document.addEventListener('DOMContentLoaded', () => {
 | `Ctrl + Alt + 0` | Paragraph (Normal) |
 | `Ctrl + Shift + 8` | Bulleted List |
 | `Ctrl + Shift + 7` | Numbered List |
+| `Ctrl + ]` / `Ctrl + [` | Indent More / Indent Less (blocks & lists) |
+| `Tab` / `Shift + Tab` | Indent / Outdent list items (Rich Text) or 4 spaces (Code Mode) |
 | `Ctrl + F` / `Ctrl + H` | Open Search & Replace |
 | `Ctrl + Z` / `Ctrl + Y` | Undo / Redo |
 | `Ctrl + /` (`Cmd + /`) | Open Shortcuts Cheatsheet |
-| `Tab` | Indent 4 spaces (in Code Mode) |
 | `Esc` | Close Search Panel / Exit Fullscreen / Close Modals |
 
 ---

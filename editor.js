@@ -80,6 +80,8 @@
             quote: 'Blockquote',
             ul: 'Bulleted List (Ctrl+Shift+8)',
             ol: 'Numbered List (Ctrl+Shift+7)',
+            outdent: 'Indent Less (Ctrl+[)',
+            indent: 'Indent More (Ctrl+])',
             alignLeft: 'Align Left',
             alignCenter: 'Align Center',
             alignRight: 'Align Right',
@@ -176,6 +178,8 @@
                 { key: 'Ctrl + Alt + 0', desc: 'Paragraph (Normal)' },
                 { key: 'Ctrl + Shift + 8', desc: 'Bulleted List' },
                 { key: 'Ctrl + Shift + 7', desc: 'Numbered List' },
+                { key: 'Ctrl + ] / Tab', desc: 'Indent More' },
+                { key: 'Ctrl + [ / Shift + Tab', desc: 'Indent Less' },
                 { key: 'Ctrl + /', desc: 'Shortcuts Cheatsheet' },
                 { key: 'Esc', desc: 'Close Search / Exit Fullscreen' }
             ]
@@ -235,6 +239,8 @@
             quote: 'Citaat (Blockquote)',
             ul: 'Opsommingslijst (Ctrl+Shift+8)',
             ol: 'Genummerde lijst (Ctrl+Shift+7)',
+            outdent: 'Inspringing verkleinen (Ctrl+[)',
+            indent: 'Inspringing vergroten (Ctrl+])',
             alignLeft: 'Links uitlijnen',
             alignCenter: 'Centreren',
             alignRight: 'Rechts uitlijnen',
@@ -331,6 +337,8 @@
                 { key: 'Ctrl + Alt + 0', desc: 'Paragraaf (Normal)' },
                 { key: 'Ctrl + Shift + 8', desc: 'Opsommingslijst' },
                 { key: 'Ctrl + Shift + 7', desc: 'Genummerde lijst' },
+                { key: 'Ctrl + ] / Tab', desc: 'Inspringing vergroten' },
+                { key: 'Ctrl + [ / Shift + Tab', desc: 'Inspringing verkleinen' },
                 { key: 'Ctrl + /', desc: 'Sneltoetsen overzicht' },
                 { key: 'Esc', desc: 'Zoekpaneel / Volledig scherm sluiten' }
             ]
@@ -390,6 +398,8 @@
             quote: 'Citation',
             ul: 'Liste à puces (Ctrl+Shift+8)',
             ol: 'Liste numérotée (Ctrl+Shift+7)',
+            outdent: 'Diminuer le retrait (Ctrl+[)',
+            indent: 'Augmenter le retrait (Ctrl+])',
             alignLeft: 'Aligner à gauche',
             alignCenter: 'Centrer',
             alignRight: 'Aligner à droite',
@@ -486,6 +496,8 @@
                 { key: 'Ctrl + Alt + 0', desc: 'Paragraphe (Normal)' },
                 { key: 'Ctrl + Shift + 8', desc: 'Liste à puces' },
                 { key: 'Ctrl + Shift + 7', desc: 'Liste numérotée' },
+                { key: 'Ctrl + ] / Tab', desc: 'Augmenter le retrait' },
+                { key: 'Ctrl + [ / Shift + Tab', desc: 'Diminuer le retrait' },
                 { key: 'Ctrl + /', desc: 'Aide des raccourcis' },
                 { key: 'Esc', desc: 'Fermer la recherche / Quitter le plein écran' }
             ]
@@ -545,6 +557,8 @@
             quote: 'Zitat',
             ul: 'Aufzählung (Ctrl+Shift+8)',
             ol: 'Nummerierte Liste (Ctrl+Shift+7)',
+            outdent: 'Einzug verkleinern (Ctrl+[)',
+            indent: 'Einzug vergrößern (Ctrl+])',
             alignLeft: 'Linksbündig',
             alignCenter: 'Zentriert',
             alignRight: 'Rechtsbündig',
@@ -641,6 +655,8 @@
                 { key: 'Ctrl + Alt + 0', desc: 'Absatz (Normal)' },
                 { key: 'Ctrl + Shift + 8', desc: 'Aufzählung' },
                 { key: 'Ctrl + Shift + 7', desc: 'Nummerierte Liste' },
+                { key: 'Ctrl + ] / Tab', desc: 'Einzug vergrößern' },
+                { key: 'Ctrl + [ / Shift + Tab', desc: 'Einzug verkleinern' },
                 { key: 'Ctrl + /', desc: 'Tastenkürzel-Übersicht' },
                 { key: 'Esc', desc: 'Suche schließen / Vollbild beenden' }
             ]
@@ -892,6 +908,8 @@
         quote: wrapSvg('<path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/>'),
         ul: wrapSvg('<line x1="8" x2="21" y1="6" y2="6"/><line x1="8" x2="21" y1="12" y2="12"/><line x1="8" x2="21" y1="18" y2="18"/><line x1="3" x2="3.01" y1="6" y2="6"/><line x1="3" x2="3.01" y1="12" y2="12"/><line x1="3" x2="3.01" y1="18" y2="18"/>'),
         ol: wrapSvg('<line x1="10" x2="21" y1="6" y2="6"/><line x1="10" x2="21" y1="12" y2="12"/><line x1="10" x2="21" y1="18" y2="18"/><path d="M4 6h1v4"/><path d="M4 10h2"/><path d="M6 18H4c0-1 2-2 2-3s-1-1.5-2-1"/>'),
+        outdent: wrapSvg('<polyline points="7 8 3 12 7 16"/><line x1="21" x2="11" y1="6" y2="6"/><line x1="21" x2="11" y1="12" y2="12"/><line x1="21" x2="11" y1="18" y2="18"/>'),
+        indent: wrapSvg('<polyline points="3 8 7 12 3 16"/><line x1="21" x2="11" y1="6" y2="6"/><line x1="21" x2="11" y1="12" y2="12"/><line x1="21" x2="11" y1="18" y2="18"/>'),
         left: wrapSvg('<line x1="21" x2="3" y1="6" y2="6"/><line x1="15" x2="3" y1="12" y2="12"/><line x1="17" x2="3" y1="18" y2="18"/>'),
         center: wrapSvg('<line x1="21" x2="3" y1="6" y2="6"/><line x1="17" x2="7" y1="12" y2="12"/><line x1="19" x2="5" y1="18" y2="18"/>'),
         right: wrapSvg('<line x1="21" x2="3" y1="6" y2="6"/><line x1="21" x2="9" y1="12" y2="12"/><line x1="21" x2="7" y1="18" y2="18"/>'),
@@ -1928,17 +1946,36 @@
                         const inner = convertChildren(node).trim();
                         return inner.split('\n').map(l => `> ${l}`).join('\n') + '\n\n';
                     }
-                    case 'UL': {
-                        const items = Array.from(node.children)
-                            .filter(c => c.tagName.toUpperCase() === 'LI')
-                            .map(li => `- ${convertChildren(li).trim()}`);
-                        return items.join('\n') + '\n\n';
-                    }
+                    case 'UL':
                     case 'OL': {
-                        const items = Array.from(node.children)
-                            .filter(c => c.tagName.toUpperCase() === 'LI')
-                            .map((li, idx) => `${idx + 1}. ${convertChildren(li).trim()}`);
-                        return items.join('\n') + '\n\n';
+                        const renderList = (listEl, depth) => {
+                            const ordered = listEl.tagName.toUpperCase() === 'OL';
+                            const pad = '  '.repeat(depth);
+                            const out = [];
+                            let num = 1;
+                            Array.from(listEl.children).forEach(child => {
+                                const cTag = child.tagName.toUpperCase();
+                                if (cTag === 'UL' || cTag === 'OL') {
+                                    const nested = renderList(child, depth + 1);
+                                    if (nested) out.push(nested);
+                                } else if (cTag === 'LI') {
+                                    const inlineParts = [];
+                                    const nestedLists = [];
+                                    Array.from(child.childNodes).forEach(sub => {
+                                        if (sub.nodeType === 1 && (sub.tagName.toUpperCase() === 'UL' || sub.tagName.toUpperCase() === 'OL')) {
+                                            nestedLists.push(renderList(sub, depth + 1));
+                                        } else {
+                                            inlineParts.push(convertNode(sub));
+                                        }
+                                    });
+                                    const prefix = ordered ? `${num++}. ` : '- ';
+                                    out.push(`${pad}${prefix}${inlineParts.join('').trim()}`);
+                                    nestedLists.filter(Boolean).forEach(nl => out.push(nl));
+                                }
+                            });
+                            return out.join('\n');
+                        };
+                        return renderList(node, 0) + '\n\n';
                     }
                     case 'A': {
                         const href = sanitizeUrl(node.getAttribute('href') || '');
@@ -2457,6 +2494,8 @@
             { divider: true },
             { svg: ICONS.ul, command: 'insertUnorderedList', title: t.ul, type: 'state' },
             { svg: ICONS.ol, command: 'insertOrderedList', title: t.ol, type: 'state' },
+            { svg: ICONS.outdent, command: 'outdent', title: t.outdent, type: 'action' },
+            { svg: ICONS.indent, command: 'indent', title: t.indent, type: 'action' },
             { svg: ICONS.quote, command: 'formatBlock', value: 'BLOCKQUOTE', title: t.quote, type: 'value' },
             { divider: true },
             { svg: ICONS.left, command: 'justifyLeft', title: t.alignLeft, type: 'state' },
@@ -2489,6 +2528,8 @@
             { divider: true },
             { svg: ICONS.ul, command: 'insertUnorderedList', title: t.ul, type: 'state' },
             { svg: ICONS.ol, command: 'insertOrderedList', title: t.ol, type: 'state' },
+            { svg: ICONS.outdent, command: 'outdent', title: t.outdent, type: 'action' },
+            { svg: ICONS.indent, command: 'indent', title: t.indent, type: 'action' },
             { divider: true },
             { svg: ICONS.link, command: 'createLink', title: t.link, type: 'action' },
             { svg: ICONS.image, command: 'insertImage', title: t.image, type: 'action' },
@@ -2523,6 +2564,8 @@
             // Group 4: Lists & Alignment
             { svg: ICONS.ul, command: 'insertUnorderedList', title: t.ul, type: 'state' },
             { svg: ICONS.ol, command: 'insertOrderedList', title: t.ol, type: 'state' },
+            { svg: ICONS.outdent, command: 'outdent', title: t.outdent, type: 'action' },
+            { svg: ICONS.indent, command: 'indent', title: t.indent, type: 'action' },
             { svg: ICONS.left, command: 'justifyLeft', title: t.alignLeft, type: 'state' },
             { svg: ICONS.center, command: 'justifyCenter', title: t.alignCenter, type: 'state' },
             { svg: ICONS.right, command: 'justifyRight', title: t.alignRight, type: 'state' },
@@ -2996,6 +3039,254 @@
         };
 
         // ---------------------------------------------------------
+        // INDENT MORE / INDENT LESS (Paragraphs, Blocks & Nested Lists)
+        // ---------------------------------------------------------
+        const INDENT_STEP_PX = 32;
+        const MAX_INDENT_PX = 320;
+        const INDENT_BLOCK_TAGS = new Set(['P', 'DIV', 'H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'PRE', 'BLOCKQUOTE']);
+
+        const parseIndentPx = (val) => {
+            if (!val) return 0;
+            const s = String(val).trim().toLowerCase();
+            const m = s.match(/^(-?\d+(?:\.\d+)?)(px|em|rem|pt|ex)?$/);
+            if (!m) return 0;
+            const num = parseFloat(m[1]);
+            if (!Number.isFinite(num) || num <= 0) return 0;
+            const unit = m[2] || 'px';
+            if (unit === 'em' || unit === 'rem') return Math.round(num * 16);
+            if (unit === 'pt') return Math.round((num * 4) / 3);
+            if (unit === 'ex') return Math.round(num * 8);
+            return Math.round(num);
+        };
+
+        const cleanupEmptyStyle = (el) => {
+            if (!el.getAttribute('style') || !el.getAttribute('style').trim()) {
+                el.removeAttribute('style');
+            }
+        };
+
+        const findClosestIndentBlock = (node) => {
+            let cur = node && node.nodeType === Node.TEXT_NODE ? node.parentNode : node;
+            while (cur && cur !== editor && editor.contains(cur)) {
+                if (cur.nodeType === Node.ELEMENT_NODE && INDENT_BLOCK_TAGS.has(cur.tagName.toUpperCase())) {
+                    return cur;
+                }
+                cur = cur.parentNode;
+            }
+            return null;
+        };
+
+        const findClosestListItem = (node) => {
+            let cur = node && node.nodeType === Node.TEXT_NODE ? node.parentNode : node;
+            while (cur && cur !== editor && editor.contains(cur)) {
+                if (cur.nodeType === Node.ELEMENT_NODE && cur.tagName.toUpperCase() === 'LI') {
+                    return cur;
+                }
+                cur = cur.parentNode;
+            }
+            return null;
+        };
+
+        const unwrapBlockquoteNode = (bq, sel) => {
+            if (!bq || !bq.parentNode || !editor.contains(bq)) return;
+            const parent = bq.parentNode;
+            const prevRange = (sel && sel.rangeCount > 0) ? sel.getRangeAt(0).cloneRange() : null;
+            const hasBlockChildren = Boolean(bq.querySelector('p, div, h1, h2, h3, h4, h5, h6, ul, ol, pre, blockquote, table'));
+            let targetFallback = null;
+            if (!hasBlockChildren && parent === editor) {
+                const p = document.createElement('p');
+                while (bq.firstChild) p.appendChild(bq.firstChild);
+                if (!p.childNodes.length) p.innerHTML = '<br>';
+                parent.replaceChild(p, bq);
+                targetFallback = p;
+            } else {
+                targetFallback = bq.firstChild;
+                while (bq.firstChild) {
+                    parent.insertBefore(bq.firstChild, bq);
+                }
+                bq.remove();
+            }
+            if (sel) {
+                try {
+                    if (prevRange && editor.contains(prevRange.startContainer) && editor.contains(prevRange.endContainer)) {
+                        sel.removeAllRanges();
+                        sel.addRange(prevRange);
+                    } else if (targetFallback && editor.contains(targetFallback)) {
+                        const r = document.createRange();
+                        r.selectNodeContents(targetFallback);
+                        r.collapse(false);
+                        sel.removeAllRanges();
+                        sel.addRange(r);
+                    }
+                } catch (e) {}
+            }
+        };
+
+        const ensureBlockForBareNode = (range, sel) => {
+            const anchorNode = range.startContainer === editor
+                ? (editor.childNodes[range.startOffset] || editor.childNodes[Math.max(0, range.startOffset - 1)] || null)
+                : range.startContainer;
+            if (!anchorNode) {
+                const p = document.createElement('p');
+                p.innerHTML = '<br>';
+                editor.appendChild(p);
+                if (sel) {
+                    const r = document.createRange();
+                    r.setStart(p, 0);
+                    r.collapse(true);
+                    sel.removeAllRanges();
+                    sel.addRange(r);
+                }
+                return p;
+            }
+            let topChild = anchorNode;
+            while (topChild && topChild.parentNode && topChild.parentNode !== editor) {
+                topChild = topChild.parentNode;
+            }
+            if (!topChild || topChild.parentNode !== editor) return null;
+            if (topChild.nodeType === Node.ELEMENT_NODE && INDENT_BLOCK_TAGS.has(topChild.tagName.toUpperCase())) {
+                return topChild;
+            }
+            const isBlockOrBr = (n) => n && n.nodeType === Node.ELEMENT_NODE && (
+                INDENT_BLOCK_TAGS.has(n.tagName.toUpperCase()) ||
+                n.tagName === 'UL' || n.tagName === 'OL' || n.tagName === 'TABLE' || n.tagName === 'HR' || n.tagName === 'BR'
+            );
+            let startSib = topChild;
+            while (startSib.previousSibling && !isBlockOrBr(startSib.previousSibling)) {
+                startSib = startSib.previousSibling;
+            }
+            let endSib = topChild;
+            while (endSib.nextSibling && !isBlockOrBr(endSib.nextSibling)) {
+                endSib = endSib.nextSibling;
+            }
+            const p = document.createElement('p');
+            editor.insertBefore(p, startSib);
+            let cur = startSib;
+            while (cur) {
+                const next = cur === endSib ? null : cur.nextSibling;
+                p.appendChild(cur);
+                cur = next;
+            }
+            if (!p.childNodes.length) {
+                p.innerHTML = '<br>';
+            }
+            return p;
+        };
+
+        const applyIndentCommand = (direction) => {
+            const isIndent = direction === 'indent';
+            const sel = window.getSelection();
+            if (!sel) return;
+            if (sel.rangeCount === 0 || !editor.contains(sel.getRangeAt(0).commonAncestorContainer)) {
+                const firstTarget = editor.firstElementChild || editor;
+                const fallbackRange = document.createRange();
+                fallbackRange.selectNodeContents(firstTarget);
+                fallbackRange.collapse(true);
+                sel.removeAllRanges();
+                sel.addRange(fallbackRange);
+            }
+            let range = sel.getRangeAt(0);
+            if (!editor.contains(range.commonAncestorContainer)) return;
+
+            // 1. Inside list item(s): nest / unnest <ul> / <ol> natively
+            const startLi = findClosestListItem(range.startContainer);
+            const endLi = findClosestListItem(range.endContainer);
+            if (startLi && endLi) {
+                if (!isIndent && startLi === endLi && parseIndentPx(startLi.style.marginLeft) > 0) {
+                    const nextPx = Math.max(0, parseIndentPx(startLi.style.marginLeft) - INDENT_STEP_PX);
+                    if (nextPx > 0) {
+                        startLi.style.marginLeft = `${nextPx}px`;
+                    } else {
+                        startLi.style.removeProperty('margin-left');
+                        cleanupEmptyStyle(startLi);
+                    }
+                    return;
+                }
+                document.execCommand(isIndent ? 'indent' : 'outdent', false, null);
+                return;
+            }
+
+            const commonEl = range.commonAncestorContainer.nodeType === Node.ELEMENT_NODE
+                ? range.commonAncestorContainer
+                : range.commonAncestorContainer.parentNode;
+            if (commonEl && (commonEl.tagName === 'UL' || commonEl.tagName === 'OL') && editor.contains(commonEl)) {
+                document.execCommand(isIndent ? 'indent' : 'outdent', false, null);
+                return;
+            }
+
+            // 2. Regular blocks (paragraphs, headings, divs, blockquotes): email-safe margin-left stepping
+            const blocks = [];
+            if (range.collapsed) {
+                let blk = findClosestIndentBlock(range.startContainer);
+                if (!blk) {
+                    const origStartContainer = range.startContainer;
+                    const origStartOffset = range.startOffset;
+                    blk = ensureBlockForBareNode(range, sel);
+                    if (blk && origStartContainer !== editor && blk.contains(origStartContainer)) {
+                        try {
+                            const restored = document.createRange();
+                            restored.setStart(origStartContainer, origStartOffset);
+                            restored.collapse(true);
+                            sel.removeAllRanges();
+                            sel.addRange(restored);
+                            range = restored;
+                        } catch (e) {}
+                    }
+                }
+                if (blk) blocks.push(blk);
+            } else {
+                const candidates = Array.from(editor.querySelectorAll('p, div, h1, h2, h3, h4, h5, h6, pre, blockquote'))
+                    .filter(el => {
+                        try {
+                            return range.intersectsNode(el);
+                        } catch (e) {
+                            return false;
+                        }
+                    });
+                const hasChildBlock = (el) => Boolean(el.querySelector('p, div, h1, h2, h3, h4, h5, h6, pre, blockquote, ul, ol, table'));
+                const leafBlocks = candidates.filter(el => !hasChildBlock(el));
+                if (leafBlocks.length > 0) {
+                    blocks.push(...leafBlocks);
+                } else {
+                    const startBlk = findClosestIndentBlock(range.startContainer) || ensureBlockForBareNode(range, sel);
+                    if (startBlk) blocks.push(startBlk);
+                }
+            }
+
+            const unwrappedQuotes = new Set();
+            blocks.forEach((blk) => {
+                if (!blk || blk === editor || !editor.contains(blk)) return;
+                const currentMargin = parseIndentPx(blk.style.marginLeft);
+                if (isIndent) {
+                    const nextPx = Math.min(MAX_INDENT_PX, currentMargin + INDENT_STEP_PX);
+                    blk.style.marginLeft = `${nextPx}px`;
+                } else if (currentMargin > 0) {
+                    const nextPx = Math.max(0, currentMargin - INDENT_STEP_PX);
+                    if (nextPx > 0) {
+                        blk.style.marginLeft = `${nextPx}px`;
+                    } else {
+                        blk.style.removeProperty('margin-left');
+                        cleanupEmptyStyle(blk);
+                    }
+                } else if (blk.tagName !== 'BLOCKQUOTE' && parseIndentPx(blk.style.paddingLeft) > 0) {
+                    const nextPad = Math.max(0, parseIndentPx(blk.style.paddingLeft) - INDENT_STEP_PX);
+                    if (nextPad > 0) {
+                        blk.style.paddingLeft = `${nextPad}px`;
+                    } else {
+                        blk.style.removeProperty('padding-left');
+                        cleanupEmptyStyle(blk);
+                    }
+                } else {
+                    const bq = blk.tagName === 'BLOCKQUOTE' ? blk : (blk.closest ? blk.closest('blockquote') : null);
+                    if (bq && editor.contains(bq) && !bq.classList.contains('sm-quote') && !unwrappedQuotes.has(bq)) {
+                        unwrappedQuotes.add(bq);
+                        unwrapBlockquoteNode(bq, sel);
+                    }
+                }
+            });
+        };
+
+        // ---------------------------------------------------------
         // CLEAN HTML HELPER (Strips Transient Search Marks & Selection Classes)
         // ---------------------------------------------------------
         const getCleanHtml = () => {
@@ -3460,6 +3751,19 @@
             if (command === 'foreColor') {
                 restoreSelection();
                 applyForeColorValue(config.value || null);
+                syncContent();
+                updateToolbarState();
+                return;
+            }
+
+            // INDENT MORE / INDENT LESS (Email-safe paragraph margin-left & nested list support)
+            if (command === 'indent' || command === 'outdent') {
+                restoreSelection();
+                applyIndentCommand(command);
+                const curSel = window.getSelection();
+                if (curSel && curSel.rangeCount > 0 && editor.contains(curSel.getRangeAt(0).commonAncestorContainer)) {
+                    lastEditorRange = curSel.getRangeAt(0).cloneRange();
+                }
                 syncContent();
                 updateToolbarState();
                 return;
@@ -4243,6 +4547,19 @@
                 }
             }
 
+            // Rich-Text List Indentation via Tab / Shift+Tab (preserves Tab navigation outside lists)
+            if (!currentLang && !sourceMode && e.key === 'Tab' && !isCtrlOrMeta && !e.altKey) {
+                const sel = window.getSelection();
+                if (sel && sel.rangeCount > 0 && editor.contains(sel.getRangeAt(0).commonAncestorContainer)) {
+                    const r = sel.getRangeAt(0);
+                    if (findClosestListItem(r.startContainer) && findClosestListItem(r.endContainer)) {
+                        e.preventDefault();
+                        handleCommand(e.shiftKey ? 'outdent' : 'indent');
+                        return;
+                    }
+                }
+            }
+
             // Global Editor Shortcuts
             if (isCtrlOrMeta) {
                 const k = e.key.toLowerCase();
@@ -4275,6 +4592,8 @@
                         else if (k === 'i') { e.preventDefault(); handleCommand('italic'); }
                         else if (k === 'u') { e.preventDefault(); handleCommand('underline'); }
                         else if (k === 'k') { e.preventDefault(); handleCommand('createLink'); }
+                        else if (e.key === ']' || e.code === 'BracketRight') { e.preventDefault(); handleCommand('indent'); }
+                        else if (e.key === '[' || e.code === 'BracketLeft') { e.preventDefault(); handleCommand('outdent'); }
                     }
                 }
             }
