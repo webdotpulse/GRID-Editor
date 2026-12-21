@@ -20,10 +20,24 @@ test('ICONS.help has a valid SVG path starting with M', () => {
     assert.match(PulseEditor.ICONS.help, /d="M9\.09 9/);
 });
 
-test('LOCALES en and nl contain the same keys', () => {
+test('LOCALES en, nl, fr, and de contain the same keys', () => {
     const enKeys = Object.keys(PulseEditor.LOCALES.en).sort();
-    const nlKeys = Object.keys(PulseEditor.LOCALES.nl).sort();
-    assert.deepEqual(enKeys, nlKeys);
+    for (const lang of ['nl', 'fr', 'de']) {
+        const langKeys = Object.keys(PulseEditor.LOCALES[lang]).sort();
+        assert.deepEqual(langKeys, enKeys, `Locale ${lang} must match en keys`);
+    }
+});
+
+test('sanitizeUrl & sanitizeHtml support cid:/blob: images and emailSafe styles without XSS regressions', () => {
+    assert.equal(PulseEditor.sanitizeUrl('cid:inline-logo@grid.mail'), '');
+    assert.equal(PulseEditor.sanitizeUrl('cid:inline-logo@grid.mail', { allowCidImage: true }), 'cid:inline-logo@grid.mail');
+    assert.equal(PulseEditor.sanitizeUrl('cid:bad<script>', { allowCidImage: true }), '');
+    assert.equal(PulseEditor.sanitizeUrl('blob:https://mail.grid.test/abc-123', { allowBlobImage: true }), 'blob:https://mail.grid.test/abc-123');
+
+    const emailHtml = '<div class="sm-reply-header" style="border-top: 1px solid #ccc; padding-top: 8px; font-family: inherit;"><img src="cid:img1@grid" alt="Logo"><script>alert(1)</script></div>';
+    const cleanEmail = PulseEditor.sanitizeHtml(emailHtml, { emailSafe: true });
+    assert.ok(cleanEmail.includes('cid:img1@grid'), 'emailSafe must preserve cid: images');
+    assert.ok(!cleanEmail.includes('<script'), 'emailSafe must still block scripts');
 });
 
 test('sanitizeUrl allows safe URLs and blocks XSS protocols', () => {
@@ -187,6 +201,24 @@ test('callGeminiAPI uses x-goog-api-key header, supports apiEndpoint proxy, and 
             /Invalid API key/
         );
         assert.equal(calls.length, 1, '401 errors must not be retried');
+
+        // Test 4: apiHeaders & onAiRequest hooks work cleanly
+        calls.length = 0;
+        global.fetch = async (url, init) => {
+            calls.push({ url, init });
+            return { ok: true, status: 200, json: async () => ({ text: '<p>Proxy ok</p>' }) };
+        };
+        const csrfOut = await PulseEditor.callGeminiAPI('CSRF test', {
+            apiEndpoint: '/api/ai',
+            apiHeaders: () => ({ 'X-CSRF-Token': 'tok-42' })
+        });
+        assert.equal(csrfOut, '<p>Proxy ok</p>');
+        assert.equal(calls[0].init.headers['X-CSRF-Token'], 'tok-42');
+
+        const customOut = await PulseEditor.callGeminiAPI('Custom hook', {
+            onAiRequest: async (prompt) => `\`\`\`html\n<p>${prompt}</p>\n\`\`\``
+        });
+        assert.equal(customOut, '<p>Custom hook</p>');
     } finally {
         global.fetch = origFetch;
     }

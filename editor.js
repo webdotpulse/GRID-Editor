@@ -135,8 +135,11 @@
             linkDialogTitle: 'Insert Link',
             imageDialogTitle: 'Insert Image',
             imagePlaceholder: 'Enter image URL (https://...)',
+            imageUploadLabel: 'Upload Image File',
+            imageOrUrl: 'Or paste an image URL',
+            imageUploadError: 'Image upload failed',
             invalidUrlTitle: 'Invalid URL',
-            invalidUrlMessage: 'Only safe http(s), mailto, relative, or data image URLs are allowed.',
+            invalidUrlMessage: 'Only safe http(s), mailto, relative, or image URLs are allowed.',
             imgInline: 'Inline',
             imgLeft: 'Left',
             imgCenter: 'Center',
@@ -287,8 +290,11 @@
             linkDialogTitle: 'Link Invoegen',
             imageDialogTitle: 'Afbeelding Invoegen',
             imagePlaceholder: 'Voer afbeeldings-URL in (https://...)',
+            imageUploadLabel: 'Afbeelding uploaden',
+            imageOrUrl: 'Of plak een afbeeldings-URL',
+            imageUploadError: 'Afbeelding uploaden mislukt',
             invalidUrlTitle: 'Ongeldige URL',
-            invalidUrlMessage: 'Alleen veilige http(s)-, mailto-, relatieve of data-afbeeldings-URL\'s zijn toegestaan.',
+            invalidUrlMessage: 'Alleen veilige http(s)-, mailto-, relatieve of afbeeldings-URL\'s zijn toegestaan.',
             imgInline: 'Inline',
             imgLeft: 'Links',
             imgCenter: 'Midden',
@@ -328,13 +334,324 @@
                 { key: 'Ctrl + /', desc: 'Sneltoetsen overzicht' },
                 { key: 'Esc', desc: 'Zoekpaneel / Volledig scherm sluiten' }
             ]
+        },
+        fr: {
+            ai: 'IA',
+            aiAskTitle: 'Demander à l\'assistant IA',
+            aiAskPlaceholder: 'ex. Rendez le texte plus clair et concis...',
+            aiAskHintSelected: 'Réécrit le texte sélectionné.',
+            aiAskHintCursor: 'Génère un nouveau texte à la position du curseur.',
+            aiGrammar: 'Grammaire et orthographe',
+            aiGrammarTitle: 'Corriger la grammaire et l\'orthographe',
+            aiExpand: 'Développer le texte',
+            aiExpandTitle: 'Développer un texte court en paragraphe complet',
+            aiTone: 'Changer le ton...',
+            aiToneTitle: 'Adapter le style ou le ton de rédaction',
+            aiSummarize: 'Résumer',
+            aiSummarizeTitle: 'Résumer le texte sélectionné ou le document',
+            aiTranslate: 'Traduire...',
+            aiTranslateTitle: 'Traduire dans une autre langue',
+            aiSeo: 'Suggestions SEO',
+            aiSeoTitle: 'Optimiser le contenu pour les moteurs de recherche',
+            aiTags: 'Tags et catégories',
+            aiTagsTitle: 'Générer des tags et des catégories',
+            aiSelectionRequired: 'Sélection requise',
+            aiGrammarNeedSel: 'Veuillez d\'abord sélectionner du texte pour corriger l\'orthographe et la grammaire.',
+            aiExpandNeedSel: 'Veuillez sélectionner une phrase ou une idée à développer.',
+            aiToneNeedSel: 'Veuillez d\'abord sélectionner du texte pour modifier le ton.',
+            aiTranslateNeedSel: 'Veuillez d\'abord sélectionner du texte à traduire.',
+            aiToneDialogTitle: 'Choisir le style / ton',
+            aiTranslateDialogTitle: 'Traduire vers la langue',
+            aiSeoDialogTitle: 'Analyse et suggestions SEO',
+            aiErrorTitle: 'Erreur de l\'assistant IA',
+            aiKeyRequiredTitle: 'Clé API Gemini requise',
+            aiKeyPlaceholder: 'Collez votre clé API Google Gemini...',
+            aiKeyHint: 'Aucune clé API trouvée. Saisissez une clé API Google Gemini valide pour utiliser l\'IA.',
+            aiNoKeyError: 'Aucune clé API Gemini configurée.',
+            aiApiErrorPrefix: 'Erreur API Gemini',
+            aiFailedPrefix: 'Échec de la génération IA',
+            tones: [
+                { value: 'Professionnel et formel', label: 'Professionnel et formel' },
+                { value: 'Décontracté et amical', label: 'Décontracté et amical' },
+                { value: 'Persuasif et convaincant', label: 'Persuasif et convaincant' },
+                { value: 'Académique et structuré', label: 'Académique et structuré' },
+                { value: 'Concis et direct', label: 'Concis et direct' },
+                { value: 'Créatif et inspirant', label: 'Créatif et inspirant' }
+            ],
+            languages: ['Français', 'Anglais', 'Néerlandais', 'Allemand', 'Espagnol', 'Italien', 'Portugais', 'Chinois', 'Japonais', 'Arabe'],
+            bold: 'Gras (Ctrl+B)',
+            italic: 'Italique (Ctrl+I)',
+            underline: 'Souligné (Ctrl+U)',
+            strike: 'Barré',
+            h1: 'Titre 1 (Ctrl+Alt+1)',
+            h2: 'Titre 2 (Ctrl+Alt+2)',
+            h3: 'Titre 3 (Ctrl+Alt+3)',
+            p: 'Paragraphe (Ctrl+Alt+0)',
+            quote: 'Citation',
+            ul: 'Liste à puces (Ctrl+Shift+8)',
+            ol: 'Liste numérotée (Ctrl+Shift+7)',
+            alignLeft: 'Aligner à gauche',
+            alignCenter: 'Centrer',
+            alignRight: 'Aligner à droite',
+            link: 'Insérer un lien (Ctrl+K)',
+            unlink: 'Supprimer le lien',
+            image: 'Insérer une image',
+            tableInsert: 'Insérer un tableau',
+            tableInsert3x3: 'Insérer un tableau (3x3)',
+            tableRowAbove: 'Insérer une ligne au-dessus',
+            tableRowBelow: 'Insérer une ligne en dessous',
+            tableColLeft: 'Insérer une colonne à gauche',
+            tableColRight: 'Insérer une colonne à droite',
+            tableDeleteRow: 'Supprimer la ligne',
+            tableDeleteCol: 'Supprimer la colonne',
+            tableDelete: 'Supprimer le tableau',
+            tableActionTitle: 'Action de tableau',
+            tableNeedCell: 'Placez votre curseur dans une cellule du tableau pour effectuer cette action.',
+            tableHead1: 'En-tête 1',
+            tableHead2: 'En-tête 2',
+            tableHead3: 'En-tête 3',
+            codeBlock: 'Insérer un bloc de code',
+            codeBlockLangTitle: 'Langage du bloc de code',
+            codeBlockInputTitle: 'Insérer du code',
+            codeBlockPlaceholder: '// Collez votre code ici...',
+            foreColor: 'Couleur du texte',
+            foreColorCustom: 'Personnalisée',
+            foreColorReset: 'Par défaut',
+            hr: 'Ligne horizontale',
+            removeFormat: 'Effacer la mise en forme',
+            undo: 'Annuler (Ctrl+Z)',
+            redo: 'Rétablir (Ctrl+Y)',
+            markdownMenu: 'Import / Export Markdown',
+            markdownImport: 'Importer Markdown',
+            markdownImportTitle: 'Importer Markdown',
+            markdownImportPlaceholder: '# Titre\n\nCollez votre Markdown ici...',
+            markdownExport: 'Exporter Markdown',
+            markdownExportTitle: 'Exporter Markdown',
+            markdownExportHint: 'Copiez le Markdown ci-dessous.',
+            search: 'Rechercher et remplacer (Ctrl+F)',
+            searchPlaceholder: 'Rechercher...',
+            replacePlaceholder: 'Remplacer par...',
+            searchPrev: 'Résultat précédent',
+            searchNext: 'Résultat suivant',
+            close: 'Fermer',
+            replace: 'Remplacer',
+            replaceAll: 'Tout',
+            themeToggle: 'Changer de thème (Clair/Sombre)',
+            shortcuts: 'Raccourcis clavier (Ctrl+/)',
+            shortcutsTitle: 'GRID Editor - Raccourcis clavier',
+            fullscreenEnter: 'Plein écran',
+            fullscreenExit: 'Quitter le plein écran',
+            sourceView: 'Afficher le code HTML',
+            linkDialogTitle: 'Insérer un lien',
+            imageDialogTitle: 'Insérer une image',
+            imagePlaceholder: 'Saisissez l\'URL de l\'image (https://...)',
+            imageUploadLabel: 'Téléverser une image',
+            imageOrUrl: 'Ou collez une URL d\'image',
+            imageUploadError: 'Échec du téléversement de l\'image',
+            invalidUrlTitle: 'URL invalide',
+            invalidUrlMessage: 'Seules les URL sécurisées http(s), mailto, relatives ou d\'images sont autorisées.',
+            imgInline: 'En ligne',
+            imgLeft: 'Gauche',
+            imgCenter: 'Centré',
+            imgRight: 'Droite',
+            imgDelete: 'Supprimer',
+            cancel: 'Annuler',
+            submit: 'Valider',
+            select: 'Sélectionner',
+            ok: 'OK',
+            wordSingular: 'mot',
+            wordPlural: 'mots',
+            charSingular: 'caractère',
+            charPlural: 'caractères',
+            readingTime: 'min de lecture',
+            richTextBadge: 'Texte enrichi',
+            sourceBadge: 'HTML',
+            toolbarAria: 'Barre d\'outils de mise en forme',
+            floatingToolbarAria: 'Barre d\'outils de sélection',
+            imageToolbarAria: 'Options d\'image',
+            editorAria: 'Éditeur de texte enrichi',
+            dropdownToggleAria: 'Ouvrir le menu',
+            shortcutItems: [
+                { key: 'Ctrl + B', desc: 'Gras' },
+                { key: 'Ctrl + I', desc: 'Italique' },
+                { key: 'Ctrl + U', desc: 'Souligné' },
+                { key: 'Ctrl + K', desc: 'Insérer un lien' },
+                { key: 'Ctrl + F', desc: 'Rechercher et remplacer' },
+                { key: 'Ctrl + H', desc: 'Remplacer' },
+                { key: 'Ctrl + Z', desc: 'Annuler' },
+                { key: 'Ctrl + Y', desc: 'Rétablir' },
+                { key: 'Ctrl + Alt + 1', desc: 'Titre 1 (H1)' },
+                { key: 'Ctrl + Alt + 2', desc: 'Titre 2 (H2)' },
+                { key: 'Ctrl + Alt + 3', desc: 'Titre 3 (H3)' },
+                { key: 'Ctrl + Alt + 0', desc: 'Paragraphe (Normal)' },
+                { key: 'Ctrl + Shift + 8', desc: 'Liste à puces' },
+                { key: 'Ctrl + Shift + 7', desc: 'Liste numérotée' },
+                { key: 'Ctrl + /', desc: 'Aide des raccourcis' },
+                { key: 'Esc', desc: 'Fermer la recherche / Quitter le plein écran' }
+            ]
+        },
+        de: {
+            ai: 'KI',
+            aiAskTitle: 'KI-Assistent fragen',
+            aiAskPlaceholder: 'z. B. Formuliere den Text klar und prägnant...',
+            aiAskHintSelected: 'Überarbeitet den markierten Text.',
+            aiAskHintCursor: 'Erzeugt neuen Text an der Cursorposition.',
+            aiGrammar: 'Grammatik & Rechtschreibung',
+            aiGrammarTitle: 'Grammatik und Rechtschreibung korrigieren',
+            aiExpand: 'Text erweitern',
+            aiExpandTitle: 'Kurzen Text zu einem vollständigen Absatz erweitern',
+            aiTone: 'Tonfall ändern...',
+            aiToneTitle: 'Schreibstil oder Tonfall anpassen',
+            aiSummarize: 'Zusammenfassen',
+            aiSummarizeTitle: 'Markierten Text oder Dokument zusammenfassen',
+            aiTranslate: 'Übersetzen...',
+            aiTranslateTitle: 'In eine andere Sprache übersetzen',
+            aiSeo: 'SEO-Vorschläge',
+            aiSeoTitle: 'Inhalt für Suchmaschinen optimieren',
+            aiTags: 'Tags & Kategorien',
+            aiTagsTitle: 'Tags und Kategorien generieren',
+            aiSelectionRequired: 'Auswahl erforderlich',
+            aiGrammarNeedSel: 'Bitte markieren Sie zuerst Text, um Grammatik und Rechtschreibung zu prüfen.',
+            aiExpandNeedSel: 'Bitte markieren Sie einen Satz oder Gedanken zum Erweitern.',
+            aiToneNeedSel: 'Bitte markieren Sie zuerst Text, um den Tonfall zu ändern.',
+            aiTranslateNeedSel: 'Bitte markieren Sie zuerst Text zum Übersetzen.',
+            aiToneDialogTitle: 'Schreibstil / Tonfall wählen',
+            aiTranslateDialogTitle: 'In Sprache übersetzen',
+            aiSeoDialogTitle: 'SEO-Analyse & Vorschläge',
+            aiErrorTitle: 'KI-Assistent Fehler',
+            aiKeyRequiredTitle: 'Gemini-API-Schlüssel erforderlich',
+            aiKeyPlaceholder: 'Google Gemini API-Schlüssel einfügen...',
+            aiKeyHint: 'Kein API-Schlüssel gefunden. Geben Sie einen gültigen Google Gemini API-Schlüssel ein.',
+            aiNoKeyError: 'Kein Gemini-API-Schlüssel konfiguriert.',
+            aiApiErrorPrefix: 'Gemini-API-Fehler',
+            aiFailedPrefix: 'KI-Generierung fehlgeschlagen',
+            tones: [
+                { value: 'Professionell & Geschäftlich', label: 'Professionell & Geschäftlich' },
+                { value: 'Locker & Freundlich', label: 'Locker & Freundlich' },
+                { value: 'Überzeugend & Werblich', label: 'Überzeugend & Werblich' },
+                { value: 'Akademisch & Formell', label: 'Akademisch & Formell' },
+                { value: 'Prägnant & Direkt', label: 'Prägnant & Direkt' },
+                { value: 'Kreativ & Inspirierend', label: 'Kreativ & Inspirierend' }
+            ],
+            languages: ['Deutsch', 'Englisch', 'Niederländisch', 'Französisch', 'Spanisch', 'Italienisch', 'Portugiesisch', 'Chinesisch', 'Japanisch', 'Arabisch'],
+            bold: 'Fett (Ctrl+B)',
+            italic: 'Kursiv (Ctrl+I)',
+            underline: 'Unterstrichen (Ctrl+U)',
+            strike: 'Durchgestrichen',
+            h1: 'Überschrift 1 (Ctrl+Alt+1)',
+            h2: 'Überschrift 2 (Ctrl+Alt+2)',
+            h3: 'Überschrift 3 (Ctrl+Alt+3)',
+            p: 'Absatz (Ctrl+Alt+0)',
+            quote: 'Zitat',
+            ul: 'Aufzählung (Ctrl+Shift+8)',
+            ol: 'Nummerierte Liste (Ctrl+Shift+7)',
+            alignLeft: 'Linksbündig',
+            alignCenter: 'Zentriert',
+            alignRight: 'Rechtsbündig',
+            link: 'Link einfügen (Ctrl+K)',
+            unlink: 'Link entfernen',
+            image: 'Bild einfügen',
+            tableInsert: 'Tabelle einfügen',
+            tableInsert3x3: 'Tabelle einfügen (3x3)',
+            tableRowAbove: 'Zeile oberhalb einfügen',
+            tableRowBelow: 'Zeile unterhalb einfügen',
+            tableColLeft: 'Spalte links einfügen',
+            tableColRight: 'Spalte rechts einfügen',
+            tableDeleteRow: 'Zeile löschen',
+            tableDeleteCol: 'Spalte löschen',
+            tableDelete: 'Tabelle löschen',
+            tableActionTitle: 'Tabellenaktion',
+            tableNeedCell: 'Setzen Sie den Cursor in eine Tabellenzelle, um diese Aktion auszuführen.',
+            tableHead1: 'Kopfzeile 1',
+            tableHead2: 'Kopfzeile 2',
+            tableHead3: 'Kopfzeile 3',
+            codeBlock: 'Codeblock einfügen',
+            codeBlockLangTitle: 'Programmiersprache für Codeblock',
+            codeBlockInputTitle: 'Code einfügen',
+            codeBlockPlaceholder: '// Code hier einfügen...',
+            foreColor: 'Textfarbe',
+            foreColorCustom: 'Benutzerdefiniert',
+            foreColorReset: 'Standard',
+            hr: 'Horizontale Linie',
+            removeFormat: 'Formatierung entfernen',
+            undo: 'Rückgängig (Ctrl+Z)',
+            redo: 'Wiederholen (Ctrl+Y)',
+            markdownMenu: 'Markdown Import / Export',
+            markdownImport: 'Markdown importieren',
+            markdownImportTitle: 'Markdown importieren',
+            markdownImportPlaceholder: '# Überschrift\n\nMarkdown hier einfügen...',
+            markdownExport: 'Markdown exportieren',
+            markdownExportTitle: 'Markdown exportieren',
+            markdownExportHint: 'Kopieren Sie das untenstehende Markdown.',
+            search: 'Suchen & Ersetzen (Ctrl+F)',
+            searchPlaceholder: 'Suchen...',
+            replacePlaceholder: 'Ersetzen durch...',
+            searchPrev: 'Vorheriger Treffer',
+            searchNext: 'Nächster Treffer',
+            close: 'Schließen',
+            replace: 'Ersetzen',
+            replaceAll: 'Alle',
+            themeToggle: 'Design wechseln (Hell/Dunkel)',
+            shortcuts: 'Tastenkürzel (Ctrl+/)',
+            shortcutsTitle: 'GRID Editor - Tastenkürzel',
+            fullscreenEnter: 'Vollbild',
+            fullscreenExit: 'Vollbild beenden',
+            sourceView: 'HTML-Quellcode anzeigen',
+            linkDialogTitle: 'Link einfügen',
+            imageDialogTitle: 'Bild einfügen',
+            imagePlaceholder: 'Bild-URL eingeben (https://...)',
+            imageUploadLabel: 'Bilddatei hochladen',
+            imageOrUrl: 'Oder Bild-URL einfügen',
+            imageUploadError: 'Bildupload fehlgeschlagen',
+            invalidUrlTitle: 'Ungültige URL',
+            invalidUrlMessage: 'Nur sichere http(s)-, mailto-, relative oder Bild-URLs sind zulässig.',
+            imgInline: 'Inline',
+            imgLeft: 'Links',
+            imgCenter: 'Zentriert',
+            imgRight: 'Rechts',
+            imgDelete: 'Löschen',
+            cancel: 'Abbrechen',
+            submit: 'Bestätigen',
+            select: 'Auswählen',
+            ok: 'OK',
+            wordSingular: 'Wort',
+            wordPlural: 'Wörter',
+            charSingular: 'Zeichen',
+            charPlural: 'Zeichen',
+            readingTime: 'Min. Lesezeit',
+            richTextBadge: 'Rich Text',
+            sourceBadge: 'HTML',
+            toolbarAria: 'Formatierungsleiste',
+            floatingToolbarAria: 'Textauswahl-Werkzeugleiste',
+            imageToolbarAria: 'Bildoptionen',
+            editorAria: 'Rich-Text-Editor',
+            dropdownToggleAria: 'Menü öffnen',
+            shortcutItems: [
+                { key: 'Ctrl + B', desc: 'Fett' },
+                { key: 'Ctrl + I', desc: 'Kursiv' },
+                { key: 'Ctrl + U', desc: 'Unterstrichen' },
+                { key: 'Ctrl + K', desc: 'Link einfügen' },
+                { key: 'Ctrl + F', desc: 'Suchen & Ersetzen' },
+                { key: 'Ctrl + H', desc: 'Ersetzen' },
+                { key: 'Ctrl + Z', desc: 'Rückgängig' },
+                { key: 'Ctrl + Y', desc: 'Wiederholen' },
+                { key: 'Ctrl + Alt + 1', desc: 'Überschrift 1 (H1)' },
+                { key: 'Ctrl + Alt + 2', desc: 'Überschrift 2 (H2)' },
+                { key: 'Ctrl + Alt + 3', desc: 'Überschrift 3 (H3)' },
+                { key: 'Ctrl + Alt + 0', desc: 'Absatz (Normal)' },
+                { key: 'Ctrl + Shift + 8', desc: 'Aufzählung' },
+                { key: 'Ctrl + Shift + 7', desc: 'Nummerierte Liste' },
+                { key: 'Ctrl + /', desc: 'Tastenkürzel-Übersicht' },
+                { key: 'Esc', desc: 'Suche schließen / Vollbild beenden' }
+            ]
         }
     };
 
     function resolveMessages(localeOption, overrides) {
-        let lang = localeOption;
+        let lang = localeOption ? String(localeOption).toLowerCase().slice(0, 2) : '';
         if (!lang && typeof document !== 'undefined' && document.documentElement && document.documentElement.lang) {
-            lang = document.documentElement.lang.toLowerCase().startsWith('nl') ? 'nl' : 'en';
+            const docLang = document.documentElement.lang.toLowerCase().slice(0, 2);
+            lang = Object.prototype.hasOwnProperty.call(LOCALES, docLang) ? docLang : 'en';
         }
         const base = LOCALES[lang] || LOCALES.en;
         return overrides ? { ...base, ...overrides } : base;
@@ -352,7 +669,7 @@
             .replace(/'/g, '&#39;');
     }
 
-    function sanitizeUrl(url, { allowDataImage = false } = {}) {
+    function sanitizeUrl(url, { allowDataImage = false, allowCidImage = false, allowBlobImage = false } = {}) {
         if (typeof url !== 'string') return '';
         const cleaned = url.replace(/[\u0000-\u001F\u007F]+/g, '').trim();
         if (!cleaned) return '';
@@ -363,6 +680,14 @@
         }
 
         if (allowDataImage && /^data:image\/(png|jpe?g|gif|webp|avif);base64,[a-z0-9+/=\s]+$/i.test(cleaned)) {
+            return cleaned;
+        }
+
+        if (allowCidImage && /^cid:[a-zA-Z0-9._@+%-]+$/i.test(cleaned)) {
+            return cleaned;
+        }
+
+        if (allowBlobImage && /^blob:(?:https?:\/\/|null\/)[^\s"'<>]+$/i.test(cleaned)) {
             return cleaned;
         }
 
@@ -398,7 +723,14 @@
         'overflow-y', 'overflow-x'
     ]);
 
-    function sanitizeStyle(styleStr) {
+    const EMAIL_EXTRA_STYLE_PROPS = new Set([
+        'border', 'border-top', 'border-bottom', 'border-left', 'border-right',
+        'border-collapse', 'padding-top', 'padding-bottom', 'padding-left', 'padding-right',
+        'font-family', 'line-height', 'vertical-align', 'white-space', 'letter-spacing',
+        'list-style-type'
+    ]);
+
+    function sanitizeStyle(styleStr, { emailSafe = false } = {}) {
         if (!styleStr || typeof styleStr !== 'string') return '';
         const safeRules = [];
         styleStr.split(';').forEach(decl => {
@@ -406,17 +738,21 @@
             if (colonIdx === -1) return;
             const prop = decl.slice(0, colonIdx).trim().toLowerCase();
             const val = decl.slice(colonIdx + 1).trim();
-            if (!ALLOWED_STYLE_PROPS.has(prop)) return;
+            if (!ALLOWED_STYLE_PROPS.has(prop) && !(emailSafe && EMAIL_EXTRA_STYLE_PROPS.has(prop))) return;
             if (!val || /url\s*\(|expression\s*\(|javascript:|vbscript:|@import|behavior\s*:/i.test(val)) return;
             safeRules.push(`${prop}: ${val}`);
         });
         return safeRules.join('; ');
     }
 
-    function sanitizeHtml(dirtyHtml) {
+    function sanitizeHtml(dirtyHtml, opts = {}) {
         if (dirtyHtml == null) return '';
         const input = String(dirtyHtml);
         if (!input) return '';
+
+        const emailSafe = Boolean(opts && opts.emailSafe);
+        const allowCidImages = Boolean((opts && opts.allowCidImages) || emailSafe);
+        const allowBlobImages = Boolean((opts && opts.allowBlobImages) || emailSafe);
 
         // Browser / DOMParser path (inert document, zero script execution)
         if (typeof DOMParser !== 'undefined' && typeof document !== 'undefined') {
@@ -463,7 +799,7 @@
                     } else if (name === 'title') {
                         el.setAttribute('title', value);
                     } else if (name === 'style') {
-                        const safeStyle = sanitizeStyle(value);
+                        const safeStyle = sanitizeStyle(value, { emailSafe });
                         if (safeStyle) el.setAttribute('style', safeStyle);
                     } else if (tag === 'A' && name === 'href') {
                         const safeHref = sanitizeUrl(value);
@@ -476,11 +812,17 @@
                     } else if (tag === 'A' && name === 'rel') {
                         el.setAttribute('rel', value);
                     } else if (tag === 'IMG' && name === 'src') {
-                        const safeSrc = sanitizeUrl(value, { allowDataImage: true });
+                        const safeSrc = sanitizeUrl(value, { allowDataImage: true, allowCidImage: allowCidImages, allowBlobImage: allowBlobImages });
                         if (safeSrc) el.setAttribute('src', safeSrc);
                     } else if (tag === 'IMG' && (name === 'alt' || name === 'width' || name === 'height')) {
                         el.setAttribute(name, value);
+                    } else if (emailSafe && tag === 'IMG' && (name === 'data-cid' || name === 'data-filename')) {
+                        el.setAttribute(name, value);
                     } else if ((tag === 'TD' || tag === 'TH') && (name === 'colspan' || name === 'rowspan' || name === 'scope')) {
+                        el.setAttribute(name, value);
+                    } else if (emailSafe && tag === 'TABLE' && (name === 'cellpadding' || name === 'cellspacing' || name === 'border' || name === 'align' || name === 'width' || name === 'bgcolor')) {
+                        el.setAttribute(name, value);
+                    } else if (emailSafe && (tag === 'TD' || tag === 'TH') && (name === 'align' || name === 'valign' || name === 'width' || name === 'bgcolor')) {
                         el.setAttribute(name, value);
                     } else if (tag === 'FONT' && name === 'color') {
                         if (/^(#[0-9a-f]{3,8}|[a-z]+|rgba?\([^)]+\))$/i.test(value.trim())) {
@@ -511,11 +853,17 @@
         }
 
         // Non-DOM fallback (e.g., Node.js unit tests)
+        const cidGuard = allowCidImages ? '' : '|cid:';
+        const blobGuard = allowBlobImages ? '' : '|blob:';
+        const protocolRe = new RegExp(
+            `\\s+(href|src)\\s*=\\s*(['"]?)\\s*(?:javascript|vbscript${cidGuard}${blobGuard}|data:(?!image\\/(?:png|jpe?g|gif|webp|avif);base64,))[^'"\\s>]*\\2`,
+            'gi'
+        );
         return input
             .replace(/<(script|style|iframe|object|embed|svg|math|form|textarea|template)[^>]*>[\s\S]*?<\/\1>/gi, '')
             .replace(/<(script|style|iframe|object|embed|svg|math|form|input|button|meta|link|base)\b[^>]*\/?>/gi, '')
             .replace(/\s+on[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '')
-            .replace(/\s+(href|src)\s*=\s*(['"]?)\s*(?:javascript|vbscript|data:(?!image\/(?:png|jpe?g|gif|webp|avif);base64,))[^'"\s>]*\2/gi, '');
+            .replace(protocolRe, '');
     }
 
     // ---------------------------------------------------------
@@ -916,6 +1264,101 @@
             });
         },
 
+        askImage(title, placeholder = '', opts = {}) {
+            const t = opts.t || resolveMessages();
+            return new Promise((resolve) => {
+                const dialog = createPulseDialog(opts);
+                const form = document.createElement('form');
+                form.method = 'dialog';
+
+                const header = document.createElement('div');
+                header.className = 'dialog-header';
+                header.textContent = String(title ?? t.imageDialogTitle);
+                form.appendChild(header);
+
+                const uploadRow = document.createElement('div');
+                uploadRow.className = 'dialog-upload-row';
+
+                const fileInput = document.createElement('input');
+                fileInput.type = 'file';
+                fileInput.accept = 'image/*';
+                fileInput.style.display = 'none';
+
+                const uploadBtn = document.createElement('button');
+                uploadBtn.type = 'button';
+                uploadBtn.className = 'dialog-btn dialog-btn-primary dialog-upload-btn';
+                uploadBtn.textContent = t.imageUploadLabel;
+
+                uploadRow.append(fileInput, uploadBtn);
+                form.appendChild(uploadRow);
+
+                const dividerEl = document.createElement('div');
+                dividerEl.className = 'dialog-body';
+                dividerEl.style.marginBottom = '0.5rem';
+                dividerEl.style.fontSize = '0.85em';
+                dividerEl.textContent = t.imageOrUrl;
+                form.appendChild(dividerEl);
+
+                const input = document.createElement('input');
+                input.type = 'text';
+                input.className = 'dialog-input';
+                input.placeholder = String(placeholder ?? t.imagePlaceholder);
+                input.value = 'https://';
+                form.appendChild(input);
+
+                const actions = document.createElement('div');
+                actions.className = 'dialog-actions';
+
+                const cancelBtn = document.createElement('button');
+                cancelBtn.type = 'button';
+                cancelBtn.className = 'dialog-btn dialog-btn-cancel';
+                cancelBtn.dataset.action = 'cancel';
+                cancelBtn.textContent = t.cancel;
+
+                const submitBtn = document.createElement('button');
+                submitBtn.type = 'submit';
+                submitBtn.className = 'dialog-btn dialog-btn-primary';
+                submitBtn.textContent = t.submit;
+
+                actions.append(cancelBtn, submitBtn);
+                form.appendChild(actions);
+                labelPulseDialog(dialog, header, dividerEl);
+                dialog.appendChild(form);
+                document.body.appendChild(dialog);
+
+                let resolvedResult = null;
+
+                uploadBtn.addEventListener('click', () => {
+                    fileInput.click();
+                });
+
+                fileInput.addEventListener('change', () => {
+                    if (fileInput.files && fileInput.files[0]) {
+                        resolvedResult = { file: fileInput.files[0] };
+                        dialog.close();
+                    }
+                });
+
+                cancelBtn.addEventListener('click', () => {
+                    resolvedResult = null;
+                    dialog.close();
+                });
+
+                form.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    resolvedResult = { url: input.value };
+                    dialog.close();
+                });
+
+                dialog.addEventListener('close', () => {
+                    dialog.remove();
+                    resolve(resolvedResult);
+                }, { once: true });
+
+                dialog.showModal();
+            });
+        },
+
         showShortcuts(opts = {}) {
             const t = opts.t || resolveMessages();
             return new Promise((resolve) => {
@@ -982,6 +1425,11 @@
         const apiEndpoint = opts.apiEndpoint || '';
         const model = opts.model || 'gemini-2.5-flash';
 
+        if (typeof opts.onAiRequest === 'function') {
+            const customOut = await opts.onAiRequest(promptText, { model, apiEndpoint, t, command: opts.command || '' });
+            return String(customOut ?? '').replace(/^```[a-z]*\n?/im, '').replace(/```\n?$/im, '').trim();
+        }
+
         let keyToUse = opts.apiKey || (typeof window !== 'undefined' ? window.geminiApiKey : '') || '';
         if (!keyToUse && typeof localStorage !== 'undefined') {
             keyToUse = localStorage.getItem('pulse_gemini_api_key') || '';
@@ -1007,6 +1455,12 @@
         const endpoint = apiEndpoint || `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
 
         const headers = { 'Content-Type': 'application/json' };
+        if (opts.apiHeaders) {
+            const extraHeaders = typeof opts.apiHeaders === 'function' ? opts.apiHeaders() : opts.apiHeaders;
+            if (extraHeaders && typeof extraHeaders === 'object') {
+                Object.assign(headers, extraHeaders);
+            }
+        }
         if (keyToUse) {
             headers['x-goog-api-key'] = keyToUse;
         }
@@ -1684,13 +2138,31 @@
 
         let currentApiKey = options.apiKey || '';
         const apiEndpoint = options.apiEndpoint || '';
+        const apiHeaders = options.apiHeaders || null;
+        const onAiRequest = typeof options.onAiRequest === 'function' ? options.onAiRequest : null;
+        const onImageUpload = typeof options.onImageUpload === 'function' ? options.onImageUpload : null;
         const aiModel = options.model || 'gemini-2.5-flash';
+        const preset = (options.preset === 'email' || options.preset === 'compact') ? options.preset : 'default';
+        const isEmailPreset = preset === 'email';
+        const isCompactPreset = preset === 'compact';
+        const compactMode = typeof options.compact === 'boolean' ? options.compact : (isEmailPreset || isCompactPreset);
         const sanitizeEnabled = options.sanitize !== false;
+        const emailSafe = typeof options.emailSafe === 'boolean' ? options.emailSafe : isEmailPreset;
+        const allowCidImages = typeof options.allowCidImages === 'boolean' ? options.allowCidImages : emailSafe;
+        const allowBlobImages = typeof options.allowBlobImages === 'boolean' ? options.allowBlobImages : emailSafe;
+        const sanitizeOpts = { emailSafe, allowCidImages, allowBlobImages };
+        const cleanHtmlInput = (html) => sanitizeEnabled ? sanitizeHtml(html, sanitizeOpts) : String(html ?? '');
+        const hasAiBackend = Boolean(currentApiKey || apiEndpoint || onAiRequest);
+        const aiEnabled = typeof options.ai === 'boolean'
+            ? options.ai
+            : (preset === 'default' ? true : hasAiBackend);
+        const showThemeToggle = typeof options.showThemeToggle === 'boolean' ? options.showThemeToggle : (preset === 'default');
+        const showSourceButton = typeof options.showSourceButton === 'boolean' ? options.showSourceButton : (preset === 'default');
         const themeOption = options.theme || 'auto';
         const contrastOption = options.contrast || 'auto';
         const placeholder = options.placeholder || '';
         const floatingMenuEnabled = options.floatingMenu !== false;
-        const statsEnabled = options.stats !== false;
+        const statsEnabled = typeof options.stats === 'boolean' ? options.stats : (preset === 'default');
         const t = resolveMessages(options.locale, options.messages);
 
         // Resolve Elements
@@ -1724,6 +2196,15 @@
         const addedContainerClass = container && !container.classList.contains('editor-container');
         if (addedContainerClass) {
             container.classList.add('editor-container');
+        }
+        if (compactMode) {
+            container.classList.add('pulse-compact');
+        }
+        if (options.minHeight) {
+            container.style.setProperty('--pulse-min-height', String(options.minHeight));
+        }
+        if (options.maxHeight) {
+            container.style.setProperty('--pulse-max-height', String(options.maxHeight));
         }
 
         if (sourceView) {
@@ -1883,8 +2364,7 @@
                 <button type="button" class="btn" data-command="italic" title="${escapeHtml(t.italic)}" aria-label="${escapeHtml(t.italic)}">${ICONS.italic}</button>
                 <button type="button" class="btn" data-command="underline" title="${escapeHtml(t.underline)}" aria-label="${escapeHtml(t.underline)}">${ICONS.underline}</button>
                 <button type="button" class="btn" data-command="createLink" title="${escapeHtml(t.link)}" aria-label="${escapeHtml(t.link)}">${ICONS.link}</button>
-                <span class="toolbar-divider"></span>
-                <button type="button" class="btn btn-magic" data-command="ai-custom" title="${escapeHtml(t.aiAskTitle)}" aria-label="${escapeHtml(t.aiAskTitle)}">${ICONS.magic}<span>${escapeHtml(t.ai)}</span></button>
+                ${aiEnabled ? `<span class="toolbar-divider"></span><button type="button" class="btn btn-magic" data-command="ai-custom" title="${escapeHtml(t.aiAskTitle)}" aria-label="${escapeHtml(t.aiAskTitle)}">${ICONS.magic}<span>${escapeHtml(t.ai)}</span></button>` : ''}
             `;
             container.appendChild(floatingToolbar);
         }
@@ -1934,24 +2414,96 @@
         } catch (e) {}
 
         // ---------------------------------------------------------
-        // TOOLBAR COMMANDS CONFIGURATION
+        // TOOLBAR COMMANDS CONFIGURATION (default | email | compact presets)
         // ---------------------------------------------------------
-        const defaultCommands = [
-            // Group 1: Generative AI Assistant
-            {
-                type: 'dropdown',
-                mainButton: { svg: ICONS.magic, command: 'ai-custom', title: t.aiAskTitle, type: 'custom', class: 'btn-magic dropdown-main', text: t.ai },
-                items: [
-                    { svg: ICONS.grammar, text: t.aiGrammar, command: 'ai-grammar', title: t.aiGrammarTitle, type: 'custom', class: 'btn-ai-preset' },
-                    { svg: ICONS.expand, text: t.aiExpand, command: 'ai-expand', title: t.aiExpandTitle, type: 'custom', class: 'btn-ai-preset' },
-                    { svg: ICONS.tone, text: t.aiTone, command: 'ai-tone', title: t.aiToneTitle, type: 'custom', class: 'btn-ai-preset' },
-                    { svg: ICONS.summarize, text: t.aiSummarize, command: 'ai-summarize', title: t.aiSummarizeTitle, type: 'custom', class: 'btn-ai-preset' },
-                    { svg: ICONS.translate, text: t.aiTranslate, command: 'ai-translate', title: t.aiTranslateTitle, type: 'custom', class: 'btn-ai-preset' },
+        const aiDropdownGroup = {
+            type: 'dropdown',
+            mainButton: { svg: ICONS.magic, command: 'ai-custom', title: t.aiAskTitle, type: 'custom', class: 'btn-magic dropdown-main', text: t.ai },
+            items: [
+                { svg: ICONS.grammar, text: t.aiGrammar, command: 'ai-grammar', title: t.aiGrammarTitle, type: 'custom', class: 'btn-ai-preset' },
+                { svg: ICONS.expand, text: t.aiExpand, command: 'ai-expand', title: t.aiExpandTitle, type: 'custom', class: 'btn-ai-preset' },
+                { svg: ICONS.tone, text: t.aiTone, command: 'ai-tone', title: t.aiToneTitle, type: 'custom', class: 'btn-ai-preset' },
+                { svg: ICONS.summarize, text: t.aiSummarize, command: 'ai-summarize', title: t.aiSummarizeTitle, type: 'custom', class: 'btn-ai-preset' },
+                { svg: ICONS.translate, text: t.aiTranslate, command: 'ai-translate', title: t.aiTranslateTitle, type: 'custom', class: 'btn-ai-preset' },
+                ...(isEmailPreset ? [] : [
                     { svg: ICONS.seo, text: t.aiSeo, command: 'ai-seo', title: t.aiSeoTitle, type: 'custom', class: 'btn-ai-preset' },
                     { svg: ICONS.tags, text: t.aiTags, command: 'ai-tags', title: t.aiTagsTitle, type: 'custom', class: 'btn-ai-preset' }
-                ]
-            },
+                ])
+            ]
+        };
+
+        const tableDropdownGroup = {
+            type: 'dropdown',
+            mainButton: { svg: ICONS.table, command: 'table-insert', title: t.tableInsert, type: 'custom' },
+            items: [
+                { svg: ICONS.table, text: t.tableInsert3x3, command: 'table-insert', title: t.tableInsert, type: 'custom' },
+                { svg: ICONS.table, text: t.tableRowAbove, command: 'table-insert-row-above', title: t.tableRowAbove, type: 'custom' },
+                { svg: ICONS.table, text: t.tableRowBelow, command: 'table-insert-row-below', title: t.tableRowBelow, type: 'custom' },
+                { svg: ICONS.table, text: t.tableColLeft, command: 'table-insert-col-left', title: t.tableColLeft, type: 'custom' },
+                { svg: ICONS.table, text: t.tableColRight, command: 'table-insert-col-right', title: t.tableColRight, type: 'custom' },
+                { svg: ICONS.table, text: t.tableDeleteRow, command: 'table-delete-row', title: t.tableDeleteRow, type: 'custom' },
+                { svg: ICONS.table, text: t.tableDeleteCol, command: 'table-delete-col', title: t.tableDeleteCol, type: 'custom' },
+                { svg: ICONS.table, text: t.tableDelete, command: 'table-delete-table', title: t.tableDelete, type: 'custom' }
+            ]
+        };
+
+        const emailCommands = [
+            ...(aiEnabled ? [aiDropdownGroup, { divider: true }] : []),
+            { svg: ICONS.bold, command: 'bold', title: t.bold, type: 'state' },
+            { svg: ICONS.italic, command: 'italic', title: t.italic, type: 'state' },
+            { svg: ICONS.underline, command: 'underline', title: t.underline, type: 'state' },
+            { svg: ICONS.strike, command: 'strikeThrough', title: t.strike, type: 'state' },
+            { svg: ICONS.color, command: 'foreColor', title: t.foreColor, type: 'custom' },
             { divider: true },
+            { svg: ICONS.ul, command: 'insertUnorderedList', title: t.ul, type: 'state' },
+            { svg: ICONS.ol, command: 'insertOrderedList', title: t.ol, type: 'state' },
+            { svg: ICONS.quote, command: 'formatBlock', value: 'BLOCKQUOTE', title: t.quote, type: 'value' },
+            { divider: true },
+            { svg: ICONS.left, command: 'justifyLeft', title: t.alignLeft, type: 'state' },
+            { svg: ICONS.center, command: 'justifyCenter', title: t.alignCenter, type: 'state' },
+            { svg: ICONS.right, command: 'justifyRight', title: t.alignRight, type: 'state' },
+            { divider: true },
+            { svg: ICONS.link, command: 'createLink', title: t.link, type: 'action' },
+            { svg: ICONS.unlink, command: 'unlink', title: t.unlink, type: 'action' },
+            { svg: ICONS.image, command: 'insertImage', title: t.image, type: 'action' },
+            tableDropdownGroup,
+            { svg: ICONS.clear, command: 'removeFormat', title: t.removeFormat, type: 'action' },
+            { divider: true },
+            { svg: ICONS.undo, command: 'undo', title: t.undo, type: 'action' },
+            { svg: ICONS.redo, command: 'redo', title: t.redo, type: 'action' },
+            ...(showThemeToggle ? [{ svg: ICONS.theme, command: 'toggleTheme', title: t.themeToggle, type: 'action' }] : []),
+            ...(sourceView && showSourceButton ? [{ svg: ICONS.source, command: 'toggleSource', title: t.sourceView, type: 'action' }] : [])
+        ];
+
+        const compactCommands = [
+            ...(aiEnabled ? [aiDropdownGroup, { divider: true }] : []),
+            { svg: ICONS.bold, command: 'bold', title: t.bold, type: 'state' },
+            { svg: ICONS.italic, command: 'italic', title: t.italic, type: 'state' },
+            { svg: ICONS.underline, command: 'underline', title: t.underline, type: 'state' },
+            { svg: ICONS.color, command: 'foreColor', title: t.foreColor, type: 'custom' },
+            { divider: true },
+            { svg: ICONS.h2, command: 'formatBlock', value: 'H2', title: t.h2, type: 'value' },
+            { svg: ICONS.h3, command: 'formatBlock', value: 'H3', title: t.h3, type: 'value' },
+            { svg: ICONS.p, command: 'formatBlock', value: 'P', title: t.p, type: 'value' },
+            { svg: ICONS.quote, command: 'formatBlock', value: 'BLOCKQUOTE', title: t.quote, type: 'value' },
+            { divider: true },
+            { svg: ICONS.ul, command: 'insertUnorderedList', title: t.ul, type: 'state' },
+            { svg: ICONS.ol, command: 'insertOrderedList', title: t.ol, type: 'state' },
+            { divider: true },
+            { svg: ICONS.link, command: 'createLink', title: t.link, type: 'action' },
+            { svg: ICONS.image, command: 'insertImage', title: t.image, type: 'action' },
+            tableDropdownGroup,
+            { svg: ICONS.clear, command: 'removeFormat', title: t.removeFormat, type: 'action' },
+            { divider: true },
+            { svg: ICONS.undo, command: 'undo', title: t.undo, type: 'action' },
+            { svg: ICONS.redo, command: 'redo', title: t.redo, type: 'action' },
+            ...(showThemeToggle ? [{ svg: ICONS.theme, command: 'toggleTheme', title: t.themeToggle, type: 'action' }] : []),
+            ...(sourceView && showSourceButton ? [{ svg: ICONS.source, command: 'toggleSource', title: t.sourceView, type: 'action' }] : [])
+        ];
+
+        const defaultCommands = [
+            // Group 1: Generative AI Assistant
+            ...(aiEnabled ? [aiDropdownGroup, { divider: true }] : []),
 
             // Group 2: Basic Formatting
             { svg: ICONS.bold, command: 'bold', title: t.bold, type: 'state' },
@@ -1980,20 +2532,7 @@
             { svg: ICONS.link, command: 'createLink', title: t.link, type: 'action' },
             { svg: ICONS.unlink, command: 'unlink', title: t.unlink, type: 'action' },
             { svg: ICONS.image, command: 'insertImage', title: t.image, type: 'action' },
-            {
-                type: 'dropdown',
-                mainButton: { svg: ICONS.table, command: 'table-insert', title: t.tableInsert, type: 'custom' },
-                items: [
-                    { svg: ICONS.table, text: t.tableInsert3x3, command: 'table-insert', title: t.tableInsert, type: 'custom' },
-                    { svg: ICONS.table, text: t.tableRowAbove, command: 'table-insert-row-above', title: t.tableRowAbove, type: 'custom' },
-                    { svg: ICONS.table, text: t.tableRowBelow, command: 'table-insert-row-below', title: t.tableRowBelow, type: 'custom' },
-                    { svg: ICONS.table, text: t.tableColLeft, command: 'table-insert-col-left', title: t.tableColLeft, type: 'custom' },
-                    { svg: ICONS.table, text: t.tableColRight, command: 'table-insert-col-right', title: t.tableColRight, type: 'custom' },
-                    { svg: ICONS.table, text: t.tableDeleteRow, command: 'table-delete-row', title: t.tableDeleteRow, type: 'custom' },
-                    { svg: ICONS.table, text: t.tableDeleteCol, command: 'table-delete-col', title: t.tableDeleteCol, type: 'custom' },
-                    { svg: ICONS.table, text: t.tableDelete, command: 'table-delete-table', title: t.tableDelete, type: 'custom' }
-                ]
-            },
+            tableDropdownGroup,
             { svg: ICONS.code, command: 'insertCodeBlock', title: t.codeBlock, type: 'custom' },
             { svg: ICONS.color, command: 'foreColor', title: t.foreColor, type: 'custom' },
             { svg: ICONS.hr, command: 'insertHorizontalRule', title: t.hr, type: 'action' },
@@ -2015,13 +2554,14 @@
                 ]
             },
             { svg: ICONS.search, command: 'toggleSearch', title: t.search, type: 'action' },
-            { svg: ICONS.theme, command: 'toggleTheme', title: t.themeToggle, type: 'action' },
+            ...(showThemeToggle ? [{ svg: ICONS.theme, command: 'toggleTheme', title: t.themeToggle, type: 'action' }] : []),
             { svg: ICONS.help, command: 'showShortcuts', title: t.shortcuts, type: 'action' },
             { svg: ICONS.maximize, command: 'toggleFullscreen', title: t.fullscreenEnter, type: 'action' },
-            ...(sourceView ? [{ svg: ICONS.source, command: 'toggleSource', title: t.sourceView, type: 'action' }] : [])
+            ...(sourceView && showSourceButton ? [{ svg: ICONS.source, command: 'toggleSource', title: t.sourceView, type: 'action' }] : [])
         ];
 
-        const commands = Array.isArray(options.buttons) ? options.buttons : defaultCommands;
+        const presetCommands = isEmailPreset ? emailCommands : (isCompactPreset ? compactCommands : defaultCommands);
+        const commands = Array.isArray(options.buttons) ? options.buttons : presetCommands;
 
         const closeAllDropdowns = () => {
             if (!toolbar) return;
@@ -2460,7 +3000,7 @@
         // ---------------------------------------------------------
         const getCleanHtml = () => {
             if (sourceMode && sourceView) {
-                return currentLang ? sourceView.value : (sanitizeEnabled ? sanitizeHtml(sourceView.value) : sourceView.value);
+                return currentLang ? sourceView.value : cleanHtmlInput(sourceView.value);
             }
             if (currentLang) return getCodeLinesText(editor);
             const clone = editor.cloneNode(true);
@@ -2668,11 +3208,14 @@
                     const rawResult = await callGeminiAPI(prompt, {
                         apiKey: currentApiKey,
                         apiEndpoint,
+                        apiHeaders,
+                        onAiRequest,
+                        command,
                         model: aiModel,
                         dark: isDarkTheme(),
                         t
                     });
-                    const safeResult = sanitizeHtml(rawResult);
+                    const safeResult = cleanHtmlInput(rawResult);
 
                     if (mode === 'seo-dialog') {
                         await Dialogs.showMessage(
@@ -2850,11 +3393,57 @@
                 return;
             }
 
-            // IMAGE COMMAND (Protocol validated & escaped)
+            // IMAGE COMMAND (Upload callback + URL protocol validation)
             if (command === 'insertImage') {
+                const handleUploadedFile = async (file) => {
+                    if (!file || !onImageUpload) return;
+                    editor.setAttribute('aria-busy', 'true');
+                    try {
+                        const uploaded = await onImageUpload(file, { editor, controller });
+                        if (!uploaded) return;
+                        const srcRaw = typeof uploaded === 'string' ? uploaded : uploaded.src;
+                        const altText = (typeof uploaded === 'object' && uploaded.alt) ? uploaded.alt : (file.name || 'Image');
+                        const cidAttr = (typeof uploaded === 'object' && uploaded.cid) ? ` data-cid="${escapeHtml(uploaded.cid)}"` : '';
+                        const safeSrc = sanitizeUrl(srcRaw, { allowDataImage: true, allowCidImage: allowCidImages, allowBlobImage: allowBlobImages });
+                        if (!safeSrc) {
+                            await Dialogs.showMessage(t.invalidUrlTitle, t.invalidUrlMessage, dialogOpts());
+                            return;
+                        }
+                        restoreSelection();
+                        const imgHtml = `<p><img src="${escapeHtml(safeSrc)}" alt="${escapeHtml(altText)}"${cidAttr} style="max-width: 100%; border-radius: 6px;"></p>`;
+                        document.execCommand('insertHTML', false, imgHtml);
+                        syncContent();
+                    } catch (err) {
+                        await Dialogs.showMessage(t.imageDialogTitle, `${t.imageUploadError}: ${err && err.message ? err.message : String(err)}`, dialogOpts());
+                    } finally {
+                        editor.removeAttribute('aria-busy');
+                    }
+                };
+
+                if (onImageUpload) {
+                    const picked = await Dialogs.askImage(t.imageDialogTitle, t.imagePlaceholder, dialogOpts());
+                    if (!picked) return;
+                    if (picked.file) {
+                        await handleUploadedFile(picked.file);
+                        return;
+                    }
+                    if (picked.url && picked.url !== 'https://') {
+                        const safeUrl = sanitizeUrl(picked.url, { allowDataImage: true, allowCidImage: allowCidImages, allowBlobImage: allowBlobImages });
+                        if (!safeUrl) {
+                            await Dialogs.showMessage(t.invalidUrlTitle, t.invalidUrlMessage, dialogOpts());
+                            return;
+                        }
+                        restoreSelection();
+                        const imgHtml = `<p><img src="${escapeHtml(safeUrl)}" alt="Image" style="max-width: 100%; border-radius: 6px;"></p>`;
+                        document.execCommand('insertHTML', false, imgHtml);
+                        syncContent();
+                    }
+                    return;
+                }
+
                 const url = await Dialogs.askInput(t.imageDialogTitle, t.imagePlaceholder, 'https://', '', dialogOpts());
                 if (url && url !== 'https://') {
-                    const safeUrl = sanitizeUrl(url, { allowDataImage: true });
+                    const safeUrl = sanitizeUrl(url, { allowDataImage: true, allowCidImage: allowCidImages, allowBlobImage: allowBlobImages });
                     if (!safeUrl) {
                         await Dialogs.showMessage(t.invalidUrlTitle, t.invalidUrlMessage, dialogOpts());
                         return;
@@ -2949,7 +3538,7 @@
                     gutter.style.display = 'block';
                     updateGutter();
                 } else {
-                    const nextHtml = sanitizeEnabled ? sanitizeHtml(sourceView.value) : sourceView.value;
+                    const nextHtml = cleanHtmlInput(sourceView.value);
                     editor.innerHTML = nextHtml || '<p><br></p>';
                 }
                 sourceView.style.display = 'none';
@@ -3449,6 +4038,32 @@
             syncContent();
         }, { signal });
 
+        const uploadAndInsertImageFile = async (file) => {
+            if (!file || !onImageUpload || sourceMode || currentLang) return;
+            editor.setAttribute('aria-busy', 'true');
+            try {
+                const uploaded = await onImageUpload(file, { editor, controller });
+                if (!uploaded) return;
+                const srcRaw = typeof uploaded === 'string' ? uploaded : uploaded.src;
+                const altText = (typeof uploaded === 'object' && uploaded.alt) ? uploaded.alt : (file.name || 'Image');
+                const cidAttr = (typeof uploaded === 'object' && uploaded.cid) ? ` data-cid="${escapeHtml(uploaded.cid)}"` : '';
+                const safeSrc = sanitizeUrl(srcRaw, { allowDataImage: true, allowCidImage: allowCidImages, allowBlobImage: allowBlobImages });
+                if (!safeSrc) return;
+                editor.focus();
+                if (lastEditorRange && editor.contains(lastEditorRange.commonAncestorContainer)) {
+                    const sel = window.getSelection();
+                    sel.removeAllRanges();
+                    sel.addRange(lastEditorRange);
+                }
+                document.execCommand('insertHTML', false, `<img src="${escapeHtml(safeSrc)}" alt="${escapeHtml(altText)}"${cidAttr} style="max-width: 100%; border-radius: 6px;">`);
+                syncContent();
+            } catch (err) {
+                await Dialogs.showMessage(t.imageDialogTitle, `${t.imageUploadError}: ${err && err.message ? err.message : String(err)}`, dialogOpts());
+            } finally {
+                editor.removeAttribute('aria-busy');
+            }
+        };
+
         editor.addEventListener('paste', (e) => {
             if (currentLang) {
                 e.preventDefault();
@@ -3456,15 +4071,49 @@
                 document.execCommand('insertText', false, text);
                 return;
             }
+            if (onImageUpload && e.clipboardData) {
+                const items = Array.from(e.clipboardData.items || []);
+                const imgItem = items.find(it => it.kind === 'file' && /^image\//i.test(it.type || ''));
+                if (imgItem) {
+                    const file = imgItem.getAsFile();
+                    if (file) {
+                        e.preventDefault();
+                        uploadAndInsertImageFile(file);
+                        return;
+                    }
+                }
+            }
             if (sanitizeEnabled && e.clipboardData) {
                 const html = e.clipboardData.getData('text/html');
                 if (html) {
                     e.preventDefault();
-                    document.execCommand('insertHTML', false, sanitizeHtml(html));
+                    document.execCommand('insertHTML', false, cleanHtmlInput(html));
                     syncContent();
                 }
             }
         }, { signal });
+
+        if (onImageUpload) {
+            editor.addEventListener('dragover', (e) => {
+                if (currentLang || sourceMode) return;
+                if (e.dataTransfer && Array.from(e.dataTransfer.types || []).includes('Files')) {
+                    e.preventDefault();
+                    editor.classList.add('pulse-drop-active');
+                }
+            }, { signal });
+            editor.addEventListener('dragleave', () => {
+                editor.classList.remove('pulse-drop-active');
+            }, { signal });
+            editor.addEventListener('drop', (e) => {
+                editor.classList.remove('pulse-drop-active');
+                if (currentLang || sourceMode || !e.dataTransfer || !e.dataTransfer.files) return;
+                const imgFiles = Array.from(e.dataTransfer.files).filter(f => /^image\//i.test(f.type || ''));
+                if (imgFiles.length > 0) {
+                    e.preventDefault();
+                    imgFiles.forEach(file => uploadAndInsertImageFile(file));
+                }
+            }, { signal });
+        }
 
         editor.addEventListener('keydown', (e) => {
             const isCtrlOrMeta = e.ctrlKey || e.metaKey;
@@ -3641,7 +4290,7 @@
 
         // Initial content setup
         if (sourceView && sourceView.value) {
-            editor.innerHTML = sanitizeEnabled && !currentLang ? sanitizeHtml(sourceView.value) : sourceView.value;
+            editor.innerHTML = !currentLang ? cleanHtmlInput(sourceView.value) : sourceView.value;
         } else if (!editor.innerHTML.trim()) {
             editor.innerHTML = '<p><br></p>';
         }
@@ -3687,7 +4336,7 @@
                 deselectImage();
                 hideFloatingToolbar();
                 if (sourceMode && sourceView) {
-                    const nextVal = currentLang ? String(content ?? '') : (sanitizeEnabled ? sanitizeHtml(content || '') : (content || ''));
+                    const nextVal = currentLang ? String(content ?? '') : cleanHtmlInput(content || '');
                     sourceView.value = nextVal;
                     updateStats();
                     triggerEvent('change', { html: getCleanHtml(), text: getPlainText() });
@@ -3698,10 +4347,29 @@
                     editor.innerHTML = tokenizeText(String(content ?? ''), currentLang, searchQuery, useRegex);
                     updateGutter();
                 } else {
-                    const safe = sanitizeEnabled ? sanitizeHtml(content || '') : (content || '');
+                    const safe = cleanHtmlInput(content || '');
                     editor.innerHTML = safe || '<p><br></p>';
                 }
                 syncContent();
+            },
+
+            insertHtml(html) {
+                if (sourceMode || currentLang) return;
+                const safe = cleanHtmlInput(html || '');
+                if (!safe) return;
+                editor.focus();
+                if (lastEditorRange && editor.contains(lastEditorRange.commonAncestorContainer)) {
+                    const sel = window.getSelection();
+                    sel.removeAllRanges();
+                    sel.addRange(lastEditorRange);
+                }
+                document.execCommand('insertHTML', false, safe);
+                syncContent();
+            },
+
+            syncFromTextarea() {
+                if (!sourceView) return;
+                this.setContent(sourceView.value || '');
             },
 
             getMarkdown() {
@@ -3776,7 +4444,9 @@
                     hostThemeObserver.disconnect();
                     hostThemeObserver = null;
                 }
-                container.classList.remove('pulse-theme-dark', 'pulse-theme-light');
+                container.classList.remove('pulse-theme-dark', 'pulse-theme-light', 'pulse-compact');
+                if (options.minHeight) container.style.removeProperty('--pulse-min-height');
+                if (options.maxHeight) container.style.removeProperty('--pulse-max-height');
                 if (activeContrastMode !== 'auto') {
                     container.removeAttribute('data-contrast');
                 }
@@ -3813,10 +4483,76 @@
         return controller;
     }
 
+    // ---------------------------------------------------------
+    // PROGRESSIVE TEXTAREA ENHANCER (Drop-In Helper for Form Fields)
+    // ---------------------------------------------------------
+    function enhanceTextarea(textareaTarget, options = {}) {
+        const textarea = typeof textareaTarget === 'string'
+            ? document.getElementById(textareaTarget)
+            : textareaTarget;
+        if (!textarea || textarea.tagName !== 'TEXTAREA') return null;
+        if (textarea._pulseEditorController) return textarea._pulseEditorController;
+
+        const container = document.createElement('div');
+        container.className = 'editor-container';
+        const toolbarEl = document.createElement('div');
+        const editorEl = document.createElement('div');
+
+        const parent = textarea.parentNode;
+        parent.insertBefore(container, textarea);
+        container.append(toolbarEl, editorEl, textarea);
+
+        const prevDisplay = textarea.style.display;
+        textarea.style.display = 'none';
+
+        // Handle plain-text initial values gracefully when textarea has no HTML tags
+        const rawInitial = textarea.value || '';
+        const hasHtmlTags = /<[a-z][\s\S]*>/i.test(rawInitial);
+        const initialValue = hasHtmlTags
+            ? rawInitial
+            : (rawInitial.trim()
+                ? rawInitial.replace(/\r\n?/g, '\n').split(/\n{2,}/).map(p => `<p>${escapeHtml(p).replace(/\n/g, '<br>')}</p>`).join('')
+                : '');
+        if (initialValue !== rawInitial) {
+            textarea.value = initialValue;
+        }
+
+        const mergedOpts = {
+            preset: 'compact',
+            placeholder: textarea.getAttribute('placeholder') || '',
+            ariaLabel: textarea.getAttribute('aria-label') || '',
+            ...options
+        };
+
+        const controller = initializePulseEditor(toolbarEl, editorEl, textarea, mergedOpts);
+        if (!controller) {
+            textarea.style.display = prevDisplay;
+            parent.insertBefore(textarea, container);
+            container.remove();
+            return null;
+        }
+
+        const origDestroy = controller.destroy.bind(controller);
+        controller.destroy = () => {
+            origDestroy();
+            if (container.parentNode) {
+                container.parentNode.insertBefore(textarea, container);
+                container.remove();
+            }
+            textarea.style.display = prevDisplay;
+            delete textarea._pulseEditorController;
+        };
+
+        textarea._pulseEditorController = controller;
+        return controller;
+    }
+
     return {
         initializePulseEditor,
         PulseEditor: {
             init: initializePulseEditor,
+            enhanceTextarea,
+            PRESETS: ['default', 'email', 'compact'],
             callGeminiAPI,
             Dialogs,
             ICONS,

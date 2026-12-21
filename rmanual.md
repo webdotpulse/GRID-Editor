@@ -166,7 +166,19 @@ onBeforeUnmount(() => {
 | `model` | `string` | `"gemini-2.5-flash"` | Gemini model identifier used when calling Google's endpoint directly. |
 | `theme` | `string` | `"auto"` | `"light"`, `"dark"`, or `"auto"` (tracks host `[data-theme]` / `[data-bs-theme]` / `.dark` and OS `prefers-color-scheme: dark`). |
 | `contrast` | `string` | `"auto"` | `"auto"`, `"standard"`, `"medium"`, or `"high"` (M3 contrast tier; `"auto"` inherits host `[data-contrast]` and OS `prefers-contrast: more`). |
-| `locale` | `string` | auto | `"en"` or `"nl"`. Automatically inferred from `<html lang>` when omitted. |
+| `locale` | `string` | auto | `"en"`, `"nl"`, `"fr"`, or `"de"`. Automatically inferred from `<html lang>` when omitted. |
+| `preset` | `string` | `"default"` | `"default"`, `"email"` (email-safe styles, `cid:`/`blob:` images, compact email toolbar), or `"compact"` (form notes & comments). |
+| `compact` | `boolean` | `false` | Forces compact toolbar spacing and density. |
+| `ai` | `boolean` | auto | Enables/hides the AI dropdown (auto-hidden in `email`/`compact` presets unless AI credentials, `apiEndpoint`, or `onAiRequest` are configured). |
+| `apiHeaders` | `object\|function` | `{}` | Extra HTTP headers (such as CSRF tokens) sent when calling `apiEndpoint`. |
+| `onAiRequest` | `function` | `null` | Custom async proxy handler `async (prompt, ctx) => html` for same-origin CSRF-protected AI backends. |
+| `onImageUpload` | `function` | `null` | Async image upload handler `async (file, ctx) => url \| { src, alt, cid, filename }` wired to the image dialog, clipboard paste, and drag-and-drop. |
+| `emailSafe` | `boolean` | `false` | Preserves safe inline email CSS (`padding`, `border`, `font-family`, `line-height`, `vertical-align`) and table layout attributes in `sanitizeHtml()`. |
+| `allowCidImages` | `boolean` | `false` | Allows `cid:` inline MIME image URIs on `<img>` elements (enabled automatically by `preset: "email"`). |
+| `allowBlobImages` | `boolean` | `false` | Allows `blob:` preview URIs on `<img>` elements (enabled automatically by `preset: "email"`). |
+| `showThemeToggle` | `boolean` | `true` | Shows or hides the in-toolbar light/dark theme toggle (set `false` when inheriting host app theming). |
+| `showSourceButton` | `boolean` | `true` | Shows or hides the HTML source toggle button. |
+| `minHeight` / `maxHeight` | `string` | `""` | Optional CSS height constraints (`--pulse-min-height` / `--pulse-max-height`). |
 | `messages` | `object` | `{}` | Optional partial dictionary overriding any UI string in the active locale. |
 | `placeholder` | `string` | `""` | Ghost text shown when the editor has no text or media content. |
 | `ariaLabel` | `string` | localized | Custom `aria-label` applied to the editable content region. |
@@ -200,6 +212,9 @@ The object returned by `initializePulseEditor(...)` provides the following metho
 - **`execCommand(command, value)`**: Executes any native or custom command programmatically (e.g., `'bold'`, `'insertHTML'`, `'toggleSearch'`).
 - **`focus()` / `blur()`**: Sets or removes focus from the editor content area.
 - **`on(event, handler)` / `off(event, handler)`**: Subscribes/unsubscribes to events (`'change'`, `'themeChange'`, `'contrastChange'`, `'modeChange'`, `'init'`).
+- **`insertHtml(html)`**: Inserts sanitized HTML cleanly at the current caret/selection position and syncs to the linked `<textarea>`.
+- **`syncFromTextarea()`**: Pulls programmatic updates from the bound `<textarea>` into the visual editor (e.g., when a modal loads a new record).
+- **`PulseEditor.enhanceTextarea(textareaTarget, options)`**: Progressively wraps any existing `<textarea>` in a GRID-Editor instance (converting plain text to paragraphs when no HTML tags are present, keeping 2-way sync, and unwrapping cleanly on `destroy()`).
 - **`destroy()`**: Aborts all event listeners via `AbortController` and removes all injected DOM subcomponents cleanly.
 
 ---

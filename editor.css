@@ -1093,7 +1093,7 @@ dialog.pulse-dialog .dialog-btn:focus-visible {
     position: relative;
     width: 100%;
     flex: 1;
-    min-height: 380px;
+    min-height: var(--pulse-min-height, 380px);
     background-color: var(--pulse-bg);
     overflow: hidden;
 }
@@ -1115,8 +1115,8 @@ dialog.pulse-dialog .dialog-btn:focus-visible {
 
 .editor-content-area,
 .source-view {
-    min-height: 380px;
-    max-height: 70vh;
+    min-height: var(--pulse-min-height, 380px);
+    max-height: var(--pulse-max-height, 70vh);
     padding: 1.5rem;
     outline: none;
     line-height: 1.65;
@@ -1130,6 +1130,68 @@ dialog.pulse-dialog .dialog-btn:focus-visible {
     position: relative;
     scrollbar-width: thin;
     scrollbar-color: var(--pulse-input-border) transparent;
+}
+
+.editor-content-area.pulse-drop-active {
+    outline: 2px dashed var(--pulse-primary);
+    outline-offset: -4px;
+    background-color: color-mix(in srgb, var(--pulse-primary) 6%, var(--pulse-bg));
+}
+
+/* --------------------------------------------------------------------------
+ * Compact & Email Dock Preset (.editor-container.pulse-compact)
+ * -------------------------------------------------------------------------- */
+.editor-container.pulse-compact {
+    --pulse-min-height: 180px;
+    --pulse-max-height: 50vh;
+    border-radius: var(--pulse-radius);
+    box-shadow: var(--pulse-shadow-sm);
+}
+
+.editor-container.pulse-compact .pulse-editor-toolbar {
+    padding: 0.35rem 0.5rem;
+    gap: 0.15rem;
+    border-start-start-radius: var(--pulse-radius);
+    border-start-end-radius: var(--pulse-radius);
+}
+
+.editor-container.pulse-compact .pulse-editor-toolbar .btn {
+    min-height: 1.875rem;
+    min-width: 1.875rem;
+    padding: 0.25rem 0.4rem;
+    font-size: 0.8125rem;
+}
+
+.editor-container.pulse-compact .editor-content-area,
+.editor-container.pulse-compact .source-view {
+    padding: 0.875rem 1rem;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+}
+
+.editor-container.pulse-compact .editor-content-area.is-empty[data-placeholder]::before,
+.editor-container.pulse-compact .editor-content-area[placeholder]:empty::before {
+    top: 0.875rem;
+    inset-inline: 1rem;
+}
+
+.editor-container.pulse-compact .pulse-status-bar {
+    border-end-start-radius: var(--pulse-radius);
+    border-end-end-radius: var(--pulse-radius);
+}
+
+dialog.pulse-dialog .dialog-upload-row {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    margin-bottom: 0.875rem;
+}
+
+dialog.pulse-dialog .dialog-upload-btn {
+    width: 100%;
+    justify-content: center;
+    display: inline-flex;
+    align-items: center;
 }
 
 .editor-content-area.is-empty[data-placeholder]::before,

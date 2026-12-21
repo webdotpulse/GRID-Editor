@@ -580,6 +580,75 @@ def run_e2e_tests():
             assert source_and_color["badgeAfterExit"] == "Rich Text"
             print("✓ 10. HTML Source View & Text Color Picker verified (zero gap, live sync, swatches, custom & reset).")
 
+            # ---------------------------------------------------------
+            # 11. Email Preset (cid: images, compact mode, onImageUpload, fr/de locales) & enhanceTextarea
+            # ---------------------------------------------------------
+            suite_res = page.evaluate("""async () => {
+                // 1) Email preset with fr locale + cid: image + onImageUpload
+                const ta = document.createElement('textarea');
+                ta.id = 'mail-body-test';
+                ta.value = '<div class="sm-signature" style="border-top: 1px solid #ccc; padding-top: 8px;"><img src="cid:sig-logo@grid.mail" alt="GRID"></div>';
+                document.body.appendChild(ta);
+
+                let uploadedFiles = [];
+                const ed = PulseEditor.enhanceTextarea(ta, {
+                    preset: 'email',
+                    locale: 'fr',
+                    onImageUpload: async (file) => {
+                        uploadedFiles.push(file.name);
+                        return { src: 'cid:uploaded-1@grid.mail', alt: file.name, cid: 'uploaded-1@grid.mail' };
+                    }
+                });
+
+                const isCompact = ed.container.classList.contains('pulse-compact');
+                const hasCid = ed.getContent().includes('cid:sig-logo@grid.mail');
+                const hasBorderTop = ed.getContent().includes('border-top');
+                const noAiByDefault = !ed.toolbar.querySelector('button.btn-magic');
+                const boldFrTitle = ed.toolbar.querySelector('button[data-command="bold"]').title;
+
+                // Test insertImage dialog shows Upload button when onImageUpload is configured
+                const dlgP = ed.execCommand('insertImage');
+                const dlg = document.querySelector('dialog.pulse-dialog');
+                const hasUploadBtn = !!dlg.querySelector('.dialog-upload-btn');
+                const uploadBtnLabel = dlg.querySelector('.dialog-upload-btn').textContent;
+                dlg.querySelector('[data-action="cancel"]').click();
+                await dlgP;
+
+                // Test German locale resolution
+                const ta2 = document.createElement('textarea');
+                ta2.value = 'Plain line 1\\nPlain line 2';
+                document.body.appendChild(ta2);
+                const edDe = PulseEditor.enhanceTextarea(ta2, { preset: 'compact', locale: 'de' });
+                const boldDeTitle = edDe.toolbar.querySelector('button[data-command="bold"]').title;
+                const plainWrapped = edDe.getContent().includes('Plain line 1<br>Plain line 2');
+
+                ed.destroy();
+                const taRestored = ta.style.display !== 'none' && !document.body.contains(ed.container);
+                ta.remove();
+                edDe.destroy();
+                ta2.remove();
+
+                return {
+                    isCompact,
+                    hasCid,
+                    hasBorderTop,
+                    noAiByDefault,
+                    boldFrTitle,
+                    hasUploadBtn,
+                    uploadBtnLabel,
+                    boldDeTitle,
+                    plainWrapped,
+                    taRestored
+                };
+            }""")
+            assert suite_res["isCompact"] and suite_res["hasCid"] and suite_res["hasBorderTop"]
+            assert suite_res["noAiByDefault"], "Email preset without AI endpoint must hide AI button cleanly"
+            assert "Gras" in suite_res["boldFrTitle"]
+            assert suite_res["hasUploadBtn"] and "Téléverser" in suite_res["uploadBtnLabel"]
+            assert "Fett" in suite_res["boldDeTitle"] and suite_res["plainWrapped"]
+            assert suite_res["taRestored"], "enhanceTextarea().destroy() must unwrap and restore original textarea"
+            print("✓ 11. Email/Compact presets, cid: images, upload dialog, FR/DE locales & enhanceTextarea() verified.")
+
             assert not page_errors, f"Unexpected page errors: {page_errors}"
             browser.close()
             print("\n🎉 ALL BROWSER E2E TESTS PASSED SUCCESSFULLY!")

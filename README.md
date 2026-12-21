@@ -50,7 +50,8 @@ A modern, lightweight, truly zero-dependency AI-powered rich text and code edito
   - Built on the **GRID Suite Unified Material Design 3 Semantic Token Bridge** (seed `#0D9488` Teal / `#00B87C` Emerald, 5-tier Light Mint & Deep Pine-Obsidian Dark surfaces, and WCAG 2.2 AA/AAA contrast-verified roles).
   - **Host-Token Safe:** Automatically inherits host `--md-sys-*` / `--grid-*` tokens, white-label tenant accents, `[data-theme]` / `[data-bs-theme]` / `.dark`, and M3 contrast tiers (`[data-contrast="standard"|"medium"|"high"]` + `prefers-contrast: more`) without overriding host `:root` tokens.
   - Built-in `'light'`, `'dark'`, and live host/OS-synced `'auto'` themes propagated to native `<dialog>` modals alongside `standard` / `medium` / `high` contrast tiers, M3 state layers (`0.08`/`0.10`/`0.10`), 48×48dp coarse touch targets, Windows `forced-colors`, and `prefers-reduced-motion` support.
-  - Built-in `en` and `nl` locales (auto-detected from `<html lang>` or configurable via `locale` & `messages`).
+  - Built-in `en`, `nl`, `fr`, and `de` locales (auto-detected from `<html lang>` or configurable via `locale` & `messages`).
+  - Built-in `'default'`, `'email'` (compact toolbar, `cid:`/`blob:` inline image & email CSS support), and `'compact'` form-field presets plus `PulseEditor.enhanceTextarea()` and `onImageUpload` (file picker, paste & drag-and-drop).
   - Keyboard-accessible toolbar buttons & dropdown menus (`ArrowUp`/`ArrowDown`/`Esc`), ARIA roles/states (`aria-pressed`, `aria-expanded`, `aria-labelledby`, `aria-busy`), and visible `:focus-visible` outlines.
 
 - 🧩 **Multi-Instance, Framework-Friendly & Typed:**
@@ -138,7 +139,14 @@ document.addEventListener('DOMContentLoaded', () => {
 | `model` | `string` | `"gemini-2.5-flash"` | Gemini model name |
 | `theme` | `string` | `"auto"` | `"light"`, `"dark"`, or `"auto"` (tracks host `[data-theme]` / `[data-bs-theme]` / `.dark` and OS `prefers-color-scheme`) |
 | `contrast` | `string` | `"auto"` | `"auto"`, `"standard"`, `"medium"`, or `"high"` (M3 contrast tier; `"auto"` inherits host `[data-contrast]` and OS `prefers-contrast: more`) |
-| `locale` | `string` | auto | `"en"` or `"nl"` (auto-detected from `<html lang>` if omitted) |
+| `preset` | `string` | `"default"` | `"default"`, `"email"` (compact mail toolbar + `cid:`/email-safe sanitizer), or `"compact"` (form/modal toolbar) |
+| `compact` | `boolean` | preset | Enables `.pulse-compact` condensed chrome & height for embedded forms and compose docks |
+| `ai` | `boolean` | auto | Show/hide AI controls (auto-hidden in `email`/`compact` presets unless `apiKey`/`apiEndpoint`/`onAiRequest` is set) |
+| `apiHeaders` | `object \| fn` | `null` | Extra HTTP headers (e.g. `X-CSRF-Token`) sent to `apiEndpoint` |
+| `onAiRequest` | `function` | `undefined` | Custom async AI proxy handler `(prompt, ctx) => Promise<string>` |
+| `onImageUpload` | `function` | `undefined` | Async image upload callback `(file, ctx) => Promise<string \| { src, alt?, cid? }>` for file picker, paste & drop |
+| `emailSafe` | `boolean` | preset | Preserves safe email CSS/table attributes and enables `cid:`/`blob:` image URLs |
+| `locale` | `string` | auto | `"en"`, `"nl"`, `"fr"`, or `"de"` (auto-detected from `<html lang>` if omitted) |
 | `messages` | `object` | `{}` | Partial UI string overrides for custom translations |
 | `placeholder` | `string` | `""` | Placeholder text when empty |
 | `floatingMenu` | `boolean` | `true` | Enable/disable floating selection toolbar |

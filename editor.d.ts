@@ -1,6 +1,7 @@
 export type PulseTheme = 'light' | 'dark' | 'auto';
 export type PulseContrast = 'auto' | 'standard' | 'medium' | 'high';
-export type PulseLocale = 'en' | 'nl';
+export type PulsePreset = 'default' | 'email' | 'compact';
+export type PulseLocale = 'en' | 'nl' | 'fr' | 'de';
 export type PulseLanguage =
   | ''
   | 'javascript'
@@ -55,10 +56,35 @@ export interface PulseToolbarButtonConfig {
   items?: PulseToolbarButtonConfig[];
 }
 
+export interface PulseUploadedImage {
+  src: string;
+  alt?: string;
+  cid?: string;
+}
+
+export interface PulseSanitizeOptions {
+  emailSafe?: boolean;
+  allowCidImages?: boolean;
+  allowBlobImages?: boolean;
+}
+
 export interface PulseEditorOptions {
   apiKey?: string;
   apiEndpoint?: string;
+  apiHeaders?: Record<string, string> | (() => Record<string, string>);
+  onAiRequest?: (prompt: string, context: { model: string; apiEndpoint: string; t: Record<string, unknown>; command: string }) => Promise<string>;
+  onImageUpload?: (file: File, context: { editor: HTMLElement; controller: PulseEditorController }) => Promise<string | PulseUploadedImage | null>;
   model?: string;
+  preset?: PulsePreset;
+  compact?: boolean;
+  ai?: boolean;
+  showThemeToggle?: boolean;
+  showSourceButton?: boolean;
+  emailSafe?: boolean;
+  allowCidImages?: boolean;
+  allowBlobImages?: boolean;
+  minHeight?: string;
+  maxHeight?: string;
   theme?: PulseTheme;
   contrast?: PulseContrast;
   locale?: PulseLocale;
@@ -85,6 +111,8 @@ export interface PulseEditorController {
   readonly container: HTMLElement;
   getContent(): string;
   setContent(content: string): void;
+  insertHtml(html: string): void;
+  syncFromTextarea(): void;
   getMarkdown(): string;
   setMarkdown(markdown: string): string;
   getText(): string;
@@ -132,19 +160,22 @@ export declare function initializePulseEditor(
 
 export declare const PulseEditor: {
   init: typeof initializePulseEditor;
+  enhanceTextarea(textareaTarget: string | HTMLTextAreaElement, options?: PulseEditorOptions): PulseEditorController | null;
+  PRESETS: readonly PulsePreset[];
   callGeminiAPI(promptText: string, configuredKeyOrOptions?: string | PulseGeminiOptions): Promise<string>;
   Dialogs: {
     showMessage(title: string, message: string, opts?: PulseDialogOptions): Promise<boolean>;
     askInput(title: string, placeholder?: string, defaultValue?: string, hint?: string, opts?: PulseDialogOptions): Promise<string | null>;
     askTextarea(title: string, placeholder?: string, defaultValue?: string, hint?: string, opts?: PulseDialogOptions): Promise<string | null>;
     askSelect(title: string, options?: Array<string | { value: string; label: string }>, defaultVal?: string, hint?: string, opts?: PulseDialogOptions): Promise<string | null>;
+    askImage(title: string, placeholder?: string, opts?: PulseDialogOptions): Promise<{ file?: File; url?: string } | null>;
     showShortcuts(opts?: PulseDialogOptions): Promise<boolean>;
   };
   ICONS: Record<string, string>;
   LOCALES: Record<PulseLocale, Record<string, unknown>>;
   escapeHtml(str: string): string;
-  sanitizeUrl(url: string, opts?: { allowDataImage?: boolean }): string;
-  sanitizeHtml(dirtyHtml: string): string;
+  sanitizeUrl(url: string, opts?: { allowDataImage?: boolean; allowCidImage?: boolean; allowBlobImage?: boolean }): string;
+  sanitizeHtml(dirtyHtml: string, opts?: PulseSanitizeOptions): string;
   tokenizeText(text: string, lang?: string, searchQuery?: string, useRegex?: boolean): string;
   tokenizeInline(text: string, lang?: string): string;
   markdownToHtml(md: string): string;
