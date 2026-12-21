@@ -110,7 +110,9 @@ export interface PulseEditorController {
   readonly sourceView: HTMLTextAreaElement | null;
   readonly container: HTMLElement;
   getContent(): string;
+  getHtml(): string;
   setContent(content: string): void;
+  setHtml(content: string): void;
   insertHtml(html: string): void;
   syncFromTextarea(): void;
   getMarkdown(): string;
@@ -160,6 +162,7 @@ export declare function initializePulseEditor(
 
 export declare const PulseEditor: {
   init: typeof initializePulseEditor;
+  initializePulseEditor: typeof initializePulseEditor;
   enhanceTextarea(textareaTarget: string | HTMLTextAreaElement, options?: PulseEditorOptions): PulseEditorController | null;
   PRESETS: readonly PulsePreset[];
   callGeminiAPI(promptText: string, configuredKeyOrOptions?: string | PulseGeminiOptions): Promise<string>;

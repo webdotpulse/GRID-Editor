@@ -5,6 +5,7 @@ const { initializePulseEditor, PulseEditor } = require('../editor.js');
 test('CJS and ESM exports expose identical API', async () => {
     assert.equal(typeof initializePulseEditor, 'function');
     assert.equal(typeof PulseEditor.init, 'function');
+    assert.equal(PulseEditor.initializePulseEditor, initializePulseEditor);
     assert.equal(typeof PulseEditor.tokenizeText, 'function');
     assert.equal(typeof PulseEditor.sanitizeHtml, 'function');
     assert.equal(typeof PulseEditor.sanitizeUrl, 'function');

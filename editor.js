@@ -4341,6 +4341,10 @@
                 return getCleanHtml();
             },
 
+            getHtml() {
+                return this.getContent();
+            },
+
             setContent(content) {
                 lastEditorRange = null;
                 deselectImage();
@@ -4361,6 +4365,10 @@
                     editor.innerHTML = safe || '<p><br></p>';
                 }
                 syncContent();
+            },
+
+            setHtml(content) {
+                return this.setContent(content);
             },
 
             insertHtml(html) {
@@ -4561,6 +4569,7 @@
         initializePulseEditor,
         PulseEditor: {
             init: initializePulseEditor,
+            initializePulseEditor,
             enhanceTextarea,
             PRESETS: ['default', 'email', 'compact'],
             callGeminiAPI,
