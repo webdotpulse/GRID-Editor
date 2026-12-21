@@ -3615,9 +3615,14 @@
                     const tbWidth = floatingToolbar.offsetWidth || 200;
                     const tbHeight = floatingToolbar.offsetHeight || 40;
 
+                    const toolbarBottom = (toolbar && container.contains(toolbar))
+                        ? Math.max(0, toolbar.getBoundingClientRect().bottom - containerRect.top)
+                        : 0;
+                    const minTop = toolbarBottom + 8;
+
                     let top = rect.top - containerRect.top - tbHeight - 10;
                     let flipped = false;
-                    if (top < 8) {
+                    if (top < minTop) {
                         top = rect.bottom - containerRect.top + 10;
                         flipped = true;
                     }
@@ -3673,8 +3678,13 @@
             const tbWidth = imageToolbar.offsetWidth || 320;
             const tbHeight = imageToolbar.offsetHeight || 36;
 
+            const toolbarBottom = (toolbar && container.contains(toolbar))
+                ? Math.max(0, toolbar.getBoundingClientRect().bottom - containerRect.top)
+                : 0;
+            const minTop = toolbarBottom + 8;
+
             let top = imgRect.top - containerRect.top - tbHeight - 8;
-            if (top < 8) top = imgRect.top - containerRect.top + 8;
+            if (top < minTop) top = Math.max(minTop, imgRect.top - containerRect.top + 8);
 
             let left = imgRect.left - containerRect.left + (imgRect.width / 2) - (tbWidth / 2);
             const maxLeft = Math.max(8, container.clientWidth - tbWidth - 8);
